@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Slab';src:url(fonts/catamaran-tamil-900-normal.woff2);unicode-range:U+0B80-0BFF}
+@font-face{font-family:'Slab';src:url(fonts/alfa-slab-one-latin-400-normal.woff2)}
+@font-face{font-family:'Bagel';src:url(fonts/bagel-fat-one-latin-400-normal.woff2)}
+@font-face{font-family:'JBM';src:url(fonts/jetbrains-mono-latin-800-normal.woff2);font-weight:800}
+@font-face{font-family:'Mont';src:url(fonts/mukta-malar-tamil-800-normal.woff2);font-weight:900;unicode-range:U+0B80-0BFF}
+@font-face{font-family:'Mont';src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900}
+body{margin:0;background:#111} .f{position:relative;width:1920px;height:1080px;overflow:hidden} svg{position:absolute;inset:0}
+</style></head><body>
+<div class="f" id="A"></div><div class="f" id="B"></div>
+<script src="host.js"></script>
+<script>
+const C={slate:'#0F172A',slate2:'#1E293B',cream:'#FFF8F0',ink:'#1F1A17',orange:'#FF6B00',red:'#EF4444',green:'#10B981',yellow:'#FBBF24',blue:'#3B82F6'};
+const NS='http://www.w3.org/2000/svg';
+function dots(id,col,cx,cy,R,step=24,angle=20,k=.62,edge=false){let d='';const a=angle*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+ for(let i=-60;i<=60;i++)for(let j=-60;j<=60;j++){const u=i*step,v=j*step,x=960+u*ca-v*sa,y=540+u*sa+v*ca;if(x<-30||x>1950||y<-30||y>1110)continue;
+  let s=Math.hypot(x-cx,y-cy)/R; s=edge?Math.max(0,s-.45)*1.4:Math.max(0,1-s); if(s<.06)continue; s=Math.min(1,s); const r=s*step*k;
+  d+=`M${(x-r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2*r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2*r).toFixed(1)} 0`;}
+ return `<path d="${d}" fill="${col}"/>`;}
+const defs=`<defs><filter id="boil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="21" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.9" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="hl" x1="0" x2="1"><stop offset="0" stop-color="#FF6B00"/><stop offset="1" stop-color="#EF4444"/></linearGradient></defs>`;
+const hud=(dark,chap,date)=>{const ink=dark?C.cream:C.ink;return `<text x="60" y="70" font-family="JBM" font-weight="800" font-size="28" fill="${ink}">CASE No. 2026-USB-001</text>
+<rect x="60" y="88" width="${chap.length*17+40}" height="46" rx="6" fill="${ink}"/><text x="78" y="120" font-family="Mont" font-weight="900" font-size="27" fill="${dark?C.slate:C.cream}">${chap}</text>
+<rect x="1640" y="40" width="220" height="56" rx="8" fill="none" stroke="${ink}" stroke-width="4"/><circle cx="1668" cy="68" r="10" fill="${C.red}"/><text x="1688" y="80" font-family="JBM" font-weight="800" font-size="27" fill="${ink}">${date}</text>`;};
+const cap=(words,hot,dark)=>{let x=0;const ws=words.map(w=>{const c=document.createElement('canvas').getContext('2d');c.font='900 66px Mont';return c.measureText(w).width});const tot=ws.reduce((a,b)=>a+b,0)+22*(ws.length-1);x=960-tot/2;
+ return words.map((w,i)=>{const s=`${i===hot?`<rect x="${x-14}" y="934" width="${ws[i]+28}" height="76" rx="14" fill="#A8301A"/><rect x="${x-14}" y="926" width="${ws[i]+28}" height="76" rx="14" fill="url(#hl)"/>`:''}<text x="${x}" y="985" font-family="Mont" font-weight="900" font-size="66" fill="${i===hot?'#fff':(dark?C.cream:C.ink)}" ${i===hot?'':`stroke="${dark?C.slate:C.cream}" stroke-width="10" paint-order="stroke"`}>${w}</text>`;x+=ws[i]+22;return s;}).join('');};
+const stamp=(x,y,r,s,size,col)=>{const w=s.length*size*.72+80,h=size*1.1+40;return `<g transform="translate(${x} ${y}) rotate(${r})" filter="url(#ink)" opacity=".93"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="18" fill="none" stroke="${col}" stroke-width="11"/><rect x="${-w/2+20}" y="${-h/2+20}" width="${w-40}" height="${h-40}" rx="10" fill="none" stroke="${col}" stroke-width="4"/><text x="0" y="${size*.36}" text-anchor="middle" font-family="Mont" font-weight="900" font-size="${size}" fill="${col}">${s}</text></g>`;};
+const max=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" filter="url(#boil)">${HOST.render(Object.assign({char:{skin:'#F0C4A0',hair:'messy',hairCol:'#5A3A26',glasses:'round',hood:'down',top:'#FF6B00',topS:'#D85E25',phones:'none',beard:'stubble'},w:400,h:520},o))}</g>`;
+document.fonts.ready.then(async()=>{await Promise.all(['400 40px Slab','400 40px Bagel','800 40px JBM','900 40px Mont'].map(f=>document.fonts.load(f,'ABCabcஅகசடதநபமயரலவ')));
+// ---- A: danger scene (slate): the public USB port, X-ray reveals the hidden chip
+document.getElementById('A').innerHTML=`<svg viewBox="0 0 1920 1080">${defs}<rect width="1920" height="1080" fill="${C.slate}"/>
+${dots('a',C.slate2,1180,520,900,26,20,.7)}${dots('b','#7F1D1D',1180,520,1300,22,60,.6,true)}
+<text x="60" y="250" font-family="Slab" font-size="128" fill="${C.cream}" style="paint-order:stroke"><tspan fill="${C.red}" dx="0">JUICE</tspan> JACKING</text>
+<text x="66" y="250" font-family="Slab" font-size="128" fill="none" stroke="none"></text>
+<g filter="url(#boil)"><rect x="880" y="330" width="420" height="520" rx="30" fill="#CBD5E1" stroke="${C.ink}" stroke-width="10"/>
+<rect x="990" y="470" width="200" height="70" rx="12" fill="${C.ink}"/><rect x="1015" y="488" width="150" height="34" rx="6" fill="#64748B"/>
+<rect x="990" y="610" width="200" height="70" rx="12" fill="${C.ink}"/><rect x="1015" y="628" width="150" height="34" rx="6" fill="#64748B"/>
+<text x="1090" y="410" text-anchor="middle" font-family="JBM" font-weight="800" font-size="34" fill="${C.ink}">FREE CHARGING</text>
+<path d="M1090 540 C1090 700 760 720 700 900" fill="none" stroke="${C.cream}" stroke-width="16" stroke-linecap="round"/></g>
+<circle cx="1480" cy="560" r="250" fill="${C.ink}" stroke="${C.red}" stroke-width="10"/>
+<circle cx="1480" cy="560" r="250" fill="none" stroke="${C.red}" stroke-width="24" opacity=".35" filter="url(#glow)"/>
+<path d="M1190 505 L1230 470 M1190 615 L1232 650" stroke="${C.red}" stroke-width="8"/>
+<g filter="url(#boil)"><rect x="1390" y="480" width="180" height="160" rx="16" fill="#111827" stroke="${C.red}" stroke-width="7"/>
+${[0,1,2,3,4].map(k=>`<rect x="${1360}" y="${495+k*30}" width="30" height="12" fill="#9CA3AF"/><rect x="${1570}" y="${495+k*30}" width="30" height="12" fill="#9CA3AF"/>`).join('')}
+<circle cx="1480" cy="560" r="40" fill="${C.red}" opacity=".9"/><circle cx="1480" cy="560" r="70" fill="${C.red}" opacity=".35" filter="url(#glow)"/>
+<path d="M1300 560 L1390 560" stroke="${C.yellow}" stroke-width="8" stroke-dasharray="14 10"/></g>
+<text x="1480" y="770" text-anchor="middle" font-family="JBM" font-weight="800" font-size="30" fill="${C.cream}">X-RAY · BEHIND THE WALL</text>
+${stamp(1480,380,-8,'HIDDEN CHIP',64,C.red)}
+<text x="1460" y="1052" font-family="JBM" font-weight="800" font-size="22" fill="#64748B">ILLUSTRATION</text>
+${max(150,420,.95,{brows:'worried',eyes:'wide',mouth:'wavy',arms:'phone',extra:['sweat']})}
+<g transform="translate(560 430)" filter="url(#boil)"><rect x="-70" y="-120" width="140" height="240" rx="26" fill="${C.ink}"/><rect x="-56" y="-100" width="112" height="190" rx="10" fill="#334155"/>
+<rect x="-34" y="-30" width="68" height="34" rx="6" fill="none" stroke="${C.red}" stroke-width="6"/><rect x="-28" y="-24" width="10" height="22" fill="${C.red}"/><text x="0" y="50" text-anchor="middle" font-family="Bagel" font-size="40" fill="${C.red}">5%</text></g>
+${hud(true,'HOOK · JUICE JACKING','AIRPORT')}${cap(['சின்ன','Chip-ஐ','ஒளிச்சு'],1,true)}</svg>`;
+// ---- B: explainer scene (cream): inside a USB cable, 4 wires
+const wire=(y,col,lab,icon)=>`<path d="M640 ${y} L1500 ${y}" stroke="${C.ink}" stroke-width="34" stroke-linecap="round"/><path d="M640 ${y} L1500 ${y}" stroke="${col}" stroke-width="22" stroke-linecap="round"/>${icon}`;
+document.getElementById('B').innerHTML=`<svg viewBox="0 0 1920 1080">${defs}<rect width="1920" height="1080" fill="${C.cream}"/>
+${dots('c','#FCD9B6',1100,560,760,24,15,.66)}${dots('d','#FDBA74',1100,560,1150,22,60,.55,true)}
+<text x="60" y="250" font-family="Slab" font-size="96" fill="${C.ink}">USB கேபிளுக்குள்ள என்ன?</text>
+<g filter="url(#boil)"><rect x="470" y="380" width="1120" height="400" rx="200" fill="#E5E7EB" stroke="${C.ink}" stroke-width="10"/>
+<rect x="430" y="440" width="190" height="280" rx="24" fill="#CBD5E1" stroke="${C.ink}" stroke-width="10"/><rect x="380" y="500" width="70" height="160" rx="10" fill="#94A3B8" stroke="${C.ink}" stroke-width="8"/>
+${wire(450,C.red,'','')}${wire(530,'#111827','','')}${wire(630,C.green,'','')}${wire(710,'#F8FAFC','','')}</g>
+<g font-family="Bagel" font-size="54"><text x="1560" y="470" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6" paint-order="stroke">⚡</text><text x="1560" y="550" fill="${C.yellow}" stroke="${C.ink}" stroke-width="6" paint-order="stroke">⚡</text></g>
+${[0,1,2,3,4].map(k=>`<g transform="translate(${760+k*150} ${k%2?710:630})"><rect x="-26" y="-18" width="52" height="36" rx="5" fill="${C.cream}" stroke="${C.blue}" stroke-width="5"/><path d="M-26 -18 L0 4 L26 -18" fill="none" stroke="${C.blue}" stroke-width="5"/></g>`).join('')}
+<g><rect x="1650" y="420" width="230" height="140" rx="14" fill="${C.ink}"/><text x="1765" y="480" text-anchor="middle" font-family="Mont" font-weight="900" font-size="34" fill="${C.yellow}">POWER</text><text x="1765" y="525" text-anchor="middle" font-family="Mont" font-weight="900" font-size="34" fill="${C.cream}">WIRES</text></g>
+<g><rect x="1650" y="600" width="230" height="140" rx="14" fill="${C.red}"/><text x="1765" y="660" text-anchor="middle" font-family="Mont" font-weight="900" font-size="34" fill="${C.cream}">DATA</text><text x="1765" y="705" text-anchor="middle" font-family="Mont" font-weight="900" font-size="34" fill="${C.cream}">WIRES</text></g>
+${stamp(1090,850,-5,'4 WIRES',58,C.red)}
+${max(60,470,.9,{brows:'up',eyes:'open',mouth:'smile',arms:'point'})}
+${hud(false,'CHAPTER 1 · INSIDE THE CABLE','4 WIRES')}${cap(['நாலு','சின்ன','வயர்கள்'],2,false)}</svg>`;
+window.READY=true;});
+</script></body></html>
