@@ -1,0 +1,1113 @@
+<!doctype html>
+<!-- knight01 in the Halftone Dossier style (Lemo-Opuscar, engine MIT; style guide CC BY-NC 4.0 + film-making permission).
+     Vertical 1080x1920, TechDecoded palette, Max at key moments, word-synced caption bar. TEST: first 16.3 s. -->
+<html lang="en"><head><meta charset="utf-8"><title>knight01 dossier</title>
+<style>
+@font-face{font-family:'Slab';src:url(fonts/catamaran-tamil-900-normal.woff2);unicode-range:U+0B80-0BFF,U+20B9;font-display:block}
+@font-face{font-family:'Bagel';src:url(fonts/baloo-thambi-2-tamil-800-normal.woff2);unicode-range:U+0B80-0BFF,U+20B9;font-display:block}
+@font-face{font-family:'JBM';src:url(fonts/mukta-malar-tamil-800-normal.woff2);font-weight:800;unicode-range:U+0B80-0BFF;font-display:block}
+@font-face{font-family:'Mont';src:url(fonts/mukta-malar-tamil-800-normal.woff2);font-weight:900;unicode-range:U+0B80-0BFF,U+20B9;font-display:block}
+@font-face{font-family:'Slab';src:url(fonts/alfa-slab-one-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:'Bagel';src:url(fonts/bagel-fat-one-latin-400-normal.woff2);font-display:block}
+@font-face{font-family:'JBM';src:url(fonts/jetbrains-mono-latin-800-normal.woff2);font-weight:800;font-display:block}
+@font-face{font-family:'Mont';src:url(fonts/montserrat-latin-900-normal.woff2);font-weight:900;font-display:block}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#FFF8F0}
+svg,canvas{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#paper{mix-blend-mode:multiply;pointer-events:none} #fx{pointer-events:none} .mul{mix-blend-mode:multiply}
+</style></head><body>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs>
+<filter id="boil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence id="boilT" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -22 15.2" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+<filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="11" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="3" seed="21" result="g"/>
+<feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.9" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter>
+<clipPath id="frameClip"><rect width="1920" height="1080"/></clipPath><clipPath id="cardClip"><rect width="1920" height="1080" rx="60"/></clipPath><filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="18"/></filter><linearGradient id="hlg" x1="0" x2="1"><stop offset="0" stop-color="#FF6B00"/><stop offset="1" stop-color="#E8402E"/></linearGradient></defs>
+<g clip-path="url(#frameClip)"><g id="bgL"></g><g id="cardW"><rect id="cardSh" x="18" y="26" width="1920" height="1080" rx="60" fill="#2A2018" opacity="0"/><g id="cardIn"><g id="cam"><g id="world"></g></g><g id="hud"></g><g id="wipe"></g></g><rect id="cardBd" width="1920" height="1080" rx="60" fill="none" stroke="#FFFAF7" stroke-width="0"/></g><g id="maxL"></g><g id="capL"></g>
+<rect id="flash" width="1920" height="1080" fill="#FFFFFF" opacity="0"/></g></svg>
+<canvas id="paper" width="1920" height="1080"></canvas><canvas id="fx" width="1920" height="1080"></canvas>
+<script src="host.js"></script>
+<script>
+const W = 1920, H = 1080, FPS = 30, DUR = 420.11;
+const NS = 'http://www.w3.org/2000/svg';
+const C = { paper:'#FFF8F0', ink:'#1F1A17', slate:'#0F172A', slate2:'#1E293B', orange:'#FF6B00', yellow:'#FBBF24', red:'#EF4444', teal:'#FF6B00', cream:'#FFF8F0', green:'#10B981', peach:'#FDBA74', blue:'#3B82F6' };
+const MODE = '__MODE__';
+const F = { slab:"'Slab'", bagel:"'Bagel'", mono:"'JBM'", sans:"'Mont'" };
+function el(tag, a = {}, p) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function txt(p, s, a) { const e = el('text', a, p); e.textContent = s; return e; }
+function tf(e, x = 0, y = 0, s = 1, r = 0, sy) { e.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${r.toFixed(2)}) scale(${s.toFixed(4)} ${(sy ?? s).toFixed(4)})`); }
+function op(e, o) { e.setAttribute('opacity', Math.max(0, Math.min(1, o)).toFixed(3)); }
+function show(e, v) { e.style.display = v ? '' : 'none'; }
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = { out: p => 1 - Math.pow(1 - p, 3), in: p => p * p * p, io: p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2,
+  back: p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); } };
+const pop = (t, t0, d = 0.35) => t < t0 ? 0 : E.back(seg(t, t0, t0 + d));
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const mctx = document.createElement('canvas').getContext('2d');
+function measure(s, size, fam, w = 900) { mctx.font = `${w} ${size}px ${fam}`; return mctx.measureText(s).width; }
+function chars(parent, str, o) {
+  const { x, y, size, family, weight = 900, fill = C.ink, anchor = 'start', ls = 0, shadow, stroke, sw = 0 } = o;
+  const g = el('g', {}, parent); const arr = [...new Intl.Segmenter('ta', { granularity: 'grapheme' }).segment(str)].map(s => s.segment);
+  const ws = arr.map(c => measure(c, size, family, weight)); const total = ws.reduce((a, b) => a + b, 0) + ls * (arr.length - 1);
+  let cx = anchor === 'middle' ? x - total / 2 : anchor === 'end' ? x - total : x;
+  const items = arr.map((ch, i) => { const cg = el('g', {}, g);
+    const base = { x: 0, y: 0, 'font-size': size, 'font-family': family, 'font-weight': weight, 'text-anchor': 'middle' };
+    if (shadow) txt(cg, ch, { ...base, x: shadow.dx, y: shadow.dy, fill: shadow.fill, class: 'mul' });
+    const st = stroke ? { stroke, 'stroke-width': sw, 'paint-order': 'stroke', 'stroke-linejoin': 'round' } : {};
+    txt(cg, ch, { ...base, fill, ...st }); const it = { g: cg, x: cx + ws[i] / 2, y, w: ws[i], size }; cx += ws[i] + ls; tf(cg, it.x, it.y); return it; });
+  return { g, items, total };
+}
+function charsPop(c, t, t0, stagger = 0.05, d = 0.38, from = 60) {
+  c.items.forEach((it, i) => { const s = t0 + i * stagger, p = seg(t, s, s + d), h = it.size * 0.35;
+    if (t < s) { op(it.g, 0); return; } op(it.g, 1);
+    const sc = E.back(p), sq = 1 + 0.25 * Math.sin(p * Math.PI) * (1 - p);
+    it.g.setAttribute('transform', `translate(${it.x} ${it.y + from * (1 - E.out(p))}) translate(0 ${-h}) scale(${(sc / sq).toFixed(3)} ${(sc * sq).toFixed(3)}) translate(0 ${h})`); });
+}
+function halftone(parent, { x0 = 0, y0 = 0, w = W, h = H, step = 22, angle = 15, color, f, maxK = 0.62 }) {
+  const a = angle * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), n = Math.ceil(Math.hypot(w, h) / step / 2) + 2; let d = '';
+  for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const u = i * step, v = j * step;
+    const x = x0 + w / 2 + u * ca - v * sa, y = y0 + h / 2 + u * sa + v * ca;
+    if (x < x0 - step || x > x0 + w + step || y < y0 - step || y > y0 + h + step) continue;
+    const s = clamp(f(x, y)); if (s < 0.05) continue; const r = s * step * maxK;
+    d += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`; }
+  return el('path', { d, fill: color }, parent);
+}
+const radial = (cx, cy, R, pw = 1.2) => (x, y) => Math.pow(clamp(1 - Math.hypot(x - cx, y - cy) / R), pw);
+const edge = (R = 1100, pw = 1.6) => (x, y) => Math.pow(clamp(Math.hypot(x - W / 2, y - H / 2) / R - 0.35), pw) * 1.3;
+const ramp = (y0, y1) => (x, y) => clamp((y - y0) / (y1 - y0));
+function bg(p, col) { return el('rect', { width: W, height: H, fill: col }, p); }
+function stampEl(parent, str, { size = 170, color = C.red, family = F.sans, padX = 44, padY = 24, border = 12 } = {}) {
+  const g = el('g', {}, parent), inner = el('g', { filter: 'url(#stampInk)' }, g);
+  const w = measure(str, size, family, 900) + padX * 2, h = size * 1.08 + padY * 2;
+  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 22, fill: 'none', stroke: color, 'stroke-width': border }, inner);
+  el('rect', { x: -w / 2 + border * 1.8, y: -h / 2 + border * 1.8, width: w - border * 3.6, height: h - border * 3.6, rx: 12, fill: 'none', stroke: color, 'stroke-width': border * .35 }, inner);
+  txt(inner, str, { x: 0, y: size * .36, 'font-size': size, 'font-family': family, 'font-weight': 900, fill: color, 'text-anchor': 'middle' });
+  return { g, w, h };
+}
+function stampAnim(s, t, t0, x, y, rot) {
+  if (t < t0 - 0.09) { op(s.g, 0); return; } const p = seg(t, t0 - 0.09, t0), after = Math.max(0, t - t0);
+  const bounce = 1 + 0.05 * Math.sin(after * 30) * Math.exp(-after * 9);
+  op(s.g, p < 1 ? 0.3 + 0.7 * p : 0.93); tf(s.g, x, y, lerp(2.6, 1, E.in(p)) * bounce, rot);
+}
+// flat props with a heavy ink outline (style: chunky shapes, 7 px outline, flat fill, boil)
+function stopwatch(p) { const g = el('g', { filter: 'url(#boil)' }, p);
+  el('rect', { x: -40, y: -250, width: 80, height: 50, rx: 12, fill: C.red, stroke: C.ink, 'stroke-width': 7 }, g);
+  el('rect', { x: -18, y: -205, width: 36, height: 30, fill: C.ink }, g);
+  el('circle', { cx: 0, cy: 0, r: 190, fill: C.cream, stroke: C.ink, 'stroke-width': 9 }, g);
+  for (let k = 0; k < 12; k++) el('rect', { x: -5, y: -176, width: 10, height: k % 3 ? 22 : 38, rx: 4, fill: C.ink, transform: `rotate(${k * 30})` }, g);
+  const hand = el('g', {}, g); el('rect', { x: -6, y: -160, width: 12, height: 170, rx: 6, fill: C.red, stroke: C.ink, 'stroke-width': 4 }, hand);
+  el('circle', { cx: 0, cy: 0, r: 18, fill: C.ink }, g); return { g, hand }; }
+function hacker(p) { const g = el('g', { filter: 'url(#boil)' }, p);
+  el('path', { d: 'M-210 330 C-210 170 -140 90 0 90 C140 90 210 170 210 330 Z', fill: '#3A3440', stroke: C.cream, 'stroke-width': 8 }, g);
+  el('path', { d: 'M-130 120 C-140 -40 -70 -120 0 -120 C70 -120 140 -40 130 120 C110 170 -110 170 -130 120 Z', fill: '#4A4350', stroke: C.cream, 'stroke-width': 8 }, g);
+  el('ellipse', { cx: 0, cy: 30, rx: 78, ry: 98, fill: '#120F14' }, g);
+  el('rect', { x: -48, y: 12, width: 96, height: 16, rx: 8, fill: C.teal }, g);
+  el('rect', { x: -170, y: 230, width: 340, height: 120, rx: 14, fill: '#CFC7BC', stroke: C.cream, 'stroke-width': 6 }, g); return g; }
+function laptop(p) { const g = el('g', { filter: 'url(#boil)' }, p);
+  el('rect', { x: -330, y: -230, width: 660, height: 420, rx: 26, fill: C.ink, stroke: C.ink, 'stroke-width': 7 }, g);
+  el('rect', { x: -300, y: -200, width: 600, height: 360, rx: 10, fill: C.cream }, g);
+  el('path', { d: 'M-400 190 L400 190 L360 240 L-360 240 Z', fill: C.yellow, stroke: C.ink, 'stroke-width': 7, 'stroke-linejoin': 'round' }, g); return g; }
+function tower(p) { const g = el('g', { filter: 'url(#boil)' }, p);
+  el('rect', { x: -190, y: -560, width: 380, height: 760, rx: 10, fill: C.cream, stroke: C.ink, 'stroke-width': 8 }, g);
+  const wins = [];
+  for (let r = 0; r < 9; r++) for (let c = 0; c < 4; c++) wins.push(el('rect', { x: -150 + c * 80, y: -500 + r * 76, width: 50, height: 46, rx: 6, fill: C.ink }, g));
+  el('rect', { x: -60, y: 110, width: 120, height: 90, fill: C.ink }, g); return { g, wins }; }
+// usb01 hook sample (Tamil, 16:9, Halftone Dossier in the owner's palette). Spliced after the knight01 helpers by tools/build_usb01_sample.py.
+const world = document.getElementById('world'), cam = document.getElementById('cam'), hud = document.getElementById('hud'),
+  wipe = document.getElementById('wipe'), flash = document.getElementById('flash'), maxL = document.getElementById('maxL'), capL = document.getElementById('capL');
+const scenes = [];
+function scene(t0, t1, build) { const g = el('g', {}, world); const s = { g, t0, t1 }; s.update = build(g, s); scenes.push(s); return s; }
+const WT = [[0.27, 1.13, 3.25, 3.565, 3.691, 4.13, 4.13, 4.635, 4.887, 5.138, 5.378, 6.28, 6.614, 7.12, 7.482, 7.616, 7.883, 8.58], [10.08, 10.47, 11.72, 12.13, 12.13, 12.572, 13.165, 14.01, 14.435, 14.99, 15.342, 16.14, 16.64, 16.64, 17.17, 17.17, 17.17, 17.69, 18.179, 18.618], [19.98, 20.489, 20.93, 21.65, 22.34, 23.08, 23.08, 23.562, 23.954, 24.416, 25.31, 25.6, 25.94, 26.21, 26.21, 27.01], [28.22, 28.512, 29.211, 29.357, 29.649, 30.23, 30.56, 31.06, 31.457, 33.14, 33.72, 34.04, 34.38, 34.827, 35.142, 35.633, 35.885, 36.41, 36.892, 37.78, 38.22], [38.91, 39.136, 39.534, 39.76, 40.65, 40.87, 41.375, 42.18, 42.445, 42.82, 43.46, 44.07, 44.58, 44.85, 45.117, 45.67, 46.27, 46.94, 48.44, 49.292, 49.879, 50.92, 50.994, 51.171, 51.208, 51.348, 51.456, 51.511, 51.603, 51.696, 52.26, 52.79, 53.12, 53.351, 53.74, 54.195], [55.21, 55.73, 56.24, 56.462, 56.89, 57.384, 57.978, 58.307, 59.19, 59.52, 60.11, 60.5, 60.96, 61.318], [62.11, 62.77, 63.63, 63.81, 64.212, 64.552, 64.963, 65.55, 66.09, 66.09, 66.37, 66.839, 67.31, 67.679, 68.63, 68.989, 69.298, 69.645, 70.43, 70.73, 71.16, 71.391, 71.75, 72.7, 72.974, 73.248, 73.522, 74.103, 74.465, 75.057], [75.98, 76.28, 76.684, 77.65, 78.2, 78.56, 78.56, 79.1, 79.362, 79.95, 80.239, 81.35, 81.68, 82.34, 82.34, 82.81, 83.75, 83.997, 84.6, 84.828, 85.076, 85.57, 86.065, 87.1, 87.63, 87.63, 88.302, 89.07, 89.77, 89.77, 90.24, 90.69, 91.64, 91.926, 92.155, 92.96, 93.425, 94.46, 94.811, 95.17, 95.452, 96.032, 96.274, 96.93, 97.89, 98.18, 98.657], [99.45, 100.13, 100.68, 100.68, 101.23, 101.681, 102.03, 102.529, 103.39, 103.732, 104.074, 104.347, 104.894, 105.29, 105.94, 106.645], [107.69, 108.05, 108.81, 108.81, 109.22, 109.57, 109.872, 110.85, 111.45, 111.45, 112.17, 112.479, 112.875], [113.75, 113.988, 114.5, 114.5, 114.5, 114.88, 116.66, 116.762, 116.955, 117.39, 117.942, 118.583, 119.56, 120.36, 121.61, 122.5, 122.87, 123.215, 124.36, 125.38, 126.62, 126.79, 127.22, 127.788, 128.163, 128.333, 128.84, 129.04, 129.04, 130.36, 130.68, 130.68, 131.179, 131.63, 131.63, 131.961, 132.241, 132.418, 132.96, 133.337, 134.015, 134.678, 135.44], [136.59, 137.2, 137.897, 138.294, 139.229, 140.42, 140.56, 140.64, 141.16, 142.29, 142.92, 142.92, 143.698, 144.2, 144.91, 145.23, 146.16, 146.16, 146.79, 147.082, 147.632, 148.08, 148.464, 149.6, 149.917], [151.32, 151.686, 152.223, 153.0, 153.34, 153.82, 153.82, 154.88, 155.359, 156.22, 156.94, 156.94, 157.47, 158.68, 159.32, 159.619, 160.27, 160.58, 160.75, 161.545, 161.772], [162.71, 163.41, 163.72, 164.026, 164.64, 164.95, 165.25, 166.01, 166.59, 166.59, 166.96, 167.18, 168.21, 168.61, 169.19, 169.19, 169.5, 169.6, 170.2, 170.476, 171.164, 171.77, 172.5, 172.73, 173.38, 174.51, 174.84, 175.32, 175.91, 175.91, 176.13, 176.13, 176.92, 177.433, 177.864, 178.92, 179.25, 179.588, 180.21, 181.19, 181.74, 181.74, 181.972, 182.454, 182.711, 183.14, 183.66, 183.826, 184.351], [185.52, 186.14, 186.14, 187.44, 187.867, 188.51, 188.86, 189.125, 189.251, 189.68, 189.979, 190.28, 191.27, 191.92, 192.583, 192.928, 193.61, 194.43, 194.6, 195.152, 195.484, 195.76, 196.34, 196.68, 196.906, 197.445, 198.03, 198.03, 199.48, 200.078, 200.54, 200.893, 201.735, 202.53], [203.31, 205.33, 205.72, 206.84, 206.883, 207.15, 207.366, 207.583, 208.26, 208.26, 208.751, 209.119, 209.39, 209.78, 210.136, 210.677, 211.85, 212.72, 213.009, 213.369, 213.781, 214.66, 214.66, 215.12, 215.65, 215.65, 216.88, 217.604, 218.07, 218.5, 218.7], [219.95, 220.55, 221.34, 221.34, 221.645, 222.56, 222.665, 223.49, 224.04, 224.844, 225.173, 226.52, 226.83, 227.7, 228.081, 228.409, 229.13, 229.393, 229.96, 230.23, 230.731, 231.36, 231.61, 232.7, 233.39, 233.71, 233.962, 234.37, 234.91, 235.83, 236.46, 237.101, 237.45, 237.71, 238.172, 238.337], [239.92, 240.48, 240.48, 241.145, 241.48, 241.865, 242.4, 242.73, 243.6, 243.86, 244.39, 244.39, 244.737, 245.257, 245.73, 246.007, 246.93, 247.183, 247.74, 247.74, 248.044, 248.54, 248.96, 249.492, 249.86, 250.41, 250.833, 251.22, 251.76, 252.13, 252.13, 252.82, 253.526, 254.43, 254.81, 255.07, 255.48, 255.69, 256.47, 256.98, 257.48, 257.48, 258.22, 258.22, 258.601, 258.964], [259.81, 260.45, 260.45, 260.961, 261.206, 261.55, 262.113, 263.03, 263.91, 264.56, 264.56, 264.847, 265.1, 265.48, 265.986, 266.75, 266.914, 267.57, 268.11, 268.11, 268.11, 268.707, 269.33, 269.81, 269.81, 270.583, 271.25, 272.54, 272.75, 272.971, 273.402, 274.87, 275.419, 276.38, 276.94, 277.397, 277.96, 278.26, 278.8, 279.414, 280.45, 280.674, 281.037], [281.84, 282.17, 282.98, 282.98, 283.94, 284.74, 284.74, 285.04, 285.356, 285.94, 286.99, 287.488, 287.772, 288.07, 288.666, 288.97, 289.68, 290.047, 290.5, 291.44, 291.44, 291.806], [292.97, 293.608, 294.34, 294.34, 294.625, 295.8, 296.171, 296.63, 296.849, 297.412, 297.76, 298.18, 299.38, 299.713, 300.26, 300.811, 301.6, 301.6, 302.31, 302.553, 303.297, 303.574, 303.796], [304.66, 305.393, 305.989, 306.28, 306.662, 307.7, 307.777, 308.25, 309.38, 309.94, 310.289, 311.17, 311.412, 311.92, 312.35, 312.83, 312.83, 313.2, 313.78, 314.056, 314.717, 314.855, 315.338, 315.682, 316.76, 316.977, 317.194, 317.321, 317.74, 318.76, 319.125, 319.959, 321.2, 321.53, 322.26, 322.26, 322.8, 323.106, 323.807, 324.131, 324.7, 324.77, 325.35, 325.76, 326.0, 326.49, 326.76, 327.158], [327.99, 328.62, 329.047, 329.94, 330.275, 330.543, 330.811, 331.266, 331.735, 332.35, 332.834, 333.55, 333.907, 334.215, 334.83, 335.127, 335.473, 335.768, 336.41, 336.754], [337.48, 337.696, 338.021, 338.99, 339.96, 340.36, 340.36, 340.814, 342.26, 342.596, 343.22, 343.5, 344.02, 344.02, 344.81, 345.36, 345.76, 346.6, 347.19, 347.19, 347.557, 348.22, 348.22, 349.57, 350.26, 350.9, 351.15, 351.77, 351.77, 352.41, 352.41, 353.09, 353.443, 354.33, 354.98, 355.83, 355.83, 356.13, 356.13, 356.74], [357.79, 358.067, 358.47, 359.35, 359.82, 360.08, 360.35, 361.088, 361.82, 362.59, 362.59, 363.164, 363.79, 364.299, 364.75, 365.069, 365.33, 365.59, 365.917, 366.295, 367.58, 368.02, 368.02, 368.555, 369.18, 369.18, 369.659, 370.042, 370.611, 371.03, 371.71, 372.19, 372.19, 372.75, 372.75], [373.83, 374.105, 374.517, 375.42, 376.19, 376.19, 376.795, 377.302, 377.76, 378.132, 378.51, 378.92, 379.261, 379.819, 380.74, 381.029, 381.48, 381.48, 381.9, 382.94, 383.52, 383.865, 384.53, 385.3, 385.5, 385.803, 386.33, 387.4, 388.27, 388.61, 388.891, 389.58, 389.58, 390.09, 390.443, 391.41, 391.41], [392.74, 392.981, 393.347, 393.9, 394.22, 394.92, 395.166, 395.67, 395.67, 396.78, 397.4, 397.4, 397.967], [398.95, 399.333, 399.461, 399.895, 400.342, 400.85, 401.9, 402.289, 402.625, 403.16, 404.07, 404.396, 404.657, 405.048, 405.45, 405.74, 406.144, 406.274, 406.62, 407.083, 407.852, 408.165, 408.491, 409.0, 409.0, 409.34, 409.978, 411.08, 411.54, 411.54, 412.47, 412.752, 413.22, 413.47, 414.113, 414.97, 415.42, 415.59, 416.46, 416.46, 417.037, 417.36, 417.55]];                       // WT[beat][word] = absolute start time
+const T = (b, i) => WT[b][i];
+const K = {"s2": 4.03, "s3": 6.18, "s4": 10.05, "s5": 13.86, "s6": 19.96, "s7": 22.19, "s8": 28.19, "s9": 32.99, "c1a": 38.88, "c1b": 46.84, "c1c": 55.18, "c1d": 62.08, "c1e": 68.53, "c1f": 75.95, "c1g": 83.65, "c1h": 94.36, "c1i": 99.42, "c2card": 107.66, "c2a": 109.12, "c2b": 113.73, "c2c": 130.26, "c2d": 136.56, "c2e": 151.29, "c2f": 158.58, "c2g": 162.69, "c2h": 174.41, "c2i": 178.82, "c2j": 185.49, "c2k": 191.17, "c2l": 199.38, "c3card": 203.28, "c3b": 207.05, "c3c": 216.78, "c3d": 219.93, "c3e": 232.6, "c3f": 239.89, "c3g": 246.83, "c3h": 254.33, "c4card": 259.78, "c4a": 263.81, "c4b": 276.28, "c4c": 281.81, "c4d": 292.94, "c4e": 304.64, "c4f": 316.66, "c4g": 321.1, "c5card": 327.97, "c5a": 337.45, "c5b": 354.23, "c5c": 357.77, "c5d": 367.48, "c5e": 373.81, "c5f": 387.3, "o1": 392.71, "o2": 398.92, "end": 420.11};
+let hudUpdate = () => {}, wipeUpdate = () => {}, capUpdate = () => {}, maxUpdate = () => {};
+
+const META = {"dark": [[10.05, 13.86], [13.86, 19.96], [19.96, 22.19], [22.19, 28.19], [83.65, 94.36], [94.36, 99.42], [99.42, 107.66], [107.66, 109.12], [113.73, 130.26], [136.56, 151.29], [158.58, 162.69], [174.41, 178.82], [185.49, 191.17], [199.38, 203.28], [203.28, 207.05], [216.78, 219.93], [232.6, 239.89], [239.89, 246.83], [246.83, 254.33], [254.33, 259.78], [259.78, 263.81], [304.64, 316.66], [321.1, 327.97], [327.97, 337.45], [398.92, 420.11], [37.68, 38.88]], "cards": [[37.68, 38.88], [107.66, 109.12], [203.28, 207.05], [259.78, 263.81], [327.97, 337.45]], "chips": [[0, 38.88, "HOOK · JUICE JACKING", "AIRPORT"], [38.88, 107.66, "CHAPTER 1 · INSIDE THE CABLE", "4 WIRES"], [107.66, 203.28, "CHAPTER 2 · 2 DANGERS", "3 SEC"], [203.28, 259.78, "CHAPTER 3 · HACKER CABLE", "O.MG"], [259.78, 327.97, "CHAPTER 4 · ALLOW?", "3 REASONS"], [327.97, 392.71, "CHAPTER 5 · 3 WAYS", "SAFE"], [392.71, 398.92, "OUTRO", "LIKE"], [398.92, 421.11, "NEXT VIDEO", "AI SCAM"]], "max": [[4.08, 6.18, {"brows": "worried", "eyes": "wide", "mouth": "wavy", "arms": "phone", "extra": ["sweat"]}], [6.18, 10.05, {"brows": "up", "eyes": "open", "mouth": "smile", "arms": "point"}], [18.418, 19.96, {"brows": "high", "eyes": "wide", "mouth": "shock", "arms": "hands-up", "extra": ["bang"]}], [29.649, 32.99, {"brows": "focused", "eyes": "squint", "mouth": "flat", "arms": "chin"}], [32.99, 37.68, {"brows": "up", "eyes": "happy", "mouth": "grin", "arms": "thumbs", "extra": ["spark"]}], [38.980000000000004, 46.84, {"brows": "focused", "eyes": "squint", "mouth": "flat", "arms": "chin"}], [76.05, 83.65, {"brows": "up", "eyes": "open", "mouth": "smile", "arms": "point"}], [207.15, 216.78, {"brows": "up", "eyes": "happy", "mouth": "grin", "arms": "thumbs"}], [276.38, 281.81, {"brows": "worried", "eyes": "open", "mouth": "flat", "arms": "shrug", "extra": ["question"]}], [392.81, 398.92, {"brows": "up", "eyes": "happy", "mouth": "grin", "arms": "point", "extra": ["spark"]}], [399.02000000000004, 421.11, {"brows": "up", "eyes": "open", "mouth": "smile", "arms": "point"}]], "wipes": [[4.03, "#FF6B00"], [6.18, "#3B82F6"], [10.05, "#0F172A"], [13.86, "#EF4444"], [19.96, "#1F1A17"], [22.19, "#10B981"], [28.19, "#FBBF24"], [32.99, "#FF6B00"], [38.88, "#3B82F6"], [46.84, "#0F172A"], [55.18, "#EF4444"], [62.08, "#1F1A17"], [68.53, "#10B981"], [75.95, "#FBBF24"], [83.65, "#FF6B00"], [94.36, "#3B82F6"], [99.42, "#0F172A"], [107.66, "#EF4444"], [109.12, "#1F1A17"], [113.73, "#10B981"], [130.26, "#FBBF24"], [136.56, "#FF6B00"], [151.29, "#3B82F6"], [158.58, "#0F172A"], [162.69, "#EF4444"], [174.41, "#1F1A17"], [178.82, "#10B981"], [185.49, "#FBBF24"], [191.17, "#FF6B00"], [199.38, "#3B82F6"], [203.28, "#0F172A"], [207.05, "#EF4444"], [216.78, "#1F1A17"], [219.93, "#10B981"], [232.6, "#FBBF24"], [239.89, "#FF6B00"], [246.83, "#3B82F6"], [254.33, "#0F172A"], [259.78, "#EF4444"], [263.81, "#1F1A17"], [276.28, "#10B981"], [281.81, "#FBBF24"], [292.94, "#FF6B00"], [304.64, "#3B82F6"], [316.66, "#0F172A"], [321.1, "#EF4444"], [327.97, "#1F1A17"], [337.45, "#10B981"], [354.23, "#FBBF24"], [357.77, "#FF6B00"], [367.48, "#3B82F6"], [373.81, "#0F172A"], [387.3, "#EF4444"], [392.71, "#1F1A17"], [398.92, "#10B981"]]};
+const isDark = (t) => META.dark.some(([a, b]) => t >= a && t < b);
+const isCard = (t) => META.cards.some(([a, b]) => t >= a && t < b);
+function buildAll() {
+  const head = (g, s, { x = 90, y = 230, max = 120, fill = C.ink, sh = C.orange, anchor = 'start' } = {}) => {
+    y = Math.max(y, 255); const avail = anchor === 'middle' ? 2 * Math.min(x, 1920 - x) - 160 : 1840 - x;
+    const sz = Math.min(max, avail / measure(s, 100, F.slab, 400) * 100);
+    return chars(g, s, { x, y, size: sz, family: F.slab, weight: 400, fill, anchor, shadow: { fill: sh, dx: 7, dy: 7 } }); };
+  const tag = (p, s, { size = 32, fill = C.ink, col = C.cream } = {}) => { const g = el('g', {}, p); const w = measure(s, size, F.mono, 800) + 40;
+    el('rect', { x: -w / 2, y: -size * .9, width: w, height: size * 1.5, rx: 10, fill, stroke: C.ink, 'stroke-width': 5 }, g);
+    txt(g, s, { x: 0, y: size * .2, 'font-size': size, 'font-family': F.mono, 'font-weight': 800, fill: col, 'text-anchor': 'middle' }); return g; };
+  const drop = (t, t0, y1, d = .4) => lerp(1500, y1, E.back(seg(t, t0, t0 + d)));
+  const slideX = (t, t0, x1, from = 2300, d = .4) => lerp(from, x1, E.back(seg(t, t0, t0 + d)));
+  const phone = (p, s = 1, scr = '#334155') => { const g = el('g', { filter: 'url(#boil)' }, p);
+    el('rect', { x: -95 * s, y: -190 * s, width: 190 * s, height: 380 * s, rx: 32 * s, fill: C.ink }, g);
+    const screen = el('rect', { x: -80 * s, y: -165 * s, width: 160 * s, height: 315 * s, rx: 14 * s, fill: scr }, g);
+    el('rect', { x: -26 * s, y: -180 * s, width: 52 * s, height: 8 * s, rx: 4 * s, fill: '#475569' }, g); return { g, screen }; };
+  const laptop = (p) => { const g = el('g', { filter: 'url(#boil)' }, p);
+    el('rect', { x: -230, y: -170, width: 460, height: 300, rx: 18, fill: C.ink }, g);
+    const scr = el('rect', { x: -206, y: -148, width: 412, height: 256, rx: 8, fill: '#111827' }, g);
+    el('path', { d: 'M-290 130 L290 130 L260 170 L-260 170 Z', fill: '#475569', stroke: C.ink, 'stroke-width': 6, 'stroke-linejoin': 'round' }, g);
+    for (let k = 0; k < 6; k++) el('rect', { x: -180, y: -125 + k * 36, width: 120 + (k * 53) % 200, height: 14, rx: 4, fill: k % 2 ? '#22C55E' : '#16A34A', opacity: .8 }, g);
+    return { g, scr }; };
+  const hacker = (p) => { const g = el('g', { filter: 'url(#boil)' }, p);
+    el('path', { d: 'M-200 320 C-200 160 -130 80 0 80 C130 80 200 160 200 320 Z', fill: '#111827', stroke: C.red, 'stroke-width': 6 }, g);
+    el('path', { d: 'M-120 110 C-130 -50 -60 -130 0 -130 C60 -130 130 -50 120 110 C100 160 -100 160 -120 110 Z', fill: '#1F2937', stroke: C.red, 'stroke-width': 6 }, g);
+    el('ellipse', { cx: 0, cy: 20, rx: 72, ry: 90, fill: '#05070D' }, g); el('rect', { x: -44, y: 4, width: 88, height: 14, rx: 7, fill: C.red }, g); return g; };
+  const kiosk = (p) => { const g = el('g', { filter: 'url(#boil)' }, p);
+    el('rect', { x: -230, y: -330, width: 460, height: 660, rx: 30, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 10 }, g);
+    el('rect', { x: -230, y: -330, width: 460, height: 110, rx: 30, fill: C.blue, stroke: C.ink, 'stroke-width': 10 }, g);
+    txt(g, 'FREE CHARGING', { x: 0, y: -258, 'font-size': 44, 'font-family': F.sans, 'font-weight': 900, fill: '#FFFFFF', 'text-anchor': 'middle' });
+    const ports = [-120, 0, 120].map(y => { el('rect', { x: -100, y: y - 35, width: 200, height: 70, rx: 12, fill: C.ink }, g); el('rect', { x: -74, y: y - 17, width: 148, height: 34, rx: 6, fill: '#64748B' }, g); return y; });
+    txt(g, 'USB', { x: 0, y: 260, 'font-size': 52, 'font-family': F.bagel, fill: C.ink, 'text-anchor': 'middle' }); return { g, ports }; };
+  const icon = (p, kind) => { const g = el('g', { filter: 'url(#boil)' }, p);
+    el('rect', { x: -70, y: -70, width: 140, height: 140, rx: 30, fill: kind === 'upi' ? C.green : kind === 'otp' ? C.blue : C.orange, stroke: C.ink, 'stroke-width': 7 }, g);
+    if (kind === 'photo') { el('rect', { x: -40, y: -30, width: 80, height: 60, rx: 6, fill: C.cream }, g); el('path', { d: 'M-34 24 L-10 -6 L8 14 L18 2 L34 24 Z', fill: C.green }, g); el('circle', { cx: 18, cy: -14, r: 8, fill: C.yellow }, g); }
+    if (kind === 'otp') { el('path', { d: 'M-22 -6 L-22 -26 C-22 -50 22 -50 22 -26 L22 -6', fill: 'none', stroke: C.cream, 'stroke-width': 10 }, g); el('rect', { x: -36, y: -8, width: 72, height: 54, rx: 8, fill: C.cream }, g); txt(g, 'OTP', { x: 0, y: 30, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.blue, 'text-anchor': 'middle' }); }
+    if (kind === 'upi') { txt(g, '₹', { x: 0, y: 32, 'font-size': 96, 'font-family': F.sans, 'font-weight': 900, fill: C.cream, 'text-anchor': 'middle' }); }
+    return g; };
+  const shield = (p, n) => { const g = el('g', { filter: 'url(#boil)' }, p);
+    el('path', { d: 'M0 -120 L100 -80 C100 20 70 90 0 130 C-70 90 -100 20 -100 -80 Z', fill: C.green, stroke: C.ink, 'stroke-width': 9, 'stroke-linejoin': 'round' }, g);
+    txt(g, String(n), { x: 0, y: 40, 'font-size': 120, 'font-family': F.bagel, fill: C.cream, 'text-anchor': 'middle' }); return g; };
+  const cableTo = (p, d, col = C.cream, w = 16) => el('path', { d, fill: 'none', stroke: col, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-dasharray': 2000, 'stroke-dashoffset': 2000 }, p);
+
+  // ---------- extra props for the full video ----------
+  const BG = (g, kind = 'cream', cx = 960, cy = 560) => {
+    if (kind === 'dark') { bg(g, C.slate); halftone(g, { color: C.slate2, step: 26, angle: 20, f: radial(cx, cy, 1000, .9), maxK: .7 }); halftone(g, { color: '#7F1D1D', step: 22, angle: 60, f: edge(1250, 1.3), maxK: .6 }).setAttribute('class', 'mul'); return; }
+    if (kind === 'green') { bg(g, C.paper); halftone(g, { color: '#A7F3D0', step: 24, angle: 15, f: radial(cx, cy, 820, 1.0), maxK: .64 }); halftone(g, { color: '#6EE7B7', step: 22, angle: 60, f: edge(1300, 1.4), maxK: .5 }).setAttribute('class', 'mul'); return; }
+    if (kind === 'blue') { bg(g, C.paper); halftone(g, { color: '#BFDBFE', step: 24, angle: 15, f: radial(cx, cy, 800, 1.0), maxK: .62 }); halftone(g, { color: C.peach, step: 22, angle: 60, f: edge(1300, 1.4), maxK: .5 }).setAttribute('class', 'mul'); return; }
+    bg(g, C.paper); halftone(g, { color: '#FCD9B6', step: 24, angle: 15, f: radial(cx, cy, 820, 1.0), maxK: .64 }); halftone(g, { color: C.peach, step: 22, angle: 60, f: edge(1300, 1.4), maxK: .5 }).setAttribute('class', 'mul'); };
+  const chapterCard = (g, n, title, col = C.orange, bgc = C.ink) => {
+    bg(g, bgc); halftone(g, { color: bgc === C.ink ? '#3A2E26' : '#065F46', step: 26, angle: 20, f: radial(960, 540, 900, .9), maxK: .62 });
+    const k = chars(g, `CHAPTER ${n}`, { x: 960, y: 430, size: 70, family: F.mono, weight: 800, fill: col, anchor: 'middle' });
+    const h = chars(g, title, { x: 960, y: 600, size: Math.min(110, 1700 / measure(title, 100, F.slab, 400) * 100), family: F.slab, weight: 400, fill: C.cream, anchor: 'middle', shadow: { fill: col, dx: 7, dy: 7 } });
+    const bar = el('rect', { x: 560, y: 660, width: 0, height: 14, rx: 7, fill: col }, g);
+    return (t, t0) => { charsPop(k, t, t0 + .05, .03, .3, 40); charsPop(h, t, t0 + .25, .025, .35, 60); bar.setAttribute('width', (800 * E.out(seg(t, t0 + .3, t0 + .9))).toFixed(0)); }; };
+  const env = (p, col = C.blue) => { const g = el('g', {}, p); el('rect', { x: -28, y: -19, width: 56, height: 38, rx: 5, fill: C.cream, stroke: col, 'stroke-width': 5 }, g); el('path', { d: 'M-28 -19 L0 4 L28 -19', fill: 'none', stroke: col, 'stroke-width': 5 }, g); return g; };
+  const bugP = (p, s = 1) => { const g = el('g', { filter: 'url(#boil)' }, p);
+    [-1, 1].forEach(d => { for (let k = -1; k <= 1; k++) el('line', { x1: 0, y1: k * 16 * s, x2: d * 44 * s, y2: (k * 22 - 6) * s, stroke: C.ink, 'stroke-width': 6 * s, 'stroke-linecap': 'round' }, g); });
+    el('ellipse', { cx: 0, cy: 4 * s, rx: 28 * s, ry: 36 * s, fill: C.red, stroke: C.ink, 'stroke-width': 6 * s }, g); el('circle', { cx: 0, cy: -34 * s, r: 16 * s, fill: C.ink }, g);
+    el('line', { x1: 0, y1: -20 * s, x2: 0, y2: 38 * s, stroke: C.ink, 'stroke-width': 4 * s }, g); return g; };
+  const popup = (p, title, body, a = 'DENY', b = 'ALLOW', w = 560) => { const g = el('g', { filter: 'url(#boil)' }, p);
+    el('rect', { x: -w / 2, y: -150, width: w, height: 300, rx: 26, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, g);
+    txt(g, title, { x: 0, y: -70, 'font-size': 36, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' });
+    txt(g, body, { x: 0, y: -20, 'font-size': 26, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'middle' });
+    const A = el('g', {}, g), Bt = el('g', {}, g);
+    el('rect', { x: -w / 2 + 30, y: 40, width: w / 2 - 45, height: 80, rx: 16, fill: '#E2E8F0', stroke: C.ink, 'stroke-width': 5 }, A); txt(A, a, { x: -w / 4 + 8, y: 92, 'font-size': 34, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' });
+    const bR = el('rect', { x: 15, y: 40, width: w / 2 - 45, height: 80, rx: 16, fill: C.blue, stroke: C.ink, 'stroke-width': 5 }, Bt); txt(Bt, b, { x: w / 4 - 8, y: 92, 'font-size': 34, 'font-family': F.sans, 'font-weight': 900, fill: '#FFFFFF', 'text-anchor': 'middle' });
+    return { g, A, Bt, bR }; };
+  const mark = (p, ok, s = 1) => { const g = el('g', {}, p); el('circle', { r: 46 * s, fill: ok ? C.green : C.red, stroke: C.ink, 'stroke-width': 6 }, g);
+    if (ok) el('path', { d: `M${-22 * s} 0 L${-6 * s} ${18 * s} L${24 * s} ${-18 * s}`, fill: 'none', stroke: C.cream, 'stroke-width': 11 * s, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+    else el('path', { d: `M${-18 * s} ${-18 * s} L${18 * s} ${18 * s} M${18 * s} ${-18 * s} L${-18 * s} ${18 * s}`, stroke: C.cream, 'stroke-width': 11 * s, 'stroke-linecap': 'round' }, g); return g; };
+  const wires4 = (p, len = 1000) => { const g = el('g', { filter: 'url(#boil)' }, p); const W4 = [];
+    [[C.red, -96], ['#111827', -32], [C.green, 32], ['#F8FAFC', 96]].forEach(([col, y]) => { el('path', { d: `M0 ${y} L${len} ${y}`, stroke: C.ink, 'stroke-width': 40, 'stroke-linecap': 'round' }, g);
+      W4.push(el('path', { d: `M0 ${y} L${len} ${y}`, stroke: col, 'stroke-width': 28, 'stroke-linecap': 'round' }, g)); }); return { g, W4 }; };
+  const socket = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('rect', { x: -150, y: -150, width: 300, height: 300, rx: 30, fill: '#F1F5F9', stroke: C.ink, 'stroke-width': 9 }, g);
+    [[-55, 40], [55, 40], [0, -55]].forEach(([x, y], k) => el('circle', { cx: x, cy: y, r: k === 2 ? 30 : 24, fill: C.ink }, g)); return g; };
+  const adapter = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('rect', { x: -90, y: -110, width: 180, height: 220, rx: 26, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 8 }, g);
+    el('rect', { x: -40, y: 60, width: 80, height: 26, rx: 6, fill: C.ink }, g); txt(g, '⚡', { x: 0, y: 10, 'font-size': 70, 'font-family': F.sans, fill: C.orange, 'text-anchor': 'middle' }); return g; };
+  const powerbank = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('rect', { x: -110, y: -190, width: 220, height: 380, rx: 30, fill: C.slate2, stroke: C.ink, 'stroke-width': 8 }, g);
+    for (let k = 0; k < 4; k++) el('rect', { x: -60, y: -120 + k * 70, width: 120, height: 48, rx: 8, fill: C.green }, g); txt(g, 'POWER BANK', { x: 0, y: 170, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' }); return g; };
+  const toggleP = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); const bgR = el('rect', { x: -70, y: -38, width: 140, height: 76, rx: 38, fill: C.green, stroke: C.ink, 'stroke-width': 6 }, g);
+    const knob = el('circle', { cx: 32, cy: 0, r: 28, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 5 }, g); return { g, bgR, knob }; };
+  const keyboardP = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('rect', { x: -330, y: -110, width: 660, height: 220, rx: 22, fill: C.slate2, stroke: C.ink, 'stroke-width': 8 }, g); const keys = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) keys.push(el('rect', { x: -300 + c * 60, y: -85 + r * 58, width: 50, height: 48, rx: 8, fill: '#CBD5E1' }, g)); return { g, keys }; };
+  const house = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('path', { d: 'M-160 -40 L0 -170 L160 -40 Z', fill: C.red, stroke: C.ink, 'stroke-width': 8, 'stroke-linejoin': 'round' }, g);
+    el('rect', { x: -130, y: -40, width: 260, height: 200, fill: C.cream, stroke: C.ink, 'stroke-width': 8 }, g); el('rect', { x: -30, y: 60, width: 60, height: 100, fill: C.orange, stroke: C.ink, 'stroke-width': 6 }, g); return g; };
+  const plane = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('path', { d: 'M-130 0 L100 -14 C130 -14 140 0 130 8 L100 14 L-130 14 Z M-20 0 L-70 -80 L-40 -80 L40 0 Z M-20 10 L-70 90 L-40 90 L40 10 Z M-120 0 L-150 -50 L-128 -50 L-100 0 Z', fill: C.blue, stroke: C.ink, 'stroke-width': 6, 'stroke-linejoin': 'round' }, g); return g; };
+  const cup = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('path', { d: 'M-60 -50 L60 -50 L50 60 L-50 60 Z', fill: C.cream, stroke: C.ink, 'stroke-width': 7 }, g);
+    el('path', { d: 'M60 -30 C100 -30 100 30 55 30', fill: 'none', stroke: C.ink, 'stroke-width': 7 }, g); el('path', { d: 'M-20 -70 C-30 -90 -10 -100 -20 -120 M10 -70 C0 -90 20 -100 10 -120', fill: 'none', stroke: '#94A3B8', 'stroke-width': 5 }, g); return g; };
+  const wifi = (p, col = C.red) => { const g = el('g', {}, p); const arcs = [30, 60, 90].map(r => el('path', { d: `M${-r} ${-r * .2} A${r} ${r} 0 0 1 ${r} ${-r * .2}`, fill: 'none', stroke: col, 'stroke-width': 12, 'stroke-linecap': 'round' }, g));
+    el('circle', { cx: 0, cy: 10, r: 10, fill: col }, g); return { g, arcs }; };
+  const whiteCable = (p) => { const g = el('g', { filter: 'url(#boil)' }, p); el('path', { d: 'M-380 0 C-200 -90 0 90 200 0', fill: 'none', stroke: C.ink, 'stroke-width': 28, 'stroke-linecap': 'round' }, g);
+    el('path', { d: 'M-380 0 C-200 -90 0 90 200 0', fill: 'none', stroke: '#FFFFFF', 'stroke-width': 16, 'stroke-linecap': 'round' }, g);
+    el('rect', { x: 190, y: -36, width: 130, height: 72, rx: 14, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, g); el('rect', { x: 318, y: -16, width: 46, height: 32, rx: 6, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 5 }, g); return g; };
+  const sticky = (p, s, col = C.yellow, size = 40) => { const g = el('g', {}, p); const w = measure(s, size, F.sans, 900) + 50;
+    el('rect', { x: -w / 2, y: -size * .95, width: w, height: size * 1.6, rx: 8, fill: col, stroke: C.ink, 'stroke-width': 5 }, g);
+    txt(g, s, { x: 0, y: size * .3, 'font-size': size, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' }); return g; };
+  // ---------- S1 AIRPORT · TRAIN · BUS STAND ----------
+  scene(0, K.s2, (g) => {
+    bg(g, C.paper);
+    halftone(g, { color: '#FCD9B6', step: 24, angle: 15, f: radial(960, 560, 900, 1.0), maxK: .66 });
+    halftone(g, { color: C.peach, step: 22, angle: 60, f: edge(1300, 1.4), maxK: .55 }).setAttribute('class', 'mul');
+    const places = [['AIRPORT', 'M-90 10 L90 -10 L110 0 L90 10 L30 14 L-20 70 L-44 70 L-10 18 L-70 22 L-90 44 L-104 44 L-96 14 Z', 0], ['TRAIN', '', 1], ['BUS STAND', '', 3]].map(([s, d, w], k) => {
+      const c = el('g', {}, g); const card = el('g', { filter: 'url(#boil)' }, c);
+      el('rect', { x: -230, y: -200, width: 460, height: 400, rx: 26, fill: C.cream, stroke: C.ink, 'stroke-width': 9 }, card);
+      el('rect', { x: -230, y: 110, width: 460, height: 90, rx: 0, fill: C.ink }, card);
+      txt(c, s, { x: 0, y: 172, 'font-size': 52, 'font-family': F.slab, fill: C.yellow, 'text-anchor': 'middle' });
+      const ic = el('g', { transform: 'translate(0 -40) scale(1.5)' }, card);
+      if (k === 0) el('path', { d, fill: C.blue, stroke: C.ink, 'stroke-width': 4, 'stroke-linejoin': 'round' }, ic);
+      if (k === 1) { el('rect', { x: -80, y: -50, width: 160, height: 100, rx: 24, fill: C.red, stroke: C.ink, 'stroke-width': 5 }, ic); el('rect', { x: -60, y: -34, width: 120, height: 34, rx: 6, fill: C.cream }, ic); el('circle', { cx: -40, cy: 62, r: 12, fill: C.ink }, ic); el('circle', { cx: 40, cy: 62, r: 12, fill: C.ink }, ic); }
+      if (k === 2) { el('rect', { x: -90, y: -50, width: 180, height: 100, rx: 16, fill: C.orange, stroke: C.ink, 'stroke-width': 5 }, ic); for (let q = 0; q < 3; q++) el('rect', { x: -76 + q * 52, y: -36, width: 44, height: 34, rx: 5, fill: C.cream }, ic); el('circle', { cx: -50, cy: 58, r: 13, fill: C.ink }, ic); el('circle', { cx: 50, cy: 58, r: 13, fill: C.ink }, ic); }
+      return { c, w }; });
+    return (t) => places.forEach(({ c, w }, k) => tf(c, 400 + k * 560, drop(t, T(0, w) - .2, 560), 1, (k - 1) * 3));
+  });
+  // ---------- S2 5% BATTERY ----------
+  scene(K.s2, K.s3, (g) => {
+    bg(g, C.paper);
+    halftone(g, { color: '#FECACA', step: 24, angle: 15, f: radial(1150, 520, 700, 1.0), maxK: .66 });
+    halftone(g, { color: C.red, step: 22, angle: 60, f: edge(1250, 1.3), maxK: .5 }).setAttribute('class', 'mul');
+    const ph = phone(g, 1.35, C.ink);
+    const bat = el('g', {}, g); el('rect', { x: -110, y: -50, width: 220, height: 100, rx: 14, fill: 'none', stroke: C.red, 'stroke-width': 12 }, bat); el('rect', { x: 112, y: -20, width: 20, height: 40, rx: 4, fill: C.red }, bat);
+    const fill = el('rect', { x: -96, y: -36, width: 20, height: 72, rx: 6, fill: C.red }, bat);
+    const pct = chars(g, '5%', { x: 1160, y: 760, size: 150, family: F.bagel, weight: 400, fill: C.red, anchor: 'middle', shadow: { fill: C.ink, dx: 7, dy: 7 } });
+    const lbl = head(g, 'BATTERY LOW!', { x: 1160, y: 230, anchor: 'middle', max: 110, sh: C.red });
+    return (t) => {
+      tf(ph.g, 1160, drop(t, K.s2, 560), 1, -3); tf(bat, 1160, 470); op(bat, t > K.s2 + .25 ? (Math.floor(t * 3) % 2 ? .35 : 1) : 0);
+      charsPop(pct, t, T(0, 7) - .1, .08, .35, 80); charsPop(lbl, t, K.s2 + .05, .04);
+    };
+  });
+  // ---------- S3 PUBLIC USB PORT: plug in ----------
+  scene(K.s3, K.s4, (g) => {
+    bg(g, C.paper);
+    halftone(g, { color: '#BFDBFE', step: 24, angle: 15, f: radial(1100, 560, 760, 1.0), maxK: .62 });
+    halftone(g, { color: C.peach, step: 22, angle: 60, f: edge(1300, 1.4), maxK: .5 }).setAttribute('class', 'mul');
+    const h = head(g, 'PUBLIC USB PORT', { x: 1150, y: 200, anchor: 'middle', max: 100 });
+    const k = kiosk(g); const ph = phone(g, .85, '#1E293B');
+    const cab = cableTo(g, 'M1230 440 C1230 650 900 700 820 640');
+    const plug = el('rect', { x: -40, y: -20, width: 80, height: 40, rx: 8, fill: C.cream, stroke: C.ink, 'stroke-width': 5 }, g);
+    const bolt = txt(g, '⚡', { x: 0, y: 0, 'font-size': 90, 'font-family': F.sans, fill: C.yellow, 'text-anchor': 'middle' });
+    return (t) => {
+      charsPop(h, t, T(0, 13) - .15, .03);
+      tf(k.g, 1230, drop(t, K.s3, 560), .9);
+      tf(ph.g, 800, drop(t, K.s3 + .15, 640), 1, 6);
+      const pl = seg(t, T(0, 16) - .3, T(0, 17) + .1); cab.setAttribute('stroke-dashoffset', (2000 * (1 - E.out(pl))).toFixed(0));
+      tf(plug, lerp(1500, 1230, E.out(pl)), lerp(760, 452, E.out(pl))); op(plug, pl > 0 ? 1 : 0);
+      op(bolt, t > T(0, 17) + .3 ? 1 : 0); tf(bolt, 800, 670, pop(t, T(0, 17) + .3, .3) || .001);
+    };
+  });
+  // ---------- S4 (dark) BEFORE IT EVEN CHARGES ----------
+  scene(K.s4, K.s5, (g) => {
+    bg(g, C.slate);
+    halftone(g, { color: C.slate2, step: 26, angle: 20, f: radial(960, 540, 1000, .9), maxK: .7 });
+    halftone(g, { color: '#7F1D1D', step: 22, angle: 60, f: edge(1250, 1.3), maxK: .6 }).setAttribute('class', 'mul');
+    const h = head(g, 'சார்ஜ் ஏறுறதுக்கு முன்னாடியே...', { x: 960, y: 230, anchor: 'middle', max: 96, fill: C.cream, sh: C.red });
+    const ph = phone(g, 1.3, '#0B1220');
+    const bat = el('g', {}, g); el('rect', { x: -90, y: -40, width: 180, height: 80, rx: 12, fill: 'none', stroke: C.cream, 'stroke-width': 9 }, bat); el('rect', { x: -78, y: -28, width: 16, height: 56, rx: 4, fill: C.red }, bat);
+    const sp = el('g', {}, g); for (let k = 0; k < 8; k++) el('rect', { x: -6, y: -60, width: 12, height: 26, rx: 6, fill: C.cream, opacity: (k + 1) / 8, transform: `rotate(${k * 45})` }, sp);
+    const st = stampEl(g, 'CHARGING...?', { size: 70, color: C.red });
+    return (t) => {
+      charsPop(h, t, K.s4 + .05, .03);
+      tf(ph.g, 960, drop(t, K.s4, 600), 1); tf(bat, 960, 520); tf(sp, 960, 700, .9, Math.floor(t * 10) * 45);
+      stampAnim(st, t, T(1, 6) + .1, 1440, 760, -8);
+    };
+  });
+  // ---------- S5 (dark) PHOTOS · OTP · UPI pulled into the hacker's laptop ----------
+  scene(K.s5, K.s6, (g) => {
+    bg(g, C.slate);
+    halftone(g, { color: C.slate2, step: 26, angle: 20, f: radial(960, 540, 1000, .9), maxK: .7 });
+    halftone(g, { color: '#7F1D1D', step: 22, angle: 60, f: edge(1200, 1.2), maxK: .62 }).setAttribute('class', 'mul');
+    const ph = phone(g, 1.05, '#0B1220'); const lp = laptop(g); const hk = hacker(g);
+    const wire = el('path', { d: 'M520 680 C800 900 1100 900 1330 700', fill: 'none', stroke: C.cream, 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+    const path = (u) => { const p = wire.getPointAtLength(wire.getTotalLength() * u); return [p.x, p.y]; };
+    const IC = [['photo', T(1, 8)], ['otp', T(1, 10)], ['upi', T(1, 13)]].map(([k, t0]) => ({ g: icon(g, k), t0 }));
+    const st = stampEl(g, 'AT RISK', { size: 110, color: C.red });
+    return (t) => {
+      tf(ph.g, 420, drop(t, K.s5, 560), 1, -4); tf(hk, 1560, drop(t, K.s5 + .1, 520), .8); tf(lp.g, 1470, drop(t, K.s5 + .2, 660), .85, 2);
+      lp.scr.setAttribute('fill', t > T(1, 8) ? (Math.floor(t * 8) % 2 ? '#3F0D0D' : '#111827') : '#111827');
+      IC.forEach(({ g: c, t0 }, k) => { const u = seg(t, t0 - .1, t0 + .9); if (t < t0 - .1) { op(c, 0); return; } op(c, u < 1 ? 1 : 0);
+        const [x, y] = u < .15 ? [420, lerp(560, 420, u / .15)] : path(E.io((u - .15) / .85)); tf(c, x, u < .15 ? y : y - 60, lerp(1, .5, u)); });
+      stampAnim(st, t, T(1, 19) + .1, 960, 300, -7);
+    };
+  });
+  // ---------- S6 (dark) JUICE JACKING title slam ----------
+  scene(K.s6, K.s7, (g) => {
+    bg(g, C.slate);
+    halftone(g, { color: '#7F1D1D', step: 26, angle: 30, f: radial(960, 540, 900, .9), maxK: .72 });
+    const a = chars(g, 'JUICE', { x: 960, y: 470, size: 230, family: F.slab, weight: 400, fill: C.red, anchor: 'middle', shadow: { fill: C.cream, dx: 10, dy: 10 } });
+    const b = chars(g, 'JACKING', { x: 960, y: 720, size: 230, family: F.slab, weight: 400, fill: C.cream, anchor: 'middle', shadow: { fill: C.red, dx: 10, dy: 10 } });
+    const ta = tag(g, 'ஜூஸ் ஜாக்கிங்', { size: 40, fill: C.orange });
+    const bars = el('g', {}, g); const B = []; const rr = rng(4); for (let k = 0; k < 7; k++) B.push([el('rect', { x: 0, y: 0, width: 1920, height: 10 + rr() * 40, fill: k % 2 ? C.red : '#22D3EE', opacity: .55 }, bars), rr()]);
+    return (t) => {
+      charsPop(a, t, T(2, 2) - .1, .05, .3, 120); charsPop(b, t, T(2, 3) - .1, .05, .3, 120);
+      tf(ta, 960, drop(t, T(2, 3) + .3, 860, .3));
+      const gl = (t > T(2, 2) && t < T(2, 2) + .25) || (t > T(2, 3) + .1 && t < T(2, 3) + .3); op(bars, gl ? 1 : 0);
+      B.forEach(([r, q], k) => { r.setAttribute('y', ((q * 1080 + t * 3000 * (k + 1)) % 1080).toFixed(0)); });
+      tf(a.g, gl ? Math.sin(t * 90) * 18 : 0, 0); tf(b.g, gl ? -Math.sin(t * 80) * 18 : 0, 0);
+    };
+  });
+  // ---------- S7 (dark) X-RAY behind the port: hidden chip ----------
+  scene(K.s7, K.s8, (g) => {
+    bg(g, C.slate);
+    halftone(g, { color: C.slate2, step: 26, angle: 20, f: radial(1300, 540, 900, .9), maxK: .7 });
+    halftone(g, { color: '#7F1D1D', step: 22, angle: 60, f: edge(1250, 1.3), maxK: .6 }).setAttribute('class', 'mul');
+    const h = head(g, 'சாதாரண சார்ஜிங் போர்ட்?', { x: 90, y: 200, max: 96, fill: C.cream, sh: C.red });
+    const plate = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -200, y: -250, width: 400, height: 500, rx: 28, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 10 }, plate);
+    [-80, 80].forEach(y => { el('rect', { x: -100, y: y - 35, width: 200, height: 70, rx: 12, fill: C.ink }, plate); el('rect', { x: -74, y: y - 17, width: 148, height: 34, rx: 6, fill: '#64748B' }, plate); });
+    const xr = el('g', {}, g); el('circle', { r: 260, fill: '#05070D', stroke: C.red, 'stroke-width': 10 }, xr);
+    const glowR = el('circle', { r: 260, fill: 'none', stroke: C.red, 'stroke-width': 26, opacity: .35, filter: 'url(#sh)' }, xr);
+    for (let k = -4; k <= 4; k++) { el('line', { x1: -240, x2: 240, y1: k * 50, y2: k * 50, stroke: '#1E293B', 'stroke-width': 2 }, xr); el('line', { y1: -240, y2: 240, x1: k * 50, x2: k * 50, stroke: '#1E293B', 'stroke-width': 2 }, xr); }
+    const chip = el('g', { filter: 'url(#boil)' }, xr); el('rect', { x: -95, y: -85, width: 190, height: 170, rx: 16, fill: '#111827', stroke: C.red, 'stroke-width': 7 }, chip);
+    for (let k = 0; k < 5; k++) { el('rect', { x: -125, y: -70 + k * 32, width: 30, height: 12, fill: '#9CA3AF' }, chip); el('rect', { x: 95, y: -70 + k * 32, width: 30, height: 12, fill: '#9CA3AF' }, chip); }
+    const core = el('circle', { r: 42, fill: C.red }, chip); const halo = el('circle', { r: 80, fill: C.red, opacity: .35, filter: 'url(#sh)' }, chip);
+    const lab = txt(g, 'X-RAY · BEHIND THE WALL', { x: 1340, y: 880, 'font-size': 30, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+    const ill = txt(g, 'ILLUSTRATION', { x: 1860, y: 1050, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    const st = stampEl(g, 'HIDDEN CHIP?', { size: 70, color: C.red });
+    return (t) => {
+      charsPop(h, t, K.s7 + .05, .03);
+      tf(plate, lerp(960, 620, E.io(seg(t, T(2, 9) - .3, T(2, 9) + .2))), drop(t, K.s7, 580), 1);
+      const z = seg(t, T(2, 9) - .1, T(2, 9) + .4); op(xr, z > 0 ? 1 : 0); tf(xr, 1340, 560, lerp(.1, 1, E.back(z)) || .001);
+      const on = t > T(2, 13) - .1; core.setAttribute('fill', on ? (Math.floor(t * 6) % 2 ? '#F87171' : C.red) : '#3F0D0D'); op(halo, on ? .5 + .2 * Math.sin(t * 12) : 0);
+      op(lab, z); stampAnim(st, t, T(2, 15) + .05, 1340, 300, -7);
+    };
+  });
+  // ---------- S8 HOW CAN A CABLE CONTROL YOUR PHONE? ----------
+  scene(K.s8, K.s9, (g) => {
+    bg(g, C.paper);
+    halftone(g, { color: '#FCD9B6', step: 24, angle: 15, f: radial(960, 560, 800, 1.0), maxK: .64 });
+    halftone(g, { color: C.peach, step: 22, angle: 60, f: edge(1300, 1.4), maxK: .5 }).setAttribute('class', 'mul');
+    const h = head(g, 'ஒரு சாதாரண USB CABLE?', { x: 960, y: 210, anchor: 'middle', max: 100 });
+    const cab = el('g', { filter: 'url(#boil)' }, g); el('path', { d: 'M-420 0 C-200 -120 200 120 300 0', fill: 'none', stroke: C.ink, 'stroke-width': 30, 'stroke-linecap': 'round' }, cab);
+    el('path', { d: 'M-420 0 C-200 -120 200 120 300 0', fill: 'none', stroke: '#F8FAFC', 'stroke-width': 18, 'stroke-linecap': 'round' }, cab);
+    el('rect', { x: -520, y: -40, width: 110, height: 80, rx: 12, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 7 }, cab); el('rect', { x: 290, y: -34, width: 100, height: 68, rx: 12, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 7 }, cab);
+    const ph = phone(g, 1.05, '#1E293B');
+    const strings = el('g', {}, g); for (let k = 0; k < 3; k++) el('line', { x1: -60 + k * 60, y1: -320, x2: -60 + k * 60, y2: -150, stroke: C.red, 'stroke-width': 5 }, strings);
+    const bar = el('rect', { x: -130, y: -340, width: 260, height: 26, rx: 10, fill: C.red, stroke: C.ink, 'stroke-width': 5 }, strings);
+    const q = chars(g, '?', { x: 1660, y: 700, size: 300, family: F.bagel, weight: 400, fill: C.red, anchor: 'middle', shadow: { fill: C.ink, dx: 8, dy: 8 } });
+    return (t) => {
+      charsPop(h, t, K.s8 + .05, .03);
+      tf(cab, 760, drop(t, T(3, 2) - .15, 640));
+      tf(ph.g, 1350, drop(t, T(3, 6) - .2, 640), 1, 4); const c = t > T(3, 8) - .1;
+      ph.screen.setAttribute('fill', c ? (Math.floor(t * 6) % 2 ? '#7F1D1D' : C.red) : '#1E293B');
+      op(strings, c ? 1 : 0); tf(strings, 1350, 640 + Math.sin(t * 3) * 10, 1, Math.sin(t * 2) * 4);
+      charsPop(q, t, T(3, 8) + .2, .05, .35, 100);
+    };
+  });
+  // ---------- S9 3 SIMPLE WAYS -> CHAPTER 1 ----------
+  scene(K.s9, K.c1a, (g) => {
+    bg(g, C.paper);
+    halftone(g, { color: '#A7F3D0', step: 24, angle: 15, f: radial(1150, 560, 800, 1.0), maxK: .64 });
+    halftone(g, { color: '#6EE7B7', step: 22, angle: 60, f: edge(1300, 1.4), maxK: .5 }).setAttribute('class', 'mul');
+    const h = head(g, 'தப்பிக்க 3 வழிகள்', { x: 1150, y: 220, anchor: 'middle', max: 110, sh: C.green });
+    const big = chars(g, '3', { x: 640, y: 720, size: 420, family: F.bagel, weight: 400, fill: C.green, anchor: 'middle', shadow: { fill: C.ink, dx: 12, dy: 12 } });
+    const S = [1, 2, 3].map(n => shield(g, n));
+    const card = el('g', {}, g); el('rect', { x: -960, y: -540, width: 1920, height: 1080, fill: C.ink }, card);
+    halftone(card, { x0: -960, y0: -540, color: '#3A2E26', step: 26, angle: 20, f: (x, y) => radial(0, 0, 900, .9)(x - 960 + 960, y - 540 + 540), maxK: .6 });
+    const c1 = txt(card, 'CHAPTER 1', { x: 0, y: -90, 'font-size': 64, 'font-family': F.mono, 'font-weight': 800, fill: C.orange, 'text-anchor': 'middle' });
+    const c2 = txt(card, 'USB கேபிளுக்குள்ள என்ன இருக்கு?', { x: 0, y: 40, 'font-size': 76, 'font-family': F.slab, fill: C.cream, 'text-anchor': 'middle' });
+    return (t) => {
+      charsPop(h, t, T(3, 11) - .15, .03);
+      charsPop(big, t, T(3, 15) - .1, .05, .4, 160);
+      S.forEach((s, k) => tf(s, 1120 + k * 260, drop(t, T(3, 16) + k * .18, 640), .95, (k - 1) * 5));
+      const cp = seg(t, T(3, 19) - .1, T(3, 19) + .35); op(card, cp > 0 ? 1 : 0); tf(card, 960, lerp(-600, 540, E.back(cp)));
+    };
+  });
+
+  // ================= CHAPTER 1: inside the cable =================
+  // c1a: "everyone thinks a charging cable carries only power"
+  scene(K.c1a, K.c1b, (g) => {
+    BG(g, 'cream', 1150, 560);
+    const h = head(g, 'நம்ம எல்லாரும் நினைப்போம்...', { x: 1150, y: 220, anchor: 'middle', max: 96 });
+    const cab = whiteCable(g);
+    const bub = el('g', { filter: 'url(#boil)' }, g); el('ellipse', { cx: 0, cy: 0, rx: 330, ry: 120, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, bub);
+    [[-150, 150, 26], [-200, 205, 16]].forEach(([x, y, r]) => el('circle', { cx: x, cy: y, r, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 6 }, bub));
+    txt(bub, 'POWER ONLY ⚡', { x: 0, y: 22, 'font-size': 64, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' });
+    return (t) => {
+      charsPop(h, t, K.c1a + .05, .03);
+      tf(cab, 1050, drop(t, K.c1a + .1, 760), 1.1, -3);
+      tf(bub, 1250, 470, pop(t, T(4, 9) - .2, .35) || .001);
+    };
+  });
+  // c1b: "but that's not true. Cut it open: four small wires"
+  scene(K.c1b, K.c1c, (g) => {
+    BG(g, 'cream', 1000, 560);
+    const h = head(g, 'உண்மை அது இல்ல!', { x: 1000, y: 220, anchor: 'middle', max: 110, sh: C.red });
+    const st = stampEl(g, 'MYTH', { size: 120, color: C.red });
+    const top = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: 0, y: -70, width: 1100, height: 70, rx: 30, fill: '#E5E7EB', stroke: C.ink, 'stroke-width': 8 }, top);
+    const bot = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: 0, y: 0, width: 1100, height: 70, rx: 30, fill: '#E5E7EB', stroke: C.ink, 'stroke-width': 8 }, bot);
+    const w4 = wires4(g, 1000);
+    const sc = el('g', { filter: 'url(#boil)' }, g); el('path', { d: 'M0 0 L90 -30 L90 30 Z', fill: '#94A3B8', stroke: C.ink, 'stroke-width': 6 }, sc); el('circle', { cx: -26, cy: -22, r: 22, fill: 'none', stroke: C.red, 'stroke-width': 10 }, sc); el('circle', { cx: -26, cy: 22, r: 22, fill: 'none', stroke: C.red, 'stroke-width': 10 }, sc);
+    const nums = [1, 2, 3, 4].map(n => { const c = el('g', {}, g); el('circle', { r: 34, fill: C.orange, stroke: C.ink, 'stroke-width': 6 }, c); txt(c, String(n), { x: 0, y: 14, 'font-size': 44, 'font-family': F.bagel, fill: C.cream, 'text-anchor': 'middle' }); return c; });
+    const big = chars(g, '4 WIRES', { x: 1620, y: 880, size: 90, family: F.slab, weight: 400, fill: C.red, anchor: 'middle', shadow: { fill: C.ink, dx: 6, dy: 6 } });
+    return (t) => {
+      charsPop(h, t, K.c1b + .05, .03); stampAnim(st, t, T(4, 20) + .05, 1500, 360, -8);
+      const cut = seg(t, T(4, 26) - .1, T(4, 29)); tf(sc, lerp(360, 1500, cut), 560); op(sc, cut > 0 && cut < 1 ? 1 : 0);
+      const open = E.out(seg(t, T(4, 29) - .2, T(4, 30) + .2));
+      tf(top, 400, 560 - open * 170); tf(bot, 400, 560 + open * 170); tf(w4.g, 450, 560, 1, 0); op(w4.g, open);
+      nums.forEach((c, k) => { const t0 = T(4, 32) - .1 + k * .12; op(c, t > t0 ? 1 : 0); tf(c, 380, 464 + k * 64, pop(t, t0, .25) || .001); });
+      charsPop(big, t, T(4, 34) - .1, .05);
+    };
+  });
+  // c1c: red + black = power wires
+  scene(K.c1c, K.c1d, (g) => {
+    BG(g, 'cream', 960, 560);
+    const h = head(g, 'POWER WIRES', { x: 960, y: 220, anchor: 'middle', max: 120, sh: C.yellow });
+    const w4 = wires4(g, 1100);
+    const bolts = []; for (let k = 0; k < 6; k++) bolts.push(txt(g, '⚡', { x: 0, y: 0, 'font-size': 64, 'font-family': F.sans, fill: C.yellow, stroke: C.ink, 'stroke-width': 4, 'paint-order': 'stroke', 'text-anchor': 'middle' }));
+    const ph = phone(g, .8, C.green);
+    const pct = txt(g, '5%', { x: 1700, y: 590, 'font-size': 70, 'font-family': F.bagel, fill: C.cream, 'text-anchor': 'middle' });
+    return (t) => {
+      charsPop(h, t, T(5, 12) - .2, .04);
+      tf(w4.g, 330, 560); w4.W4.forEach((w, i) => op(w, i < 2 ? 1 : .25));
+      bolts.forEach((b, k) => { const u = ((t - K.c1c) * .5 + k / 6) % 1; tf(b, 330 + u * 1100, (k % 2 ? 464 : 528) + 22); op(b, t > T(5, 1) - .1 ? 1 : 0); });
+      tf(ph.g, 1700, 560, 1); const v = Math.min(100, 5 + Math.round(Math.max(0, t - T(5, 9)) * 18)); pct.textContent = v + '%';
+    };
+  });
+  // c1d: green + white = data wires
+  scene(K.c1d, K.c1e, (g) => {
+    BG(g, 'blue', 960, 560);
+    const h = head(g, 'DATA WIRES', { x: 960, y: 220, anchor: 'middle', max: 120, sh: C.blue });
+    const w4 = wires4(g, 1100);
+    const E8 = []; for (let k = 0; k < 8; k++) E8.push(env(g, k % 2 ? C.blue : C.red));
+    const bits = txt(g, '0101 1001 0110', { x: 960, y: 870, 'font-size': 52, 'font-family': F.mono, 'font-weight': 800, fill: C.blue, 'text-anchor': 'middle' });
+    return (t) => {
+      charsPop(h, t, T(6, 12) - .2, .04);
+      tf(w4.g, 410, 560); w4.W4.forEach((w, i) => op(w, i >= 2 ? 1 : .25));
+      E8.forEach((e, k) => { const u = ((t - K.c1d) * .35 + k / 8) % 1; tf(e, 410 + u * 1100, (k % 2 ? 656 : 592)); op(e, t > T(6, 2) - .1 ? 1 : 0); });
+      op(bits, t > T(6, 12) ? 1 : 0); bits.textContent = Array.from({ length: 3 }, (_, i) => ((Math.floor(t * 8) * 37 + i * 11) % 16).toString(2).padStart(4, '0')).join(' ');
+    };
+  });
+  // c1e: copying photos phone -> laptop uses those two wires
+  scene(K.c1e, K.c1f, (g) => {
+    BG(g, 'cream', 960, 600);
+    const h = head(g, 'PHONE → LAPTOP', { x: 960, y: 220, anchor: 'middle', max: 110 });
+    const ph = phone(g, 1, '#1E293B'); const lp = laptop(g);
+    const wire = el('path', { d: 'M520 760 C760 900 1080 900 1300 740', fill: 'none', stroke: C.green, 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+    const P = []; for (let k = 0; k < 5; k++) P.push(icon(g, 'photo'));
+    const lab = tag(g, 'DATA TRANSFER', { size: 34, fill: C.blue });
+    return (t) => {
+      charsPop(h, t, K.c1e + .05, .04);
+      tf(ph.g, 420, drop(t, K.c1e + .05, 600), 1, -4); tf(lp.g, 1430, drop(t, K.c1e + .15, 620), .9, 2);
+      P.forEach((c, k) => { const t0 = T(6, 20) + k * .35, u = seg(t, t0, t0 + 1.1); op(c, u > 0 && u < 1 ? 1 : 0); const p = wire.getPointAtLength(wire.getTotalLength() * E.io(u)); tf(c, p.x, p.y - 50, .5); });
+      tf(lab, 960, drop(t, T(6, 27) - .2, 960, .3));
+    };
+  });
+  // c1f: airport charging pillar, Max plugs in
+  scene(K.c1f, K.c1g, (g) => {
+    BG(g, 'blue', 1150, 560);
+    const h = head(g, 'AIRPORT · FREE CHARGING', { x: 1150, y: 210, anchor: 'middle', max: 96 });
+    const pl = plane(g); const k = kiosk(g); const ph = phone(g, .8, '#1E293B');
+    const cab = cableTo(g, 'M1300 440 C1300 650 1000 720 900 660');
+    return (t) => {
+      charsPop(h, t, K.c1f + .05, .03);
+      tf(pl, lerp(-300, 2300, seg(t, K.c1f, K.c1g)), 330, .7, -8);
+      tf(k.g, 1300, drop(t, K.c1f, 580), .9); tf(ph.g, 880, drop(t, K.c1f + .15, 660), 1, 6);
+      cab.setAttribute('stroke-dashoffset', (2000 * (1 - E.out(seg(t, T(7, 9) - .2, T(7, 10) + .3)))).toFixed(0));
+    };
+  });
+  // c1g: what is behind the wall? hidden mini computer
+  scene(K.c1g, K.c1h, (g) => {
+    BG(g, 'dark', 1100, 560);
+    const wall = el('g', {}, g); el('rect', { x: 0, y: 0, width: 520, height: 1080, fill: '#CBD5E1' }, wall); for (let r = 0; r < 14; r++) for (let c = 0; c < 4; c++) el('rect', { x: (r % 2 ? 0 : -60) + c * 130, y: r * 80, width: 124, height: 74, fill: '#94A3B8', stroke: '#64748B', 'stroke-width': 4 }, wall);
+    const h = head(g, 'சுவருக்கு பின்னாடி?', { x: 620, y: 255, max: 100, fill: C.cream, sh: C.red });
+    const q = chars(g, '?', { x: 1300, y: 640, size: 360, family: F.bagel, weight: 400, fill: C.cream, anchor: 'middle', shadow: { fill: C.red, dx: 10, dy: 10 } });
+    const board = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -260, y: -170, width: 520, height: 340, rx: 18, fill: '#065F46', stroke: C.ink, 'stroke-width': 8 }, board);
+    for (let k = 0; k < 10; k++) el('path', { d: `M${-230 + k * 46} -150 L${-230 + k * 46} ${-60 + (k % 3) * 40} L${-200 + k * 40} ${80}`, fill: 'none', stroke: C.yellow, 'stroke-width': 4, opacity: .8 }, board);
+    el('rect', { x: -90, y: -70, width: 180, height: 140, rx: 10, fill: '#111827', stroke: C.red, 'stroke-width': 6 }, board); const led = el('circle', { cx: 200, cy: -130, r: 14, fill: C.red }, board);
+    const cab = el('path', { d: 'M520 560 L1000 560', stroke: C.cream, 'stroke-width': 14 }, g);
+    const lab = tag(g, 'HIDDEN MINI COMPUTER?', { size: 34, fill: C.red });
+    const ill = txt(g, 'ILLUSTRATION', { x: 1860, y: 1050, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    return (t) => {
+      charsPop(h, t, K.c1g + .05, .03);
+      const pan = E.io(seg(t, K.c1g, K.c1g + .8)); tf(wall, lerp(700, 0, pan), 0);
+      const rev = t > T(7, 27) - .1; op(q.g, rev ? 0 : 1); charsPop(q, t, K.c1g + .6, .05, .35, 80);
+      op(board, rev ? 1 : 0); tf(board, 1300, 560, rev ? (pop(t, T(7, 27) - .1, .35) || .001) : .001); op(led, Math.floor(t * 4) % 2 ? .3 : 1);
+      op(cab, rev ? 1 : 0); tf(lab, 1300, drop(t, T(7, 31) - .1, 830, .3));
+    };
+  });
+  // c1h: = plugging straight into a hacker's computer
+  scene(K.c1h, K.c1i, (g) => {
+    BG(g, 'dark', 960, 560);
+    const ph = phone(g, 1, '#0B1220'); const lp = laptop(g); const hk = hacker(g);
+    const eq = chars(g, '=', { x: 860, y: 640, size: 220, family: F.bagel, weight: 400, fill: C.red, anchor: 'middle' });
+    const port = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -110, y: -60, width: 220, height: 120, rx: 18, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 7 }, port); el('rect', { x: -70, y: -20, width: 140, height: 40, rx: 6, fill: C.ink }, port);
+    txt(port, 'PUBLIC PORT', { x: 0, y: 110, 'font-size': 32, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+    const st = stampEl(g, "HACKER'S COMPUTER", { size: 64, color: C.red });
+    return (t) => {
+      tf(ph.g, 230, drop(t, K.c1h, 560), .8, -4); tf(port, 530, drop(t, K.c1h + .1, 560));
+      charsPop(eq, t, T(7, 39) - .1, .05, .3, 60);
+      tf(lp.g, 1350, drop(t, T(7, 42) - .3, 620), .8); tf(hk, 1610, drop(t, T(7, 42) - .2, 470), .65);
+      stampAnim(st, t, T(7, 46) + .05, 1380, 300, -6);
+    };
+  });
+  // c1i: what happens in just 3 seconds?
+  scene(K.c1i, K.c2card, (g) => {
+    bg(g, '#7F1D1D'); halftone(g, { color: C.red, step: 26, angle: 20, f: radial(960, 540, 900, .9), maxK: .7 });
+    const big = chars(g, '3', { x: 760, y: 720, size: 520, family: F.bagel, weight: 400, fill: C.cream, anchor: 'middle', shadow: { fill: C.ink, dx: 14, dy: 14 } });
+    const sec = chars(g, 'SECONDS', { x: 1250, y: 640, size: 140, family: F.slab, weight: 400, fill: C.cream, anchor: 'middle', shadow: { fill: C.ink, dx: 8, dy: 8 } });
+    const sw = stopwatch(g);
+    const q = chars(g, 'என்ன நடக்கும்?', { x: 1250, y: 800, size: 80, family: F.slab, weight: 400, fill: C.yellow, anchor: 'middle' });
+    return (t) => {
+      charsPop(big, t, T(8, 10) - .1, .05, .4, 140); charsPop(sec, t, T(8, 11) - .1, .03);
+      tf(sw.g, 1660, 300, .45); sw.hand.setAttribute('transform', `rotate(${Math.floor((t - K.c1i) * 2) * 30})`);
+      charsPop(q, t, T(8, 14) - .1, .03);
+    };
+  });
+  // ================= CHAPTER 2: two dangers in 3 seconds =================
+  scene(K.c2card, K.c2a, (g) => { const u = chapterCard(g, 2, 'அந்த 3 செகண்ட்ல 2 ஆபத்துகள்', C.red); return (t) => u(t, K.c2card); });
+  // c2a: split screen DATA THEFT | MALWARE
+  scene(K.c2a, K.c2b, (g) => {
+    BG(g, 'cream', 960, 560);
+    const L = el('g', {}, g), R = el('g', {}, g);
+    el('rect', { x: -420, y: -300, width: 840, height: 600, rx: 30, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 8 }, L);
+    el('rect', { x: -420, y: -300, width: 840, height: 600, rx: 30, fill: C.slate, stroke: C.ink, 'stroke-width': 8 }, R);
+    const fo = el('g', { filter: 'url(#boil)', transform: 'translate(0 -40)' }, L); el('path', { d: 'M-150 -100 L-50 -100 L-20 -70 L150 -70 L150 110 L-150 110 Z', fill: C.yellow, stroke: C.ink, 'stroke-width': 8, 'stroke-linejoin': 'round' }, fo);
+    txt(L, '1. DATA THEFT', { x: 0, y: 220, 'font-size': 64, 'font-family': F.slab, fill: C.ink, 'text-anchor': 'middle' });
+    const b = bugP(R, 2.2); tf(b, 0, -40); txt(R, '2. MALWARE', { x: 0, y: 220, 'font-size': 64, 'font-family': F.slab, fill: C.red, 'text-anchor': 'middle' });
+    const vs = chars(g, 'VS', { x: 960, y: 590, size: 90, family: F.bagel, weight: 400, fill: C.orange, anchor: 'middle', shadow: { fill: C.ink, dx: 5, dy: 5 } });
+    return (t) => { tf(L, slideX(t, K.c2a, 500, -800), 540, 1, -1.5); tf(R, slideX(t, T(9, 7) - .1, 1420), 540, 1, 1.5); charsPop(vs, t, T(9, 9) - .1, .05); };
+  });
+  // c2b: data theft: photos, contacts, passwords, messages fly to the hacker
+  scene(K.c2b, K.c2c, (g) => {
+    BG(g, 'dark', 960, 560);
+    const h = head(g, '1. DATA THEFT', { x: 960, y: 200, anchor: 'middle', max: 110, fill: C.cream, sh: C.red });
+    const ph = phone(g, 1.1, '#0B1220'); const lp = laptop(g);
+    const wire = el('path', { d: 'M480 760 C760 940 1100 940 1330 760', fill: 'none', stroke: C.cream, 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+    const mk = (s, col) => { const c = el('g', {}, g); const w = measure(s, 34, F.sans, 900) + 40; el('rect', { x: -w / 2, y: -34, width: w, height: 64, rx: 14, fill: col, stroke: C.ink, 'stroke-width': 5 }, c); txt(c, s, { x: 0, y: 10, 'font-size': 34, 'font-family': F.sans, 'font-weight': 900, fill: '#FFFFFF', 'text-anchor': 'middle' }); return c; };
+    const items = [['PHOTOS', C.orange, T(10, 13)], ['CONTACTS', C.blue, T(10, 14)], ['PASSWORDS', C.red, T(10, 18)], ['MESSAGES', C.green, T(10, 19)]].map(([s, c, t0]) => ({ c: mk(s, c), t0 }));
+    const st = stampEl(g, 'COPIED', { size: 100, color: C.red });
+    return (t) => {
+      charsPop(h, t, K.c2b + .05, .04);
+      tf(ph.g, 380, drop(t, K.c2b, 600), 1, -4); tf(lp.g, 1480, drop(t, K.c2b + .1, 640), .9, 2);
+      items.forEach(({ c, t0 }) => { const u = seg(t, t0 - .1, t0 + 1.0); op(c, u > 0 && u < 1 ? 1 : 0); const p = wire.getPointAtLength(wire.getTotalLength() * E.io(u)); tf(c, p.x, p.y - 60, lerp(1, .6, u)); });
+      stampAnim(st, t, T(10, 28) - .1, 1480, 360, -7);
+    };
+  });
+  // c2c: the screen only shows the charging symbol
+  scene(K.c2c, K.c2d, (g) => {
+    BG(g, 'cream', 960, 560);
+    const h = head(g, 'நீங்க பார்க்குறது...', { x: 90, y: 210, max: 100 });
+    const ph = phone(g, 1.5, '#1E293B'); const bolt = txt(g, '⚡', { x: 0, y: 0, 'font-size': 160, 'font-family': F.sans, fill: C.yellow, 'text-anchor': 'middle' });
+    const xr = el('g', {}, g); el('rect', { x: -330, y: -200, width: 660, height: 400, rx: 24, fill: C.slate, stroke: C.red, 'stroke-width': 8 }, xr);
+    txt(xr, 'உள்ள நடக்குறது:', { x: -290, y: -120, 'font-size': 44, 'font-family': F.slab, fill: C.cream });
+    const bar = el('rect', { x: -290, y: -40, width: 0, height: 50, rx: 12, fill: C.red }, xr); el('rect', { x: -290, y: -40, width: 580, height: 50, rx: 12, fill: 'none', stroke: C.cream, 'stroke-width': 5 }, xr);
+    const pct = txt(xr, 'COPYING 0%', { x: -290, y: 80, 'font-size': 44, 'font-family': F.mono, 'font-weight': 800, fill: C.red });
+    return (t) => {
+      charsPop(h, t, K.c2c + .05, .03);
+      tf(ph.g, 520, drop(t, K.c2c, 600), 1); tf(bolt, 520, 640); op(bolt, Math.floor(t * 2) % 2 ? .6 : 1);
+      tf(xr, slideX(t, T(10, 38) - .2, 1350), 600); const p = clamp((t - T(10, 38)) / 3); bar.setAttribute('width', (580 * p).toFixed(0)); pct.textContent = 'COPYING ' + Math.round(p * 100) + '%';
+    };
+  });
+  // c2d: malware: a red bug crawls up the cable and hides in the phone
+  scene(K.c2d, K.c2e, (g) => {
+    BG(g, 'dark', 960, 560);
+    const h = head(g, '2. MALWARE INJECTION', { x: 960, y: 200, anchor: 'middle', max: 110, fill: C.cream, sh: C.red });
+    const ph = phone(g, 1.3, '#0B1220');
+    const wire = el('path', { d: 'M1700 1000 C1500 700 1200 760 1060 720', fill: 'none', stroke: C.cream, 'stroke-width': 14, 'stroke-linecap': 'round' }, g);
+    const b = bugP(g, 1.1);
+    const t1 = tag(g, 'SPYWARE', { size: 40, fill: C.red }), t2 = tag(g, 'KEYLOGGER', { size: 40, fill: C.red });
+    return (t) => {
+      charsPop(h, t, T(11, 7) - .2, .03);
+      tf(ph.g, 900, drop(t, K.c2d, 600), 1);
+      const u = seg(t, T(11, 9), T(11, 22)); const p = wire.getPointAtLength(wire.getTotalLength() * E.io(Math.min(1, u * 1.15)));
+      tf(b, u < .87 ? p.x : lerp(1060, 900, (u - .87) / .13), u < .87 ? p.y : lerp(720, 600, (u - .87) / .13), .9, -60); op(b, u < .87 ? 1 : 1 - (u - .87) / .13 * .85);
+      tf(t1, 420, drop(t, T(11, 18) - .1, 520, .3), 1, -4); tf(t2, 420, drop(t, T(11, 20) - .1, 660, .3), 1, 3);
+    };
+  });
+  // c2e: you unplug and go home
+  scene(K.c2e, K.c2f, (g) => {
+    BG(g, 'blue', 960, 560);
+    const h = head(g, 'AIRPORT → HOME', { x: 960, y: 200, anchor: 'middle', max: 110 });
+    const k = kiosk(g); const hs = house(g); const pl = plane(g);
+    const path = el('path', { d: 'M600 800 C900 700 1100 900 1450 780', fill: 'none', stroke: C.ink, 'stroke-width': 8, 'stroke-dasharray': '24 18', 'stroke-dashoffset': 0 }, g);
+    return (t) => {
+      charsPop(h, t, K.c2e + .05, .03);
+      tf(k.g, 380, drop(t, K.c2e, 560), .7); tf(pl, 380, 220, .6, -6);
+      tf(hs, 1600, drop(t, T(12, 11) - .3, 620), 1.1); path.setAttribute('stroke-dashoffset', (-(t - K.c2e) * 120).toFixed(0)); op(path, t > T(12, 8) ? 1 : 0);
+    };
+  });
+  // c2f: but the hacker's app is still inside
+  scene(K.c2f, K.c2g, (g) => {
+    BG(g, 'dark', 960, 560);
+    const h = head(g, 'ஆப் உள்ளயே இருக்கும்!', { x: 960, y: 200, anchor: 'middle', max: 100, fill: C.cream, sh: C.red });
+    const hs = house(g); const ph = phone(g, 1.4, '#0B1220');
+    const xr = el('circle', { r: 150, fill: 'none', stroke: C.red, 'stroke-width': 8, 'stroke-dasharray': '22 14' }, g);
+    const b = bugP(g, 1.2);
+    return (t) => {
+      charsPop(h, t, K.c2f + .05, .03);
+      tf(hs, 420, 640, .9); tf(ph.g, 1150, drop(t, K.c2f, 600), 1);
+      tf(xr, 1150, 600, 1, t * 40); op(xr, t > T(12, 15) - .2 ? 1 : 0);
+      tf(b, 1150, 600, .9 + .1 * Math.sin(t * 8)); op(b, t > T(12, 15) - .2 ? .5 + .5 * Math.abs(Math.sin(t * 4)) : 0);
+    };
+  });
+  // c2g: POSSIBLE SCENARIO: UPI PIN typed, every digit copied
+  scene(K.c2g, K.c2h, (g) => {
+    BG(g, 'cream', 960, 560);
+    const h = head(g, 'அடுத்த நாள்...', { x: 90, y: 200, max: 100 });
+    const ps = tag(g, 'POSSIBLE SCENARIO', { size: 30, fill: C.red });
+    const ph = phone(g, 1.45, '#FFFFFF');
+    const scr = el('g', {}, g); txt(scr, 'UPI PIN', { x: 0, y: -150, 'font-size': 40, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' });
+    const dots = [0, 1, 2, 3].map(k => el('circle', { cx: -66 + k * 44, cy: -80, r: 14, fill: 'none', stroke: C.ink, 'stroke-width': 4 }, scr));
+    for (let k = 0; k < 9; k++) { el('rect', { x: -95 + (k % 3) * 68, y: -30 + Math.floor(k / 3) * 66, width: 58, height: 54, rx: 10, fill: '#E2E8F0' }, scr); txt(scr, String(k + 1), { x: -66 + (k % 3) * 68, y: 8 + Math.floor(k / 3) * 66, 'font-size': 32, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' }); }
+    const b = bugP(g, .6);
+    const hs = el('g', {}, g); el('rect', { x: -230, y: -150, width: 460, height: 300, rx: 18, fill: C.slate, stroke: C.red, 'stroke-width': 7 }, hs); txt(hs, "HACKER'S SCREEN", { x: 0, y: -100, 'font-size': 30, 'font-family': F.mono, 'font-weight': 800, fill: C.red, 'text-anchor': 'middle' });
+    const got = txt(hs, '', { x: 0, y: 40, 'font-size': 110, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+    const DIG = '4 7 2 9'.split(' ');
+    return (t) => {
+      charsPop(h, t, K.c2g + .05, .03); tf(ps, 1580, drop(t, K.c2g + .2, 150, .3));
+      tf(ph.g, 620, drop(t, K.c2g, 600), 1); tf(scr, 620, 640);
+      const n = clamp(Math.floor((t - T(13, 10)) / .45) + 1, 0, 4); dots.forEach((d, k) => d.setAttribute('fill', k < n ? C.ink : 'none'));
+      tf(b, 760, 420, 1, Math.sin(t * 9) * 10); op(b, t > T(13, 12) - .2 ? 1 : 0);
+      tf(hs, slideX(t, T(13, 18) - .3, 1400), 620); const m = t > T(13, 18) ? n : 0; got.textContent = DIG.slice(0, m).join(' ');
+    };
+  });
+  // c2h: OTP seen live
+  scene(K.c2h, K.c2i, (g) => {
+    BG(g, 'dark', 960, 560);
+    const h = head(g, 'BANK OTP · LIVE', { x: 960, y: 200, anchor: 'middle', max: 110, fill: C.cream, sh: C.red });
+    const ph = phone(g, 1.3, '#FFFFFF');
+    const sms = el('g', {}, g); el('rect', { x: -150, y: -60, width: 300, height: 120, rx: 18, fill: '#E2E8F0', stroke: C.ink, 'stroke-width': 5 }, sms); txt(sms, 'OTP: 583041', { x: 0, y: 14, 'font-size': 42, 'font-family': F.mono, 'font-weight': 800, fill: C.ink, 'text-anchor': 'middle' });
+    const sms2 = el('g', {}, g); el('rect', { x: -200, y: -70, width: 400, height: 140, rx: 18, fill: '#3F0D0D', stroke: C.red, 'stroke-width': 6 }, sms2); txt(sms2, 'OTP: 583041', { x: 0, y: 16, 'font-size': 52, 'font-family': F.mono, 'font-weight': 800, fill: C.red, 'text-anchor': 'middle' });
+    const eye = el('g', {}, g); el('ellipse', { rx: 120, ry: 70, fill: C.cream, stroke: C.ink, 'stroke-width': 7 }, eye); el('circle', { r: 44, fill: C.red }, eye); el('circle', { r: 18, fill: C.ink }, eye);
+    const ill = txt(g, 'ILLUSTRATION', { x: 1860, y: 1050, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    return (t) => {
+      charsPop(h, t, K.c2h + .05, .03);
+      tf(ph.g, 560, drop(t, K.c2h, 600), 1); tf(sms, 560, 520, pop(t, T(13, 28) - .1, .3) || .001);
+      tf(sms2, 1380, 720, pop(t, T(13, 32) - .1, .3) || .001); tf(eye, 1380, 420, (pop(t, T(13, 31) - .2, .35) || .001), 0, Math.abs(Math.sin(t * 3)) < .08 ? .1 : 1);
+    };
+  });
+  // c2i: charged at the airport, account emptied at home
+  scene(K.c2i, K.c2j, (g) => {
+    BG(g, 'cream', 960, 560);
+    const L = el('g', {}, g), R = el('g', {}, g);
+    el('rect', { x: -400, y: -300, width: 800, height: 600, rx: 30, fill: '#DBEAFE', stroke: C.ink, 'stroke-width': 8 }, L); el('rect', { x: -400, y: -300, width: 800, height: 600, rx: 30, fill: '#FEE2E2', stroke: C.ink, 'stroke-width': 8 }, R);
+    const k = kiosk(L); tf(k.g, -150, 30, .55); const pl = plane(L); tf(pl, 180, -120, .6); txt(L, 'AIRPORT', { x: 0, y: 250, 'font-size': 60, 'font-family': F.slab, fill: C.blue, 'text-anchor': 'middle' });
+    const hs = house(R); tf(hs, -160, 0, .8); txt(R, 'HOME', { x: 0, y: 250, 'font-size': 60, 'font-family': F.slab, fill: C.red, 'text-anchor': 'middle' });
+    const bal = txt(R, '₹48,250', { x: 170, y: 0, 'font-size': 64, 'font-family': F.bagel, fill: C.ink, 'text-anchor': 'middle' });
+    const ill = txt(R, 'ILLUSTRATION', { x: 370, y: 285, 'font-size': 20, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    return (t) => {
+      tf(L, slideX(t, K.c2i, 500, -800), 540, 1, -1.5); tf(R, slideX(t, T(13, 39) - .2, 1420), 540, 1, 1.5);
+      const p = seg(t, T(13, 43) - .2, T(13, 45)); const v = Math.round(48250 * (1 - E.in(p))); bal.textContent = '₹' + v.toLocaleString('en-IN'); bal.setAttribute('fill', p >= 1 ? C.red : C.ink);
+    };
+  });
+  // c2j: ₹0.00 + "I won't use public ports... what about a forgotten cable?"
+  scene(K.c2j, K.c2k, (g) => {
+    BG(g, 'dark', 960, 560);
+    const ph = phone(g, 1.3, '#FFFFFF');
+    const al = el('g', {}, g); el('rect', { x: -170, y: -90, width: 340, height: 180, rx: 20, fill: C.red, stroke: C.ink, 'stroke-width': 6 }, al); txt(al, 'BALANCE', { x: 0, y: -26, 'font-size': 34, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+    txt(al, '₹0.00', { x: 0, y: 50, 'font-size': 80, 'font-family': F.bagel, fill: '#FFFFFF', 'text-anchor': 'middle' });
+    const bub = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -470, y: -110, width: 940, height: 220, rx: 40, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, bub);
+    txt(bub, 'பப்ளிக் USB போர்ட் வேண்டாம்...', { x: 0, y: -10, 'font-size': 44, 'font-family': F.slab, fill: C.ink, 'text-anchor': 'middle' });
+    txt(bub, 'அப்போ இது ஓகேவா?', { x: 0, y: 70, 'font-size': 48, 'font-family': F.slab, fill: C.red, 'text-anchor': 'middle' });
+    const ill = txt(g, 'ILLUSTRATION', { x: 1860, y: 1050, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    return (t) => {
+      tf(ph.g, 520, drop(t, K.c2j, 600), 1); tf(al, 520, 600, pop(t, K.c2j + .25, .3) || .001);
+      tf(bub, 1330, drop(t, T(14, 3) - .2, 560, .35));
+    };
+  });
+  // c2k: a "forgotten" cable in a café or hotel
+  scene(K.c2k, K.c2l, (g) => {
+    BG(g, 'cream', 1000, 600);
+    const h = head(g, 'யாரோ மறந்து வச்ச கேபிள்?', { x: 1000, y: 210, anchor: 'middle', max: 100 });
+    const table = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -620, y: -40, width: 1240, height: 80, rx: 20, fill: '#B45309', stroke: C.ink, 'stroke-width': 8 }, table); el('rect', { x: -560, y: 40, width: 40, height: 300, fill: '#92400E' }, table); el('rect', { x: 520, y: 40, width: 40, height: 300, fill: '#92400E' }, table);
+    const cp = cup(g); const cab = whiteCable(g); const pin = txt(g, '?', { x: 1460, y: 560, 'font-size': 200, 'font-family': F.bagel, fill: C.orange, 'text-anchor': 'middle' });
+    const plates = [['CAFÉ', T(14, 13)], ['HOTEL', T(14, 15)]].map(([s, t0]) => ({ c: sticky(g, s, C.yellow, 44), t0 }));
+    return (t) => {
+      charsPop(h, t, T(14, 16) - .1, .03);
+      tf(table, 1000, 820); tf(cp, 560, 700); tf(cab, 1080, drop(t, T(14, 22) - .3, 760), 1, -2);
+      plates.forEach(({ c, t0 }, k) => tf(c, 380 + k * 300, drop(t, t0 - .2, 380, .3), 1, (k ? 4 : -4)));
+      op(pin, t > T(14, 26) ? 1 : 0);
+    };
+  });
+  // c2l: the twist
+  scene(K.c2l, K.c3card, (g) => {
+    bg(g, C.ink); halftone(g, { color: '#4A3E33', step: 26, angle: 20, f: radial(960, 540, 900, .9), maxK: .66 });
+    const tw = chars(g, 'TWIST', { x: 960, y: 620, size: 300, family: F.slab, weight: 400, fill: C.yellow, anchor: 'middle', shadow: { fill: C.red, dx: 12, dy: 12 } });
+    const sub = chars(g, 'மிகப்பெரிய ட்விஸ்ட்...', { x: 960, y: 800, size: 80, family: F.slab, weight: 400, fill: C.cream, anchor: 'middle' });
+    return (t) => { charsPop(tw, t, T(14, 33) - .15, .06, .35, 120); charsPop(sub, t, K.c2l + .1, .03); };
+  });
+  // ================= CHAPTER 3: the cable itself is the hacker =================
+  scene(K.c3card, K.c3b, (g) => {
+    const u = chapterCard(g, 3, 'Port மட்டும் இல்ல, Cable-ஏ ஒரு Hacker!', C.orange);
+    const P = [['CAFÉ', T(15, 0)], ['HOTEL ROOM', T(15, 1)], ['AIRPORT', T(15, 4)]].map(([s, t0]) => ({ c: sticky(g, s, C.yellow, 40), t0 }));
+    return (t) => { u(t, K.c3card); P.forEach(({ c, t0 }, k) => tf(c, 560 + k * 400, drop(t, t0 - .1, 820, .3), 1, (k - 1) * 4)); };
+  });
+  // c3b: a "new original" cable plugged in at the café; Max is pleased
+  scene(K.c3b, K.c3c, (g) => {
+    BG(g, 'cream', 1150, 600);
+    const h = head(g, 'புது ஒரிஜினல் கேபிள்?', { x: 1150, y: 210, anchor: 'middle', max: 100 });
+    const sock = socket(g); const cab = whiteCable(g); const cp = cup(g);
+    const st = sticky(g, 'சூப்பர்! FREE CABLE', C.green, 40);
+    return (t) => {
+      charsPop(h, t, K.c3b + .05, .03);
+      tf(sock, 1640, drop(t, K.c3b, 520), .8); tf(cab, 1180, drop(t, K.c3b + .15, 640), 1, 4); tf(cp, 760, 780);
+      tf(st, 1150, drop(t, T(15, 16) - .1, 880, .3), 1, -3);
+    };
+  });
+  // c3c: please don't
+  scene(K.c3c, K.c3d, (g) => {
+    bg(g, C.red); halftone(g, { color: '#B91C1C', step: 26, angle: 20, f: radial(960, 540, 900, .9), maxK: .7 });
+    const hand = el('g', { filter: 'url(#boil)' }, g); el('path', { d: 'M-110 160 L-110 -40 C-110 -60 -80 -60 -80 -40 L-80 -150 C-80 -175 -45 -175 -45 -150 L-45 -175 C-45 -200 -10 -200 -10 -175 L-10 -160 C-10 -185 25 -185 25 -160 L25 -130 C25 -155 60 -155 60 -130 L60 60 C60 130 20 170 -30 170 Z', fill: C.cream, stroke: C.ink, 'stroke-width': 9, 'stroke-linejoin': 'round' }, hand);
+    const t1 = chars(g, 'STOP!', { x: 1250, y: 560, size: 230, family: F.slab, weight: 400, fill: C.cream, anchor: 'middle', shadow: { fill: C.ink, dx: 10, dy: 10 } });
+    const t2 = chars(g, 'அந்த தப்பை பண்ணாதீங்க', { x: 1250, y: 720, size: 72, family: F.slab, weight: 400, fill: C.yellow, anchor: 'middle' });
+    return (t) => { tf(hand, 520, 560, pop(t, K.c3c + .05, .3) || .001, Math.sin(t * 10) * 3); charsPop(t1, t, K.c3c + .1, .05, .3, 80); charsPop(t2, t, T(15, 28) - .1, .03); };
+  });
+  // c3d: O.MG cable looks 100% like an original
+  scene(K.c3d, K.c3e, (g) => {
+    BG(g, 'cream', 960, 560);
+    const h = head(g, 'O.MG CABLE', { x: 960, y: 210, anchor: 'middle', max: 130, sh: C.red });
+    const A = whiteCable(g), Bc = whiteCable(g);
+    const la = tag(g, 'ORIGINAL', { size: 40, fill: C.green }), lb = tag(g, 'HACKING CABLE', { size: 40, fill: C.red });
+    const eq = chars(g, '100% SAME LOOK', { x: 960, y: 900, size: 76, family: F.slab, weight: 400, fill: C.ink, anchor: 'middle', shadow: { fill: C.orange, dx: 5, dy: 5 } });
+    const note = txt(g, 'O.MG = real security-testing tool (Hak5)', { x: 1860, y: 160, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    return (t) => {
+      charsPop(h, t, T(16, 2) - .2, .04);
+      tf(A, 560, drop(t, K.c3d + .2, 480), .85); tf(Bc, 1420, drop(t, T(16, 6) - .1, 480), .85);
+      tf(lb, 1420, drop(t, T(16, 7) - .1, 650, .3)); tf(la, 560, drop(t, T(16, 15) - .2, 650, .3));
+      charsPop(eq, t, T(16, 13) - .1, .03);
+    };
+  });
+  // c3e: X-ray of the connector tip: tiny Wi-Fi chip
+  scene(K.c3e, K.c3f, (g) => {
+    BG(g, 'dark', 1150, 560);
+    const h = head(g, 'பிளாஸ்டிக் தலைக்குள்ள...', { x: 90, y: 200, max: 100, fill: C.cream, sh: C.red });
+    const tip = el('g', { filter: 'url(#boil)' }, g); const shell = el('rect', { x: -330, y: -170, width: 660, height: 340, rx: 50, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 10 }, tip);
+    el('rect', { x: 330, y: -80, width: 200, height: 160, rx: 14, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 8 }, tip); el('rect', { x: -620, y: -50, width: 300, height: 100, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 8 }, tip);
+    const inner = el('g', {}, tip); el('rect', { x: -260, y: -110, width: 520, height: 220, rx: 14, fill: '#065F46' }, inner); el('rect', { x: -60, y: -60, width: 120, height: 120, rx: 10, fill: '#111827', stroke: C.red, 'stroke-width': 5 }, inner);
+    const wf = wifi(g, C.red);
+    const lab = tag(g, 'HIDDEN WI-FI CHIP', { size: 38, fill: C.red });
+    return (t) => {
+      charsPop(h, t, K.c3e + .05, .03);
+      const z = E.io(seg(t, K.c3e, K.c3e + 1.2)); tf(tip, 1150, 600, lerp(.5, 1.05, z));
+      const x = seg(t, T(16, 26) - .1, T(16, 27) + .3); shell.setAttribute('fill', `rgba(255,255,255,${(1 - x * .85).toFixed(2)})`); op(inner, x);
+      tf(wf.g, 1150, 480, 1.3); op(wf.g, t > T(16, 33) - .2 ? 1 : 0); wf.arcs.forEach((a, k) => op(a, (Math.floor(t * 4) % 3) >= k ? 1 : .2));
+      tf(lab, 1150, drop(t, T(16, 34), 880, .3));
+    };
+  });
+  // c3f: the cable becomes a Wi-Fi hotspot
+  scene(K.c3f, K.c3g, (g) => {
+    BG(g, 'dark', 960, 560);
+    const h = head(g, 'Wi-Fi HOTSPOT', { x: 960, y: 200, anchor: 'middle', max: 120, fill: C.cream, sh: C.red });
+    const ph = phone(g, 1.1, '#0B1220'); const cab = whiteCable(g);
+    const rings = [0, 1, 2, 3].map(k => el('circle', { r: 10, fill: 'none', stroke: C.red, 'stroke-width': 8 }, g));
+    return (t) => {
+      charsPop(h, t, T(17, 11) - .2, .04);
+      tf(ph.g, 1350, drop(t, K.c3f, 580), 1); tf(cab, 820, 640, .9);
+      rings.forEach((r, k) => { const u = ((t - T(17, 11)) * .6 + k / 4) % 1; r.setAttribute('r', (40 + u * 500).toFixed(0)); tf(r, 1150, 640); op(r, t > T(17, 11) - .1 ? (1 - u) : 0); });
+    };
+  });
+  // c3g: a hacker 100 ft away controls the phone
+  scene(K.c3g, K.c3h, (g) => {
+    BG(g, 'dark', 960, 560);
+    const ph = phone(g, .95, '#0B1220'); const lp = laptop(g); const hk = hacker(g);
+    const ruler = el('g', {}, g); el('line', { x1: 0, y1: 0, x2: 900, y2: 0, stroke: C.yellow, 'stroke-width': 8, 'stroke-dasharray': '30 16' }, ruler);
+    const ft = txt(g, '100 அடி', { x: 0, y: 0, 'font-size': 80, 'font-family': F.bagel, fill: C.yellow, 'text-anchor': 'middle' });
+    const waves = [0, 1, 2].map(() => el('path', { d: 'M0 0 C120 -80 240 -80 360 0', fill: 'none', stroke: C.red, 'stroke-width': 9, 'stroke-linecap': 'round' }, g));
+    const ctl = tag(g, 'WIRELESS CONTROL', { size: 38, fill: C.red });
+    return (t) => {
+      tf(ph.g, 360, drop(t, K.c3g, 600), 1); tf(lp.g, 1470, drop(t, T(17, 23) - .3, 660), .85); tf(hk, 1700, drop(t, T(17, 23) - .2, 500), .65);
+      tf(ruler, 510, 900); ruler.firstChild.setAttribute('x2', (900 * E.out(seg(t, T(17, 18) - .2, T(17, 19) + .2))).toFixed(0)); tf(ft, 960, 870, pop(t, T(17, 18), .3) || .001);
+      waves.forEach((w, k) => { tf(w, 560 + k * 260, 500 + Math.sin(t * 6 + k) * 10); op(w, t > T(17, 27) - .2 ? (Math.floor(t * 6 + k) % 3 ? 1 : .3) : 0); });
+      tf(ctl, 960, drop(t, T(17, 30) - .2, 380, .3));
+    };
+  });
+  // c3h: sees what you type, takes your files
+  scene(K.c3h, K.c4card, (g) => {
+    BG(g, 'dark', 960, 560);
+    const ph = phone(g, 1.2, '#FFFFFF'); const scr = el('g', {}, g);
+    const typed = txt(scr, '', { x: 0, y: 0, 'font-size': 30, 'font-family': F.mono, 'font-weight': 800, fill: C.ink, 'text-anchor': 'middle' });
+    const mon = el('g', {}, g); el('rect', { x: -330, y: -210, width: 660, height: 420, rx: 20, fill: C.slate, stroke: C.red, 'stroke-width': 8 }, mon);
+    txt(mon, 'LIVE: TARGET PHONE', { x: 0, y: -150, 'font-size': 32, 'font-family': F.mono, 'font-weight': 800, fill: C.red, 'text-anchor': 'middle' });
+    const mt = txt(mon, '', { x: 0, y: -60, 'font-size': 44, 'font-family': F.mono, 'font-weight': 800, fill: C.cream, 'text-anchor': 'middle' });
+    const files = [0, 1, 2, 3, 4].map(k => { const f = el('g', {}, g); el('path', { d: 'M-34 -44 L14 -44 L34 -24 L34 44 L-34 44 Z', fill: C.cream, stroke: C.ink, 'stroke-width': 5 }, f); return f; });
+    const S = 'hello, my password is...';
+    return (t) => {
+      tf(ph.g, 420, drop(t, K.c3h, 580), 1); tf(scr, 420, 560);
+      const n = clamp(Math.floor((t - T(17, 33)) * 9), 0, S.length); typed.textContent = S.slice(0, Math.min(n, 12)); mt.textContent = S.slice(0, n).slice(-18);
+      tf(mon, slideX(t, K.c3h + .1, 1330), 560);
+      files.forEach((f, k) => { const u = seg(t, T(17, 42) + k * .25, T(17, 42) + k * .25 + .9); op(f, u > 0 && u < 1 ? 1 : 0); tf(f, lerp(420, 1330, E.io(u)), 560 - Math.sin(u * Math.PI) * 200, .9); });
+    };
+  });
+  // ================= CHAPTER 4: "doesn't my phone ask Allow?" =================
+  scene(K.c4card, K.c4a, (g) => { const u = chapterCard(g, 4, '"என் போன்ல Allow கேட்காதா?"', C.blue);
+    const q = chars(g, '?', { x: 1560, y: 900, size: 200, family: F.bagel, weight: 400, fill: C.yellow, anchor: 'middle' });
+    return (t) => { u(t, K.c4card); charsPop(q, t, T(18, 5) - .1, .05); }; });
+  // c4a: the pop-up: Trust this computer / Allow data transfer -> Deny
+  scene(K.c4a, K.c4b, (g) => {
+    BG(g, 'blue', 1150, 560);
+    const ph = phone(g, 1.7, '#1E293B');
+    const pp = popup(g, 'Allow access to phone data?', 'Trust this computer?', 'DENY', 'ALLOW', 600);
+    const logos = [['Android', C.green, T(18, 11)], ['iPhone', C.ink, T(18, 13)]].map(([s, c, t0]) => ({ c: sticky(g, s, c === C.ink ? '#E2E8F0' : '#BBF7D0', 44), t0 }));
+    const fin = txt(g, '', { x: 0, y: 0 });
+    const hand = el('circle', { r: 26, fill: C.orange, stroke: C.ink, 'stroke-width': 5, opacity: .9 }, g);
+    return (t) => {
+      tf(ph.g, 1180, drop(t, K.c4a, 580), 1);
+      tf(pp.g, 1180, 560, pop(t, T(18, 18) - .2, .35) || .001, 0);
+      logos.forEach(({ c, t0 }, k) => tf(c, 380, drop(t, t0 - .2, 420 + k * 160, .3), 1, (k ? 3 : -3)));
+      const tap = t > T(18, 28) - .1; tf(hand, lerp(1600, 1093, E.out(seg(t, T(18, 27), T(18, 28)))), lerp(900, 652, E.out(seg(t, T(18, 27), T(18, 28)))), tap && t < T(18, 28) + .15 ? .8 : 1); op(hand, t > T(18, 27) - .05 ? 1 : 0);
+      pp.A.setAttribute('opacity', tap ? .6 : 1);
+    };
+  });
+  // c4b: fair question... but there are 3 reasons people still get caught
+  scene(K.c4b, K.c4c, (g) => {
+    BG(g, 'cream', 960, 560);
+    const big = chars(g, '3', { x: 700, y: 720, size: 480, family: F.bagel, weight: 400, fill: C.red, anchor: 'middle', shadow: { fill: C.ink, dx: 12, dy: 12 } });
+    const r = chars(g, 'REASONS', { x: 1250, y: 560, size: 150, family: F.slab, weight: 400, fill: C.ink, anchor: 'middle', shadow: { fill: C.orange, dx: 8, dy: 8 } });
+    const t2 = chars(g, 'மக்கள் ஏமாறுறாங்க', { x: 1250, y: 700, size: 70, family: F.slab, weight: 400, fill: C.red, anchor: 'middle' });
+    return (t) => { charsPop(t2, t, T(18, 36) - .1, .03); charsPop(big, t, T(18, 40) - .1, .05, .4, 140); charsPop(r, t, T(18, 41) - .1, .03); };
+  });
+  // c4c: reason 1 - rush: final call, tap ALLOW without reading
+  scene(K.c4c, K.c4d, (g) => {
+    BG(g, 'cream', 1150, 560);
+    const n = tag(g, 'REASON 1 · அவசரம்', { size: 44, fill: C.red });
+    const brd = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -330, y: -170, width: 660, height: 340, rx: 18, fill: '#111827', stroke: C.ink, 'stroke-width': 8 }, brd);
+    txt(brd, 'DEPARTURES', { x: 0, y: -100, 'font-size': 44, 'font-family': F.mono, 'font-weight': 800, fill: C.yellow, 'text-anchor': 'middle' });
+    const rows = [['6E 512 CHENNAI', 'BOARDING'], ['AI 671 MUMBAI', 'FINAL CALL']].map(([a, b], k) => { txt(brd, a, { x: -290, y: -20 + k * 90, 'font-size': 34, 'font-family': F.mono, 'font-weight': 800, fill: C.cream }); return txt(brd, b, { x: 290, y: -20 + k * 90, 'font-size': 34, 'font-family': F.mono, 'font-weight': 800, fill: k ? C.red : C.green, 'text-anchor': 'end' }); });
+    const ph = phone(g, 1.1, '#1E293B'); const pp = popup(g, 'Allow?', '', 'DENY', 'ALLOW', 300);
+    const st = stampEl(g, 'NOT READ', { size: 80, color: C.red });
+    const ill = txt(g, 'ILLUSTRATION', { x: 1860, y: 1050, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    return (t) => {
+      tf(n, 960, drop(t, K.c4c, 150, .3));
+      tf(brd, 700, drop(t, T(19, 4) - .3, 480), .9, -2); op(rows[1], Math.floor(t * 3) % 2 ? .3 : 1);
+      tf(ph.g, 1500, drop(t, T(19, 10) - .3, 600), 1); tf(pp.g, 1500, 580, pop(t, T(19, 12) - .2, .3) || .001, 0, 1); pp.g.setAttribute('transform', pp.g.getAttribute('transform') + ' scale(.62)');
+      if (t > T(19, 19)) pp.bR.setAttribute('fill', C.green); else pp.bR.setAttribute('fill', C.blue);
+      stampAnim(st, t, T(19, 15), 1500, 860, -8);
+    };
+  });
+  // c4d: reason 2 - old software, cracked shield
+  scene(K.c4d, K.c4e, (g) => {
+    BG(g, 'cream', 960, 560);
+    const n = tag(g, 'REASON 2 · பழைய சாப்ட்வேர்', { size: 44, fill: C.red });
+    const up = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -330, y: -120, width: 660, height: 240, rx: 22, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, up);
+    txt(up, 'Software update available', { x: 0, y: -30, 'font-size': 38, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' });
+    txt(up, '(2 years ago)', { x: 0, y: 40, 'font-size': 38, 'font-family': F.mono, 'font-weight': 800, fill: C.red, 'text-anchor': 'middle' });
+    const sh = el('g', { filter: 'url(#boil)' }, g); el('path', { d: 'M0 -200 L170 -130 C170 40 120 150 0 220 C-120 150 -170 40 -170 -130 Z', fill: C.blue, stroke: C.ink, 'stroke-width': 10 }, sh);
+    const crack = el('path', { d: 'M-10 -200 L30 -100 L-30 -20 L40 60 L-10 140 L20 220', fill: 'none', stroke: C.ink, 'stroke-width': 12, 'stroke-dasharray': 600, 'stroke-dashoffset': 600, 'stroke-linejoin': 'round' }, sh);
+    const b = bugP(g, 1);
+    return (t) => {
+      tf(n, 960, drop(t, K.c4d, 150, .3));
+      tf(up, 560, drop(t, T(20, 8) - .3, 560), 1, -2); tf(sh, 1350, drop(t, K.c4d + .2, 580));
+      crack.setAttribute('stroke-dashoffset', (600 * (1 - E.out(seg(t, T(20, 14) - .1, T(20, 15) + .3)))).toFixed(0));
+      const u = seg(t, T(20, 17), T(20, 22)); tf(b, lerp(1700, 1350, u), lerp(900, 580, u), .9, -40); op(b, u > 0 ? 1 - Math.max(0, u - .8) * 4 : 0);
+    };
+  });
+  // c4e: reason 3 - keyboard emulation: the port pretends to be a keyboard
+  scene(K.c4e, K.c4f, (g) => {
+    BG(g, 'dark', 960, 560);
+    const n = tag(g, 'REASON 3 · KEYBOARD EMULATION', { size: 44, fill: C.red });
+    const port = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -160, y: -100, width: 320, height: 200, rx: 24, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 8 }, port); el('rect', { x: -90, y: -30, width: 180, height: 60, rx: 8, fill: C.ink }, port);
+    const kb = keyboardP(g);
+    const b1 = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -380, y: -70, width: 760, height: 140, rx: 40, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, b1);
+    txt(b1, '"நான் சார்ஜர் இல்ல, KEYBOARD!"', { x: 0, y: 18, 'font-size': 48, 'font-family': F.slab, fill: C.ink, 'text-anchor': 'middle' });
+    return (t) => {
+      tf(n, 960, drop(t, K.c4e, 150, .3));
+      const m = E.io(seg(t, T(21, 11) - .2, T(21, 13) + .3)); tf(port, 960, 640, 1 - m * .99 || .01); op(port, 1 - m); tf(kb.g, 960, 640, m || .001); op(kb.g, m);
+      kb.keys.forEach((k, i) => k.setAttribute('fill', m > .9 && (Math.floor(t * 12) + i * 7) % 11 === 0 ? C.red : '#CBD5E1'));
+      tf(b1, 960, drop(t, T(21, 14) - .3, 380, .3));
+    };
+  });
+  // c4f: many un-updated phones ask no permission for a keyboard
+  scene(K.c4f, K.c4g, (g) => {
+    BG(g, 'cream', 960, 560);
+    const h = head(g, 'அப்டேட் ஆகாத போன்கள்', { x: 960, y: 210, anchor: 'middle', max: 110 });
+    const P = [0, 1, 2].map(() => phone(g, .8, '#1E293B'));
+    const mk = P.map(() => mark(g, false, 1));
+    const st = stampEl(g, 'NO PERMISSION ASKED', { size: 64, color: C.red });
+    const note = sticky(g, 'iOS 18.4+ / Android 15+: PIN கேட்கும்', '#BBF7D0', 30);
+    return (t) => {
+      charsPop(h, t, K.c4f + .05, .03);
+      P.forEach((p, k) => tf(p.g, 560 + k * 400, drop(t, K.c4f + .1 + k * .1, 560), 1, (k - 1) * 4));
+      mk.forEach((m, k) => tf(m, 640 + k * 400, 440, pop(t, T(21, 30) - .1 + k * .12, .25) || .001));
+      stampAnim(st, t, T(21, 31) + .05, 960, 860, -5);
+      tf(note, 960, drop(t, T(21, 31) + .4, 990, .3));
+    };
+  });
+  // c4g: the browser opens by itself, a link is typed, an app downloads
+  scene(K.c4g, K.c5card, (g) => {
+    BG(g, 'dark', 960, 560);
+    const ph = phone(g, 2, '#FFFFFF');
+    const sc = el('g', {}, g); el('rect', { x: -150, y: -300, width: 300, height: 60, rx: 14, fill: '#E2E8F0', stroke: C.ink, 'stroke-width': 4 }, sc);
+    const url = txt(sc, '', { x: -135, y: -260, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: C.ink });
+    const dl = el('g', {}, sc); el('rect', { x: -130, y: 60, width: 260, height: 40, rx: 10, fill: '#E2E8F0', stroke: C.ink, 'stroke-width': 4 }, dl); const dlb = el('rect', { x: -130, y: 60, width: 0, height: 40, rx: 10, fill: C.red }, dl);
+    txt(dl, 'DOWNLOADING APP...', { x: 0, y: 140, 'font-size': 26, 'font-family': F.mono, 'font-weight': 800, fill: C.red, 'text-anchor': 'middle' });
+    const cur = el('rect', { x: 0, y: 0, width: 4, height: 34, fill: C.ink }, sc);
+    const t1 = tag(g, 'தானாவே · AUTOMATIC', { size: 40, fill: C.red });
+    const ill = txt(g, 'ILLUSTRATION', { x: 1860, y: 1050, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    const U = 'http://hack.example/app';
+    return (t) => {
+      tf(ph.g, 960, drop(t, K.c4g, 560), 1); tf(sc, 960, 560);
+      const n = clamp(Math.floor((t - T(21, 40)) * 12), 0, U.length); url.textContent = U.slice(0, n); tf(cur, -133 + n * 14.4, -285); op(cur, Math.floor(t * 3) % 2 && n < U.length ? 1 : 0);
+      op(dl, t > T(21, 45) - .1 ? 1 : 0); dlb.setAttribute('width', (260 * clamp((t - T(21, 45)) / 2)).toFixed(0));
+      tf(t1, 1500, drop(t, T(21, 33) - .1, 400, .3), 1, 3);
+    };
+  });
+  // ================= CHAPTER 5: three simple ways (green) =================
+  scene(K.c5card, K.c5a, (g) => {
+    const u = chapterCard(g, 5, 'பாதுகாப்பா இருக்க 3 வழிகள்', '#6EE7B7', '#064E3B');
+    const S3 = [1, 2, 3].map(n => shield(g, n));
+    return (t) => { u(t, K.c5card); S3.forEach((s, k) => tf(s, 760 + k * 200, drop(t, T(22, 15) + k * .15, 860, .35), .6, (k - 1) * 5)); };
+  });
+  // c5a: way 1 - own adapter in a 3-pin wall socket, not a public USB port
+  scene(K.c5a, K.c5b, (g) => {
+    BG(g, 'green', 960, 560);
+    const n = tag(g, 'வழி 1 · OWN CHARGER + WALL SOCKET', { size: 40, fill: C.green });
+    const usb = kiosk(g); const xm = mark(g, false, 1.4);
+    const sock = socket(g); const ad = adapter(g); const ok = mark(g, true, 1.4);
+    const note = sticky(g, 'கரண்ட் மட்டும் · டேட்டா இல்ல', '#BBF7D0', 40);
+    return (t) => {
+      tf(n, 960, drop(t, K.c5a, 150, .3));
+      tf(usb.g, 520, drop(t, T(23, 4) - .3, 600), .75); tf(xm, 620, 560, pop(t, T(23, 7) - .1, .3) || .001);
+      tf(sock, 1400, drop(t, T(23, 16) - .3, 560), 1.1); tf(ad, 1400, lerp(260, 540, E.out(seg(t, T(23, 19) - .2, T(23, 20) + .2))), 1); op(ad, t > T(23, 18) ? 1 : 0);
+      tf(ok, 1560, 400, pop(t, T(23, 21), .3) || .001); tf(note, 1400, drop(t, T(23, 27) - .2, 880, .3));
+    };
+  });
+  // c5b: or keep a power bank
+  scene(K.c5b, K.c5c, (g) => {
+    BG(g, 'green', 960, 560);
+    const pb = powerbank(g); const ph = phone(g, .9, C.green); const ok = mark(g, true, 1.3);
+    const t1 = chars(g, 'POWER BANK', { x: 1350, y: 560, size: 120, family: F.slab, weight: 400, fill: C.ink, anchor: 'middle', shadow: { fill: C.green, dx: 7, dy: 7 } });
+    return (t) => { tf(pb, 560, drop(t, K.c5b, 560), 1, -3); tf(ph.g, 760, drop(t, K.c5b + .15, 600), 1, 5); charsPop(t1, t, T(23, 36) - .1, .03); tf(ok, 1350, 760, pop(t, T(23, 38), .3) || .001); };
+  });
+  // c5c: way 2 - USB data blocker, from about ₹200
+  scene(K.c5c, K.c5d, (g) => {
+    BG(g, 'green', 960, 560);
+    const n = tag(g, 'வழி 2 · USB DATA BLOCKER', { size: 44, fill: C.green });
+    const blk = el('g', { filter: 'url(#boil)' }, g); el('rect', { x: -160, y: -90, width: 320, height: 180, rx: 26, fill: C.green, stroke: C.ink, 'stroke-width': 9 }, blk);
+    el('rect', { x: 160, y: -50, width: 90, height: 100, rx: 10, fill: '#CBD5E1', stroke: C.ink, 'stroke-width': 7 }, blk); txt(blk, 'DATA', { x: 0, y: -10, 'font-size': 40, 'font-family': F.sans, 'font-weight': 900, fill: '#FFFFFF', 'text-anchor': 'middle' }); txt(blk, 'BLOCKER', { x: 0, y: 40, 'font-size': 40, 'font-family': F.sans, 'font-weight': 900, fill: '#FFFFFF', 'text-anchor': 'middle' });
+    const cab = whiteCable(g); const tagp = sticky(g, '≈ ₹200 முதல்', C.yellow, 48);
+    const ap = txt(g, 'approx. online price, Dec 2026', { x: 1420, y: 870, 'font-size': 24, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'middle' });
+    return (t) => {
+      tf(n, 960, drop(t, K.c5c, 150, .3));
+      tf(cab, 700, 600, 1); const snap = E.back(seg(t, T(24, 14) - .3, T(24, 16))); tf(blk, lerp(1700, 1170, snap), 600, 1); op(blk, t > T(24, 13) ? 1 : 0);
+      tf(tagp, 1420, drop(t, T(24, 9) - .2, 800, .3), 1, -4); op(ap, t > T(24, 9) + .2 ? 1 : 0);
+    };
+  });
+  // c5d: inside the blocker: data wires cut, power passes
+  scene(K.c5d, K.c5e, (g) => {
+    BG(g, 'green', 960, 560);
+    const h = head(g, 'டேட்டா BLOCK · பவர் OK', { x: 960, y: 210, anchor: 'middle', max: 110, sh: C.green });
+    const w4 = wires4(g, 1100); const wall = el('rect', { x: -40, y: -170, width: 80, height: 340, rx: 14, fill: C.green, stroke: C.ink, 'stroke-width': 7 }, g);
+    const xs = [0, 1].map(() => mark(g, false, .7)); const bolts = [0, 1, 2, 3].map(() => txt(g, '⚡', { x: 0, y: 0, 'font-size': 56, 'font-family': F.sans, fill: C.yellow, stroke: C.ink, 'stroke-width': 4, 'paint-order': 'stroke', 'text-anchor': 'middle' }));
+    return (t) => {
+      charsPop(h, t, K.c5d + .05, .03); tf(w4.g, 410, 600); tf(wall, 960, 600);
+      const cut = seg(t, T(24, 26) - .2, T(24, 28)); w4.W4.forEach((w, i) => { if (i >= 2) w.setAttribute('d', `M0 ${i === 2 ? 32 : 96} L${(1100 - 560 * cut).toFixed(0)} ${i === 2 ? 32 : 96}`); });
+      xs.forEach((m, k) => tf(m, 1020, 632 + k * 64, pop(t, T(24, 28) + k * .1, .25) || .001));
+      bolts.forEach((b, k) => { const u = ((t - K.c5d) * .5 + k / 4) % 1; tf(b, 410 + u * 1100, (k % 2 ? 504 : 568) + 20); op(b, t > T(24, 30) - .2 ? 1 : 0); });
+    };
+  });
+  // c5e: way 3 - lock the phone, choose "Charging only"
+  scene(K.c5e, K.c5f, (g) => {
+    BG(g, 'green', 960, 560);
+    const n = tag(g, 'வழி 3 · LOCK + CHARGING ONLY', { size: 44, fill: C.green });
+    const ph = phone(g, 1.7, '#1E293B');
+    const lock = el('g', { filter: 'url(#boil)' }, g); el('path', { d: 'M-40 -10 L-40 -50 C-40 -95 40 -95 40 -50 L40 -10', fill: 'none', stroke: C.cream, 'stroke-width': 16 }, lock); el('rect', { x: -60, y: -14, width: 120, height: 100, rx: 14, fill: C.cream }, lock);
+    const opt = el('g', {}, g); el('rect', { x: -260, y: -170, width: 520, height: 340, rx: 24, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 7 }, opt);
+    txt(opt, 'Use USB for', { x: -220, y: -105, 'font-size': 36, 'font-family': F.sans, 'font-weight': 900, fill: C.ink });
+    const rows = ['Charging only', 'File transfer', 'Photo transfer'].map((s, k) => { const r = el('g', {}, opt); const dot = el('circle', { cx: -200, cy: -30 + k * 80, r: 18, fill: 'none', stroke: C.ink, 'stroke-width': 5 }, r); txt(r, s, { x: -160, y: -18 + k * 80, 'font-size': 34, 'font-family': F.sans, 'font-weight': 900, fill: C.ink }); return dot; });
+    return (t) => {
+      tf(n, 960, drop(t, K.c5e, 150, .3));
+      tf(ph.g, 560, drop(t, K.c5e, 600), 1); tf(lock, 560, 600, pop(t, T(25, 16) - .1, .3) || .001);
+      tf(opt, slideX(t, T(25, 19) - .2, 1350), 600); rows[0].setAttribute('fill', t > T(25, 24) ? C.green : 'none');
+    };
+  });
+  // c5f: Settings: USB Debugging OFF
+  scene(K.c5f, K.o1, (g) => {
+    BG(g, 'green', 960, 560);
+    const h = head(g, 'USB DEBUGGING → OFF', { x: 960, y: 210, anchor: 'middle', max: 110, sh: C.green });
+    const set = el('g', {}, g); el('rect', { x: -420, y: -250, width: 840, height: 500, rx: 26, fill: '#FFFFFF', stroke: C.ink, 'stroke-width': 8 }, set);
+    txt(set, 'Settings › Developer options', { x: -380, y: -180, 'font-size': 34, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B' });
+    ['Stay awake', 'USB debugging', 'Wireless debugging'].forEach((s, k) => { txt(set, s, { x: -380, y: -70 + k * 120, 'font-size': 44, 'font-family': F.sans, 'font-weight': 900, fill: k === 1 ? C.ink : '#94A3B8' }); el('line', { x1: -380, x2: 380, y1: -20 + k * 120, y2: -20 + k * 120, stroke: '#E2E8F0', 'stroke-width': 4 }, set); });
+    const tg = toggleP(set); tf(tg.g, 300, 35);
+    const ok = mark(g, true, 1.3); const ill = txt(g, 'ILLUSTRATION', { x: 1860, y: 1050, 'font-size': 22, 'font-family': F.mono, 'font-weight': 800, fill: '#64748B', 'text-anchor': 'end' });
+    return (t) => {
+      charsPop(h, t, T(25, 31) - .2, .03); tf(set, 960, drop(t, K.c5f, 600), 1);
+      const off = E.back(seg(t, T(25, 33) - .1, T(25, 33) + .25)); tg.knob.setAttribute('cx', lerp(32, -32, off).toFixed(1)); tg.bgR.setAttribute('fill', off > .5 ? '#CBD5E1' : C.green);
+      tf(ok, 1460, 360, pop(t, T(25, 35), .3) || .001);
+    };
+  });
+  // ================= OUTRO =================
+  // o1: recap + like + subscribe
+  scene(K.o1, K.o2, (g) => {
+    BG(g, 'cream', 1150, 560);
+    const list = ['3-Pin Socket / Power Bank', 'USB Data Blocker', 'Lock + Charging Only'].map((s, k) => { const r = el('g', {}, g); const m = mark(r, true, .7); tf(m, 0, 0); txt(r, s, { x: 60, y: 16, 'font-size': 48, 'font-family': F.sans, 'font-weight': 900, fill: C.ink }); return r; });
+    const lk = el('g', {}, g); el('rect', { x: -190, y: -62, width: 380, height: 124, rx: 62, fill: C.cream, stroke: C.ink, 'stroke-width': 7 }, lk); txt(lk, 'LIKE · லைக்', { x: 0, y: 18, 'font-size': 52, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, 'text-anchor': 'middle' });
+    const sb = el('g', {}, g); const sbR = el('rect', { x: -260, y: -70, width: 520, height: 140, rx: 70, fill: 'url(#hlg)', stroke: C.ink, 'stroke-width': 7 }, sb); const sbT = txt(sb, 'சப்ஸ்க்ரைப்', { x: 0, y: 20, 'font-size': 60, 'font-family': F.sans, 'font-weight': 900, fill: '#FFFFFF', 'text-anchor': 'middle' });
+    const brand = chars(g, 'TechDecoded தமிழ்', { x: 1250, y: 230, size: 90, family: F.slab, weight: 400, fill: C.ink, anchor: 'middle', shadow: { fill: C.orange, dx: 6, dy: 6 } });
+    return (t) => {
+      list.forEach((r, k) => tf(r, slideX(t, K.o1 + .1 + k * .15, 700), 380 + k * 110));
+      tf(lk, 900, drop(t, T(26, 3) - .2, 820, .3)); tf(sb, 1420, drop(t, T(26, 11) - .2, 820, .3), t > T(26, 12) && t < T(26, 12) + .12 ? .94 : 1);
+      if (t > T(26, 12)) { sbR.setAttribute('fill', C.ink); sbT.textContent = 'சப்ஸ்க்ரைப் ✓'; }
+      charsPop(brand, t, T(26, 9) - .1, .03);
+    };
+  });
+  // o2: END SCREEN: Max left, glowing placeholder box right (YouTube end-screen card goes here)
+  scene(K.o2, K.end + 1, (g) => {
+    BG(g, 'dark', 1250, 540);
+    const t1 = chars(g, 'அடுத்த ஸ்கேம்:', { x: 560, y: 200, size: 70, family: F.slab, weight: 400, fill: C.cream, anchor: 'middle', shadow: { fill: C.red, dx: 5, dy: 5 } });
+    const t2 = chars(g, 'AI VOICE SCAM', { x: 560, y: 300, size: 76, family: F.slab, weight: 400, fill: C.yellow, anchor: 'middle' });
+    const wave = el('g', {}, g); const bars = []; for (let k = 0; k < 18; k++) bars.push(el('rect', { x: k * 26, y: 0, width: 16, height: 10, rx: 8, fill: C.red }, wave));
+    const sec = sticky(g, '3 SEC', C.yellow, 40);
+    const box = el('g', {}, g); el('rect', { x: -400, y: -225, width: 800, height: 450, rx: 24, fill: 'none', stroke: C.orange, 'stroke-width': 30, opacity: .35, filter: 'url(#sh)' }, box);
+    const bx = el('rect', { x: -400, y: -225, width: 800, height: 450, rx: 24, fill: 'rgba(15,23,42,.6)', stroke: C.orange, 'stroke-width': 8, 'stroke-dasharray': '30 18' }, box);
+    return (t) => {
+      charsPop(t1, t, K.o2 + .1, .03); charsPop(t2, t, T(27, 16) - .2, .04);
+      tf(wave, 330, 420); bars.forEach((b, k) => { const h = 20 + Math.abs(Math.sin(t * 6 + k * .7)) * 70; b.setAttribute('height', h.toFixed(0)); b.setAttribute('y', (-h / 2).toFixed(0)); }); op(wave, t > T(27, 13) - .2 ? 1 : 0);
+      tf(sec, 830, drop(t, T(27, 11) - .2, 420, .3), 1, 5);
+      tf(box, 1400, 520, E.back(seg(t, K.o2 + .2, K.o2 + .7)) || .001); bx.setAttribute('stroke-dashoffset', (-t * 60).toFixed(0)); op(box.firstChild, .25 + .2 * Math.sin(t * 3));
+    };
+  });
+  // ---------- captions (Tamil, 2 words, spoken word in the orange box) ----------
+  const CH = [{"t0": 0.22, "t1": 1.08, "w": [{"w": "Airport,", "s": 0.27, "e": 0.89}]}, {"t0": 1.08, "t1": 3.2, "w": [{"w": "Train,", "s": 1.13, "e": 3.06}]}, {"t0": 3.2, "t1": 3.641, "w": [{"w": "இல்ல", "s": 3.25, "e": 3.565}, {"w": "Bus", "s": 3.565, "e": 3.691}]}, {"t0": 3.641, "t1": 4.08, "w": [{"w": "Stand-ல", "s": 3.691, "e": 4.03}, {"w": "உங்க", "s": 4.13, "e": 4.18}]}, {"t0": 4.08, "t1": 4.837, "w": [{"w": "Phone-ல", "s": 4.13, "e": 4.635}, {"w": "5%", "s": 4.635, "e": 4.887}]}, {"t0": 4.837, "t1": 5.328, "w": [{"w": "charge", "s": 4.887, "e": 5.138}, {"w": "தான்", "s": 5.138, "e": 5.378}]}, {"t0": 5.328, "t1": 6.23, "w": [{"w": "இருக்குன்னு,", "s": 5.378, "e": 6.07}]}, {"t0": 6.23, "t1": 7.07, "w": [{"w": "அங்க", "s": 6.28, "e": 6.614}, {"w": "இருக்குற", "s": 6.614, "e": 7.02}]}, {"t0": 7.07, "t1": 7.566, "w": [{"w": "Public", "s": 7.12, "e": 7.482}, {"w": "USB", "s": 7.482, "e": 7.616}]}, {"t0": 7.566, "t1": 8.53, "w": [{"w": "Port-ல", "s": 7.616, "e": 7.883}, {"w": "cable-ஐ", "s": 7.883, "e": 8.46}]}, {"t0": 8.53, "t1": 10.03, "w": [{"w": "சொருகியிருக்கீங்களா?", "s": 8.58, "e": 9.66}]}, {"t0": 10.03, "t1": 11.67, "w": [{"w": "அப்படி", "s": 10.08, "e": 10.41}, {"w": "பண்ணிருந்தா,", "s": 10.47, "e": 11.59}]}, {"t0": 11.67, "t1": 12.08, "w": [{"w": "உங்க", "s": 11.72, "e": 12.06}, {"w": "Phone-ல", "s": 12.13, "e": 12.18}]}, {"t0": 12.08, "t1": 13.115, "w": [{"w": "சார்ஜ்", "s": 12.13, "e": 12.572}, {"w": "ஏறுறதுக்கு", "s": 12.572, "e": 13.165}]}, {"t0": 13.115, "t1": 13.96, "w": [{"w": "முன்னாடியே,", "s": 13.165, "e": 13.79}]}, {"t0": 13.96, "t1": 14.94, "w": [{"w": "உங்க", "s": 14.01, "e": 14.435}, {"w": "Photos,", "s": 14.435, "e": 14.86}]}, {"t0": 14.94, "t1": 16.09, "w": [{"w": "Bank", "s": 14.99, "e": 15.342}, {"w": "OTP,", "s": 15.342, "e": 15.87}]}, {"t0": 16.09, "t1": 16.59, "w": [{"w": "ஏன்", "s": 16.14, "e": 16.5}, {"w": "உங்க", "s": 16.64, "e": 16.69}]}, {"t0": 16.59, "t1": 17.12, "w": [{"w": "UPI", "s": 16.64, "e": 17.11}, {"w": "App", "s": 17.17, "e": 17.22}]}, {"t0": 17.12, "t1": 17.64, "w": [{"w": "கூட", "s": 17.17, "e": 17.22}, {"w": "வேற", "s": 17.17, "e": 17.63}]}, {"t0": 17.64, "t1": 18.568, "w": [{"w": "ஒருத்தர்", "s": 17.69, "e": 18.179}, {"w": "கையில", "s": 18.179, "e": 18.618}]}, {"t0": 18.568, "t1": 19.93, "w": [{"w": "போயிருக்கலாம்!", "s": 18.618, "e": 19.56}]}, {"t0": 19.93, "t1": 20.88, "w": [{"w": "இதுக்கு", "s": 19.98, "e": 20.489}, {"w": "பேருதான்", "s": 20.489, "e": 20.84}]}, {"t0": 20.88, "t1": 22.29, "w": [{"w": "Juice", "s": 20.93, "e": 21.59}, {"w": "Jacking.", "s": 21.65, "e": 21.77}]}, {"t0": 22.29, "t1": 23.03, "w": [{"w": "சாதாரண", "s": 22.34, "e": 23.0}, {"w": "சார்ஜிங்", "s": 23.08, "e": 23.13}]}, {"t0": 23.03, "t1": 23.904, "w": [{"w": "போர்ட்", "s": 23.08, "e": 23.562}, {"w": "மாதிரி", "s": 23.562, "e": 23.954}]}, {"t0": 23.904, "t1": 25.26, "w": [{"w": "தெரியுற", "s": 23.954, "e": 24.416}, {"w": "இதுக்குள்ள,", "s": 24.416, "e": 25.05}]}, {"t0": 25.26, "t1": 25.89, "w": [{"w": "Hackers", "s": 25.31, "e": 25.53}, {"w": "ஒரு", "s": 25.6, "e": 25.88}]}, {"t0": 25.89, "t1": 26.16, "w": [{"w": "சின்ன", "s": 25.94, "e": 26.09}, {"w": "Chip-ஐ", "s": 26.21, "e": 26.26}]}, {"t0": 26.16, "t1": 28.17, "w": [{"w": "ஒளிச்சு", "s": 26.21, "e": 26.88}, {"w": "வச்சுருக்கலாம்.", "s": 27.01, "e": 27.79}]}, {"t0": 28.17, "t1": 29.161, "w": [{"w": "ஒரு", "s": 28.22, "e": 28.512}, {"w": "சாதாரண", "s": 28.512, "e": 29.211}]}, {"t0": 29.161, "t1": 29.599, "w": [{"w": "USB", "s": 29.211, "e": 29.357}, {"w": "cable", "s": 29.357, "e": 29.649}]}, {"t0": 29.599, "t1": 30.51, "w": [{"w": "எப்படி", "s": 29.649, "e": 30.09}, {"w": "உங்க", "s": 30.23, "e": 30.44}]}, {"t0": 30.51, "t1": 31.407, "w": [{"w": "Phone-ஐ", "s": 30.56, "e": 30.97}, {"w": "முழுசா", "s": 31.06, "e": 31.457}]}, {"t0": 31.407, "t1": 33.09, "w": [{"w": "கட்டுப்படுத்தும்?", "s": 31.457, "e": 32.55}]}, {"t0": 33.09, "t1": 33.99, "w": [{"w": "இதுல", "s": 33.14, "e": 33.65}, {"w": "இருந்து", "s": 33.72, "e": 33.98}]}, {"t0": 33.99, "t1": 34.777, "w": [{"w": "தப்பிக்க", "s": 34.04, "e": 34.29}, {"w": "நீங்க", "s": 34.38, "e": 34.827}]}, {"t0": 34.777, "t1": 35.583, "w": [{"w": "செய்ய", "s": 34.827, "e": 35.142}, {"w": "வேண்டிய", "s": 35.142, "e": 35.633}]}, {"t0": 35.583, "t1": 36.36, "w": [{"w": "3", "s": 35.633, "e": 35.885}, {"w": "சிம்பிள்", "s": 35.885, "e": 36.32}]}, {"t0": 36.36, "t1": 37.73, "w": [{"w": "விஷயங்கள்", "s": 36.41, "e": 36.892}, {"w": "என்ன?", "s": 36.892, "e": 37.27}]}, {"t0": 37.73, "t1": 38.86, "w": [{"w": "வாங்க", "s": 37.78, "e": 38.03}, {"w": "பார்க்கலாம்.", "s": 38.22, "e": 38.5}]}, {"t0": 38.86, "t1": 39.484, "w": [{"w": "நம்ம", "s": 38.91, "e": 39.136}, {"w": "எல்லாரும்", "s": 39.136, "e": 39.534}]}, {"t0": 39.484, "t1": 40.6, "w": [{"w": "என்ன", "s": 39.534, "e": 39.76}, {"w": "நினைப்போம்?", "s": 39.76, "e": 40.24}]}, {"t0": 40.6, "t1": 41.325, "w": [{"w": "ஒரு", "s": 40.65, "e": 40.81}, {"w": "சார்ஜிங்", "s": 40.87, "e": 41.375}]}, {"t0": 41.325, "t1": 42.13, "w": [{"w": "கேபிள்னா,", "s": 41.375, "e": 42.02}]}, {"t0": 42.13, "t1": 42.77, "w": [{"w": "அது", "s": 42.18, "e": 42.445}, {"w": "வெறும்", "s": 42.445, "e": 42.7}]}, {"t0": 42.77, "t1": 43.41, "w": [{"w": "கரண்ட்...", "s": 42.82, "e": 43.24}]}, {"t0": 43.41, "t1": 44.53, "w": [{"w": "அதாவது", "s": 43.46, "e": 43.86}, {"w": "பவர்", "s": 44.07, "e": 44.51}]}, {"t0": 44.53, "t1": 45.067, "w": [{"w": "மட்டும்", "s": 44.58, "e": 44.85}, {"w": "தான்", "s": 44.85, "e": 45.117}]}, {"t0": 45.067, "t1": 46.22, "w": [{"w": "கொண்டு", "s": 45.117, "e": 45.6}, {"w": "போகும்னு", "s": 45.67, "e": 45.74}]}, {"t0": 46.22, "t1": 46.89, "w": [{"w": "நினைப்போம்.", "s": 46.27, "e": 46.76}]}, {"t0": 46.89, "t1": 48.39, "w": [{"w": "ஆனா,", "s": 46.94, "e": 47.87}]}, {"t0": 48.39, "t1": 49.829, "w": [{"w": "உண்மை", "s": 48.44, "e": 49.292}, {"w": "அது", "s": 49.292, "e": 49.879}]}, {"t0": 49.829, "t1": 50.87, "w": [{"w": "இல்ல.", "s": 49.879, "e": 50.76}]}, {"t0": 50.87, "t1": 51.121, "w": [{"w": "ஒரு", "s": 50.92, "e": 50.994}, {"w": "சாதாரண", "s": 50.994, "e": 51.171}]}, {"t0": 51.121, "t1": 51.298, "w": [{"w": "USB", "s": 51.171, "e": 51.221}, {"w": "கேபிளை", "s": 51.208, "e": 51.348}]}, {"t0": 51.298, "t1": 51.461, "w": [{"w": "நீங்க", "s": 51.348, "e": 51.456}, {"w": "கட்", "s": 51.456, "e": 51.511}]}, {"t0": 51.461, "t1": 51.646, "w": [{"w": "பண்ணி", "s": 51.511, "e": 51.603}, {"w": "உள்ள", "s": 51.603, "e": 51.696}]}, {"t0": 51.646, "t1": 52.21, "w": [{"w": "பார்த்தீங்கன்னா,", "s": 51.696, "e": 51.98}]}, {"t0": 52.21, "t1": 53.07, "w": [{"w": "அதுல", "s": 52.26, "e": 52.64}, {"w": "மொத்தம்", "s": 52.79, "e": 53.01}]}, {"t0": 53.07, "t1": 53.69, "w": [{"w": "நாலு", "s": 53.12, "e": 53.351}, {"w": "சின்ன", "s": 53.351, "e": 53.67}]}, {"t0": 53.69, "t1": 55.16, "w": [{"w": "வயர்கள்", "s": 53.74, "e": 54.195}, {"w": "இருக்கும்.", "s": 54.195, "e": 54.78}]}, {"t0": 55.16, "t1": 56.19, "w": [{"w": "இதுல", "s": 55.21, "e": 55.65}, {"w": "சிவப்பு", "s": 55.73, "e": 56.12}]}, {"t0": 56.19, "t1": 56.84, "w": [{"w": "மற்றும்", "s": 56.24, "e": 56.462}, {"w": "கருப்பு", "s": 56.462, "e": 56.8}]}, {"t0": 56.84, "t1": 57.928, "w": [{"w": "கலர்ல", "s": 56.89, "e": 57.384}, {"w": "இருக்குற", "s": 57.384, "e": 57.978}]}, {"t0": 57.928, "t1": 59.14, "w": [{"w": "ரெண்டு", "s": 57.978, "e": 58.307}, {"w": "வயர்கள்,", "s": 58.307, "e": 58.9}]}, {"t0": 59.14, "t1": 60.06, "w": [{"w": "உங்க", "s": 59.19, "e": 59.43}, {"w": "போனுக்கு", "s": 59.52, "e": 60.0}]}, {"t0": 60.06, "t1": 60.91, "w": [{"w": "சார்ஜ்", "s": 60.11, "e": 60.5}, {"w": "ஏத்துற", "s": 60.5, "e": 60.84}]}, {"t0": 60.91, "t1": 62.06, "w": [{"w": "Power", "s": 60.96, "e": 61.318}, {"w": "Wires.", "s": 61.318, "e": 61.69}]}, {"t0": 62.06, "t1": 62.72, "w": [{"w": "ஆனா,", "s": 62.11, "e": 62.58}]}, {"t0": 62.72, "t1": 63.76, "w": [{"w": "பக்கத்துலயே", "s": 62.77, "e": 63.49}, {"w": "பச்சை", "s": 63.63, "e": 63.72}]}, {"t0": 63.76, "t1": 64.502, "w": [{"w": "மற்றும்", "s": 63.81, "e": 64.212}, {"w": "வெள்ளை", "s": 64.212, "e": 64.552}]}, {"t0": 64.502, "t1": 65.5, "w": [{"w": "கலர்ல", "s": 64.552, "e": 64.963}, {"w": "இருக்குற", "s": 64.963, "e": 65.49}]}, {"t0": 65.5, "t1": 66.04, "w": [{"w": "அந்த", "s": 65.55, "e": 65.95}, {"w": "மத்த", "s": 66.09, "e": 66.14}]}, {"t0": 66.04, "t1": 66.789, "w": [{"w": "ரெண்டு", "s": 66.09, "e": 66.37}, {"w": "வயர்கள்", "s": 66.37, "e": 66.839}]}, {"t0": 66.789, "t1": 67.26, "w": [{"w": "தான்,", "s": 66.839, "e": 67.12}]}, {"t0": 67.26, "t1": 68.58, "w": [{"w": "Data", "s": 67.31, "e": 67.679}, {"w": "Wires.", "s": 67.679, "e": 68.14}]}, {"t0": 68.58, "t1": 69.248, "w": [{"w": "நீங்க", "s": 68.63, "e": 68.989}, {"w": "உங்க", "s": 68.989, "e": 69.298}]}, {"t0": 69.248, "t1": 70.38, "w": [{"w": "போனை", "s": 69.298, "e": 69.645}, {"w": "லேப்டாப்ல", "s": 69.645, "e": 70.36}]}, {"t0": 70.38, "t1": 71.11, "w": [{"w": "கனெக்ட்", "s": 70.43, "e": 70.61}, {"w": "பண்ணி", "s": 70.73, "e": 71.09}]}, {"t0": 71.11, "t1": 71.7, "w": [{"w": "போட்டோஸ்", "s": 71.16, "e": 71.391}, {"w": "காப்பி", "s": 71.391, "e": 71.75}]}, {"t0": 71.7, "t1": 72.65, "w": [{"w": "பண்ணும்போது,", "s": 71.75, "e": 72.48}]}, {"t0": 72.65, "t1": 73.198, "w": [{"w": "இந்த", "s": 72.7, "e": 72.974}, {"w": "ரெண்டு", "s": 72.974, "e": 73.248}]}, {"t0": 73.198, "t1": 74.053, "w": [{"w": "வயர்", "s": 73.248, "e": 73.522}, {"w": "வழியாதான்", "s": 73.522, "e": 74.103}]}, {"t0": 74.053, "t1": 75.007, "w": [{"w": "டேட்டா", "s": 74.103, "e": 74.465}, {"w": "பரிமாற்றம்", "s": 74.465, "e": 75.057}]}, {"t0": 75.007, "t1": 75.93, "w": [{"w": "நடக்கும்.", "s": 75.057, "e": 75.55}]}, {"t0": 75.93, "t1": 76.634, "w": [{"w": "இப்போ", "s": 75.98, "e": 76.28}, {"w": "யோசிச்சு", "s": 76.28, "e": 76.684}]}, {"t0": 76.634, "t1": 77.6, "w": [{"w": "பாருங்க...", "s": 76.684, "e": 77.14}]}, {"t0": 77.6, "t1": 78.51, "w": [{"w": "நீங்க", "s": 77.65, "e": 78.07}, {"w": "ஒரு", "s": 78.2, "e": 78.49}]}, {"t0": 78.51, "t1": 79.05, "w": [{"w": "பப்ளிக்", "s": 78.56, "e": 78.61}, {"w": "USB", "s": 78.56, "e": 79.04}]}, {"t0": 79.05, "t1": 79.9, "w": [{"w": "போர்ட்ல", "s": 79.1, "e": 79.362}, {"w": "உங்க", "s": 79.362, "e": 79.84}]}, {"t0": 79.9, "t1": 81.3, "w": [{"w": "கேபிளை", "s": 79.95, "e": 80.239}, {"w": "சொருகும்போது,", "s": 80.239, "e": 81.13}]}, {"t0": 81.3, "t1": 82.29, "w": [{"w": "உங்க", "s": 81.35, "e": 81.55}, {"w": "போனுக்கு", "s": 81.68, "e": 82.17}]}, {"t0": 82.29, "t1": 82.76, "w": [{"w": "பவர்", "s": 82.34, "e": 82.39}, {"w": "மட்டும்", "s": 82.34, "e": 82.75}]}, {"t0": 82.76, "t1": 83.7, "w": [{"w": "போகல.", "s": 82.81, "e": 83.26}]}, {"t0": 83.7, "t1": 84.55, "w": [{"w": "அந்த", "s": 83.75, "e": 83.997}, {"w": "சுவருக்கு", "s": 83.997, "e": 84.49}]}, {"t0": 84.55, "t1": 85.026, "w": [{"w": "பின்னாடி", "s": 84.6, "e": 84.828}, {"w": "என்ன", "s": 84.828, "e": 85.076}]}, {"t0": 85.026, "t1": 86.015, "w": [{"w": "இருக்குன்னு", "s": 85.076, "e": 85.57}, {"w": "உங்களுக்கு", "s": 85.57, "e": 86.065}]}, {"t0": 86.015, "t1": 87.05, "w": [{"w": "தெரியாது.", "s": 86.065, "e": 86.55}]}, {"t0": 87.05, "t1": 87.58, "w": [{"w": "வெறும்", "s": 87.1, "e": 87.51}, {"w": "பவர்", "s": 87.63, "e": 87.68}]}, {"t0": 87.58, "t1": 89.02, "w": [{"w": "சப்ளைக்கு", "s": 87.63, "e": 88.302}, {"w": "பதிலா,", "s": 88.302, "e": 88.8}]}, {"t0": 89.02, "t1": 89.72, "w": [{"w": "ஹேக்கர்ஸ்", "s": 89.07, "e": 89.69}, {"w": "அங்க", "s": 89.77, "e": 89.82}]}, {"t0": 89.72, "t1": 90.64, "w": [{"w": "ஒரு", "s": 89.77, "e": 90.12}, {"w": "சின்ன", "s": 90.24, "e": 90.59}]}, {"t0": 90.64, "t1": 91.59, "w": [{"w": "கம்ப்யூட்டரையோ,", "s": 90.69, "e": 91.45}]}, {"t0": 91.59, "t1": 92.105, "w": [{"w": "இல்ல", "s": 91.64, "e": 91.926}, {"w": "ஒரு", "s": 91.926, "e": 92.155}]}, {"t0": 92.105, "t1": 92.91, "w": [{"w": "மைக்ரோ-சிப்பையோ", "s": 92.155, "e": 92.89}]}, {"t0": 92.91, "t1": 94.41, "w": [{"w": "ஒளிச்சு", "s": 92.96, "e": 93.425}, {"w": "வச்சுருந்தா...", "s": 93.425, "e": 94.1}]}, {"t0": 94.41, "t1": 95.12, "w": [{"w": "நீங்க", "s": 94.46, "e": 94.811}, {"w": "உங்க", "s": 94.811, "e": 95.06}]}, {"t0": 95.12, "t1": 95.982, "w": [{"w": "போனை", "s": 95.17, "e": 95.452}, {"w": "நேரடியா", "s": 95.452, "e": 96.032}]}, {"t0": 95.982, "t1": 96.88, "w": [{"w": "ஒரு", "s": 96.032, "e": 96.274}, {"w": "ஹேக்கரோட", "s": 96.274, "e": 96.87}]}, {"t0": 96.88, "t1": 98.13, "w": [{"w": "கம்ப்யூட்டர்ல", "s": 96.93, "e": 97.79}, {"w": "கனெக்ட்", "s": 97.89, "e": 98.08}]}, {"t0": 98.13, "t1": 99.4, "w": [{"w": "பண்றதுக்கு", "s": 98.18, "e": 98.657}, {"w": "சமம்!", "s": 98.657, "e": 99.02}]}, {"t0": 99.4, "t1": 100.08, "w": [{"w": "சரி,", "s": 99.45, "e": 99.74}]}, {"t0": 100.08, "t1": 100.63, "w": [{"w": "அந்த", "s": 100.13, "e": 100.62}, {"w": "டேட்டா", "s": 100.68, "e": 100.73}]}, {"t0": 100.63, "t1": 101.631, "w": [{"w": "வயர்", "s": 100.68, "e": 101.23}, {"w": "வழியா", "s": 101.23, "e": 101.681}]}, {"t0": 101.631, "t1": 102.479, "w": [{"w": "ஹேக்கர்ஸ்", "s": 101.681, "e": 101.95}, {"w": "உள்ள", "s": 102.03, "e": 102.529}]}, {"t0": 102.479, "t1": 103.34, "w": [{"w": "வந்தா...", "s": 102.529, "e": 102.98}]}, {"t0": 103.34, "t1": 104.024, "w": [{"w": "அந்த", "s": 103.39, "e": 103.732}, {"w": "வெறும்", "s": 103.732, "e": 104.074}]}, {"t0": 104.024, "t1": 104.844, "w": [{"w": "3", "s": 104.074, "e": 104.347}, {"w": "செகண்ட்ல", "s": 104.347, "e": 104.894}]}, {"t0": 104.844, "t1": 105.89, "w": [{"w": "உங்க", "s": 104.894, "e": 105.14}, {"w": "போனுக்குள்ள", "s": 105.29, "e": 105.88}]}, {"t0": 105.89, "t1": 107.64, "w": [{"w": "என்னெல்லாம்", "s": 105.94, "e": 106.645}, {"w": "நடக்கும்?", "s": 106.645, "e": 107.26}]}, {"t0": 107.64, "t1": 108.76, "w": [{"w": "நீங்க", "s": 107.69, "e": 107.97}, {"w": "கேபிளை", "s": 108.05, "e": 108.7}]}, {"t0": 108.76, "t1": 109.17, "w": [{"w": "கனெக்ட்", "s": 108.81, "e": 108.86}, {"w": "பண்ண", "s": 108.81, "e": 109.11}]}, {"t0": 109.17, "t1": 109.822, "w": [{"w": "அடுத்த", "s": 109.22, "e": 109.45}, {"w": "சில", "s": 109.57, "e": 109.872}]}, {"t0": 109.822, "t1": 110.8, "w": [{"w": "செகண்ட்லயே,", "s": 109.872, "e": 110.6}]}, {"t0": 110.8, "t1": 111.4, "w": [{"w": "ரெண்டு", "s": 110.85, "e": 111.32}, {"w": "பெரிய", "s": 111.45, "e": 111.5}]}, {"t0": 111.4, "t1": 112.429, "w": [{"w": "ஆபத்துகள்", "s": 111.45, "e": 112.11}, {"w": "நடக்க", "s": 112.17, "e": 112.479}]}, {"t0": 112.429, "t1": 113.7, "w": [{"w": "வாய்ப்பு", "s": 112.479, "e": 112.875}, {"w": "இருக்கு.", "s": 112.875, "e": 113.34}]}, {"t0": 113.7, "t1": 114.45, "w": [{"w": "முதல்", "s": 113.75, "e": 113.988}, {"w": "ஆபத்து", "s": 113.988, "e": 114.42}]}, {"t0": 114.45, "t1": 114.45, "w": [{"w": "—", "s": 114.5, "e": 114.55}]}, {"t0": 114.45, "t1": 114.83, "w": [{"w": "Data", "s": 114.5, "e": 114.55}, {"w": "Theft.", "s": 114.5, "e": 114.7}]}, {"t0": 114.83, "t1": 116.61, "w": [{"w": "அதாவது,", "s": 114.88, "e": 116.18}]}, {"t0": 116.61, "t1": 116.905, "w": [{"w": "உங்க", "s": 116.66, "e": 116.762}, {"w": "டேட்டாவை", "s": 116.762, "e": 116.955}]}, {"t0": 116.905, "t1": 117.34, "w": [{"w": "திருடுறது.", "s": 116.955, "e": 117.18}]}, {"t0": 117.34, "t1": 118.533, "w": [{"w": "உங்க", "s": 117.39, "e": 117.942}, {"w": "போன்ல", "s": 117.942, "e": 118.583}]}, {"t0": 118.533, "t1": 120.31, "w": [{"w": "இருக்குற", "s": 118.583, "e": 119.47}, {"w": "பெர்சனல்", "s": 119.56, "e": 120.26}]}, {"t0": 120.31, "t1": 121.56, "w": [{"w": "போட்டோஸ்,", "s": 120.36, "e": 121.41}]}, {"t0": 121.56, "t1": 122.45, "w": [{"w": "காண்டாக்ட்ஸ்,", "s": 121.61, "e": 122.27}]}, {"t0": 122.45, "t1": 123.165, "w": [{"w": "சேவ்", "s": 122.5, "e": 122.8}, {"w": "பண்ணி", "s": 122.87, "e": 123.215}]}, {"t0": 123.165, "t1": 125.33, "w": [{"w": "வச்சுருக்குற", "s": 123.215, "e": 124.24}, {"w": "பாஸ்வேர்ட்ஸ்,", "s": 124.36, "e": 125.05}]}, {"t0": 125.33, "t1": 126.57, "w": [{"w": "மெசேஜஸ்...", "s": 125.38, "e": 126.44}]}, {"t0": 126.57, "t1": 127.17, "w": [{"w": "இது", "s": 126.62, "e": 126.79}, {"w": "எல்லாத்தையும்", "s": 126.79, "e": 127.16}]}, {"t0": 127.17, "t1": 128.113, "w": [{"w": "உங்களுக்கே", "s": 127.22, "e": 127.788}, {"w": "தெரியாம", "s": 127.788, "e": 128.163}]}, {"t0": 128.113, "t1": 128.79, "w": [{"w": "சில", "s": 128.163, "e": 128.333}, {"w": "நொடிகள்ல", "s": 128.333, "e": 128.72}]}, {"t0": 128.79, "t1": 128.99, "w": [{"w": "காப்பி", "s": 128.84, "e": 128.98}, {"w": "பண்ணி", "s": 129.04, "e": 129.09}]}, {"t0": 128.99, "t1": 130.31, "w": [{"w": "எடுத்துடுவாங்க.", "s": 129.04, "e": 129.85}]}, {"t0": 130.31, "t1": 130.63, "w": [{"w": "உங்க", "s": 130.36, "e": 130.58}, {"w": "போன்", "s": 130.68, "e": 130.73}]}, {"t0": 130.63, "t1": 131.58, "w": [{"w": "ஸ்கிரீன்ல", "s": 130.68, "e": 131.179}, {"w": "சார்ஜ்", "s": 131.179, "e": 131.49}]}, {"t0": 131.58, "t1": 131.911, "w": [{"w": "ஏறுற", "s": 131.63, "e": 131.68}, {"w": "சிம்பல்", "s": 131.63, "e": 131.961}]}, {"t0": 131.911, "t1": 132.368, "w": [{"w": "மட்டும்", "s": 131.961, "e": 132.241}, {"w": "தான்", "s": 132.241, "e": 132.418}]}, {"t0": 132.368, "t1": 132.91, "w": [{"w": "தெரியும்.", "s": 132.418, "e": 132.79}]}, {"t0": 132.91, "t1": 133.965, "w": [{"w": "உள்ள", "s": 132.96, "e": 133.337}, {"w": "நடக்குற", "s": 133.337, "e": 134.015}]}, {"t0": 133.965, "t1": 135.39, "w": [{"w": "எதுவுமே", "s": 134.015, "e": 134.678}, {"w": "உங்களுக்கு", "s": 134.678, "e": 135.35}]}, {"t0": 135.39, "t1": 136.54, "w": [{"w": "தெரியாது.", "s": 135.44, "e": 136.17}]}, {"t0": 136.54, "t1": 137.15, "w": [{"w": "ஆனா,", "s": 136.59, "e": 137.0}]}, {"t0": 137.15, "t1": 138.244, "w": [{"w": "இதைவிட", "s": 137.2, "e": 137.897}, {"w": "ரொம்ப", "s": 137.897, "e": 138.294}]}, {"t0": 138.244, "t1": 140.37, "w": [{"w": "ஆபத்தானது", "s": 138.294, "e": 139.229}, {"w": "ரெண்டாவது", "s": 139.229, "e": 140.01}]}, {"t0": 140.37, "t1": 140.59, "w": [{"w": "விஷயம்", "s": 140.42, "e": 140.56}, {"w": "—", "s": 140.56, "e": 140.64}]}, {"t0": 140.59, "t1": 142.24, "w": [{"w": "Malware", "s": 140.64, "e": 141.07}, {"w": "Injection.", "s": 141.16, "e": 141.67}]}, {"t0": 142.24, "t1": 142.87, "w": [{"w": "ஹேக்கர்ஸ்", "s": 142.29, "e": 142.86}, {"w": "உங்க", "s": 142.92, "e": 142.97}]}, {"t0": 142.87, "t1": 144.15, "w": [{"w": "டேட்டாவை", "s": 142.92, "e": 143.698}, {"w": "உடனே", "s": 143.698, "e": 144.13}]}, {"t0": 144.15, "t1": 144.86, "w": [{"w": "திருடாம,", "s": 144.2, "e": 144.75}]}, {"t0": 144.86, "t1": 146.11, "w": [{"w": "உங்க", "s": 144.91, "e": 145.11}, {"w": "போனுக்குள்ள", "s": 145.23, "e": 146.04}]}, {"t0": 146.11, "t1": 146.74, "w": [{"w": "ஒரு", "s": 146.16, "e": 146.21}, {"w": "சின்ன", "s": 146.16, "e": 146.68}]}, {"t0": 146.74, "t1": 147.582, "w": [{"w": "Spyware", "s": 146.79, "e": 147.082}, {"w": "இல்லனா", "s": 147.082, "e": 147.632}]}, {"t0": 147.582, "t1": 148.414, "w": [{"w": "Keylogger", "s": 147.632, "e": 147.94}, {"w": "ஆப்பை", "s": 148.08, "e": 148.464}]}, {"t0": 148.414, "t1": 149.867, "w": [{"w": "சத்தமில்லாம", "s": 148.464, "e": 149.38}, {"w": "இன்ஸ்டால்", "s": 149.6, "e": 149.917}]}, {"t0": 149.867, "t1": 151.27, "w": [{"w": "பண்ணிடுவாங்க.", "s": 149.917, "e": 150.89}]}, {"t0": 151.27, "t1": 152.173, "w": [{"w": "இதோட", "s": 151.32, "e": 151.686}, {"w": "பயங்கரம்", "s": 151.686, "e": 152.223}]}, {"t0": 152.173, "t1": 152.95, "w": [{"w": "என்னன்னா...", "s": 152.223, "e": 152.75}]}, {"t0": 152.95, "t1": 153.77, "w": [{"w": "நீங்க", "s": 153.0, "e": 153.24}, {"w": "சார்ஜ்", "s": 153.34, "e": 153.76}]}, {"t0": 153.77, "t1": 154.83, "w": [{"w": "போட்டு", "s": 153.82, "e": 153.87}, {"w": "முடிச்சுட்டு,", "s": 153.82, "e": 154.65}]}, {"t0": 154.83, "t1": 156.17, "w": [{"w": "கேபிளை", "s": 154.88, "e": 155.359}, {"w": "உருவிட்டு,", "s": 155.359, "e": 155.99}]}, {"t0": 156.17, "t1": 156.89, "w": [{"w": "ஏர்போர்ட்டை", "s": 156.22, "e": 156.88}, {"w": "விட்டு", "s": 156.94, "e": 156.99}]}, {"t0": 156.89, "t1": 158.63, "w": [{"w": "வீட்டுக்கே", "s": 156.94, "e": 157.39}, {"w": "வந்துடுவீங்க.", "s": 157.47, "e": 158.17}]}, {"t0": 158.63, "t1": 159.27, "w": [{"w": "ஆனா,", "s": 158.68, "e": 159.18}]}, {"t0": 159.27, "t1": 160.22, "w": [{"w": "அந்த", "s": 159.32, "e": 159.619}, {"w": "ஹேக்கரோட", "s": 159.619, "e": 160.21}]}, {"t0": 160.22, "t1": 160.7, "w": [{"w": "ஆப்", "s": 160.27, "e": 160.52}, {"w": "உங்க", "s": 160.58, "e": 160.63}]}, {"t0": 160.7, "t1": 161.722, "w": [{"w": "போனுக்குள்ளயே", "s": 160.75, "e": 161.545}, {"w": "தான்", "s": 161.545, "e": 161.772}]}, {"t0": 161.722, "t1": 162.66, "w": [{"w": "இருக்கும்!", "s": 161.772, "e": 162.31}]}, {"t0": 162.66, "t1": 163.67, "w": [{"w": "அடுத்த", "s": 162.71, "e": 163.34}, {"w": "நாள்", "s": 163.41, "e": 163.65}]}, {"t0": 163.67, "t1": 164.59, "w": [{"w": "நீங்க", "s": 163.72, "e": 164.026}, {"w": "கடையில", "s": 164.026, "e": 164.55}]}, {"t0": 164.59, "t1": 165.2, "w": [{"w": "GPay", "s": 164.64, "e": 164.88}, {"w": "இல்ல", "s": 164.95, "e": 165.13}]}, {"t0": 165.2, "t1": 166.54, "w": [{"w": "PhonePe-ல", "s": 165.25, "e": 165.92}, {"w": "உங்க", "s": 166.01, "e": 166.5}]}, {"t0": 166.54, "t1": 166.91, "w": [{"w": "UPI", "s": 166.59, "e": 166.64}, {"w": "PIN", "s": 166.59, "e": 166.87}]}, {"t0": 166.91, "t1": 168.16, "w": [{"w": "டைப்", "s": 166.96, "e": 167.12}, {"w": "பண்ணும்போது,", "s": 167.18, "e": 168.02}]}, {"t0": 168.16, "t1": 169.14, "w": [{"w": "அந்த", "s": 168.21, "e": 168.5}, {"w": "Keylogger", "s": 168.61, "e": 169.12}]}, {"t0": 169.14, "t1": 169.45, "w": [{"w": "ஆப்", "s": 169.19, "e": 169.24}, {"w": "நீங்க", "s": 169.19, "e": 169.43}]}, {"t0": 169.45, "t1": 170.15, "w": [{"w": "டைப்", "s": 169.5, "e": 169.55}, {"w": "பண்ற", "s": 169.6, "e": 170.1}]}, {"t0": 170.15, "t1": 171.114, "w": [{"w": "ஒவ்வொரு", "s": 170.2, "e": 170.476}, {"w": "நம்பரையும்", "s": 170.476, "e": 171.164}]}, {"t0": 171.114, "t1": 172.45, "w": [{"w": "அப்படியே", "s": 171.164, "e": 171.64}, {"w": "ரெக்கார்ட்", "s": 171.77, "e": 172.44}]}, {"t0": 172.45, "t1": 173.33, "w": [{"w": "பண்ணி", "s": 172.5, "e": 172.66}, {"w": "ஹேக்கருக்கு", "s": 172.73, "e": 173.31}]}, {"t0": 173.33, "t1": 174.46, "w": [{"w": "அனுப்பிடும்.", "s": 173.38, "e": 173.99}]}, {"t0": 174.46, "t1": 175.27, "w": [{"w": "உங்க", "s": 174.51, "e": 174.72}, {"w": "போனுக்கு", "s": 174.84, "e": 175.32}]}, {"t0": 175.27, "t1": 175.86, "w": [{"w": "வர்ற", "s": 175.32, "e": 175.84}, {"w": "Bank", "s": 175.91, "e": 175.96}]}, {"t0": 175.86, "t1": 176.08, "w": [{"w": "OTP-ஐ", "s": 175.91, "e": 176.07}, {"w": "கூட", "s": 176.13, "e": 176.18}]}, {"t0": 176.08, "t1": 177.383, "w": [{"w": "அவங்களால", "s": 176.13, "e": 176.81}, {"w": "லைவ்-ஆ", "s": 176.92, "e": 177.433}]}, {"t0": 177.383, "t1": 178.87, "w": [{"w": "பார்க்க", "s": 177.433, "e": 177.864}, {"w": "முடியும்.", "s": 177.864, "e": 178.37}]}, {"t0": 178.87, "t1": 179.538, "w": [{"w": "நீங்க", "s": 178.92, "e": 179.17}, {"w": "சார்ஜ்", "s": 179.25, "e": 179.588}]}, {"t0": 179.538, "t1": 181.14, "w": [{"w": "போட்டது", "s": 179.588, "e": 180.15}, {"w": "ஏர்போர்ட்ல...", "s": 180.21, "e": 180.76}]}, {"t0": 181.14, "t1": 181.69, "w": [{"w": "ஆனா", "s": 181.19, "e": 181.63}, {"w": "உங்க", "s": 181.74, "e": 181.79}]}, {"t0": 181.69, "t1": 182.404, "w": [{"w": "பேங்க்", "s": 181.74, "e": 181.972}, {"w": "அக்கவுண்ட்", "s": 181.972, "e": 182.454}]}, {"t0": 182.404, "t1": 183.09, "w": [{"w": "காலி", "s": 182.454, "e": 182.711}, {"w": "ஆகுறது", "s": 182.711, "e": 183.14}]}, {"t0": 183.09, "t1": 183.776, "w": [{"w": "உங்க", "s": 183.14, "e": 183.49}, {"w": "வீட்டுல", "s": 183.66, "e": 183.826}]}, {"t0": 183.776, "t1": 185.47, "w": [{"w": "உட்கார்ந்து", "s": 183.826, "e": 184.351}, {"w": "இருக்கும்போது!", "s": 184.351, "e": 185.09}]}, {"t0": 185.47, "t1": 186.09, "w": [{"w": "இப்போ", "s": 185.52, "e": 186.06}, {"w": "நீங்க", "s": 186.14, "e": 186.19}]}, {"t0": 186.09, "t1": 187.39, "w": [{"w": "கேட்கலாம்...", "s": 186.14, "e": 186.96}]}, {"t0": 187.39, "t1": 188.46, "w": [{"w": "அதெல்லாம்", "s": 187.44, "e": 187.867}, {"w": "சரி,", "s": 187.867, "e": 188.11}]}, {"t0": 188.46, "t1": 189.075, "w": [{"w": "நான்", "s": 188.51, "e": 188.72}, {"w": "பப்ளிக்", "s": 188.86, "e": 189.125}]}, {"t0": 189.075, "t1": 189.63, "w": [{"w": "USB", "s": 189.125, "e": 189.251}, {"w": "போர்ட்ல", "s": 189.251, "e": 189.62}]}, {"t0": 189.63, "t1": 190.23, "w": [{"w": "சார்ஜ்", "s": 189.68, "e": 189.979}, {"w": "போட", "s": 189.979, "e": 190.28}]}, {"t0": 190.23, "t1": 191.22, "w": [{"w": "மாட்டேன்.", "s": 190.28, "e": 190.82}]}, {"t0": 191.22, "t1": 191.87, "w": [{"w": "ஆனா,", "s": 191.27, "e": 191.7}]}, {"t0": 191.87, "t1": 192.878, "w": [{"w": "கஃபேலயோ", "s": 191.92, "e": 192.583}, {"w": "இல்ல", "s": 192.583, "e": 192.928}]}, {"t0": 192.878, "t1": 194.38, "w": [{"w": "ஹோட்டல்லயோ", "s": 192.928, "e": 193.54}, {"w": "யாரோ", "s": 193.61, "e": 194.13}]}, {"t0": 194.38, "t1": 195.102, "w": [{"w": "மறந்து", "s": 194.43, "e": 194.6}, {"w": "வச்சுட்டு", "s": 194.6, "e": 195.152}]}, {"t0": 195.102, "t1": 195.71, "w": [{"w": "போன", "s": 195.152, "e": 195.484}, {"w": "ஒரு", "s": 195.484, "e": 195.76}]}, {"t0": 195.71, "t1": 196.63, "w": [{"w": "புது", "s": 195.76, "e": 196.22}, {"w": "சார்ஜிங்", "s": 196.34, "e": 196.62}]}, {"t0": 196.63, "t1": 197.395, "w": [{"w": "கேபிள்", "s": 196.68, "e": 196.906}, {"w": "இருந்தா", "s": 196.906, "e": 197.445}]}, {"t0": 197.395, "t1": 197.98, "w": [{"w": "அதை", "s": 197.445, "e": 197.86}, {"w": "யூஸ்", "s": 198.03, "e": 198.08}]}, {"t0": 197.98, "t1": 199.43, "w": [{"w": "பண்ணலாமா?", "s": 198.03, "e": 198.84}]}, {"t0": 199.43, "t1": 200.49, "w": [{"w": "அங்கதான்", "s": 199.48, "e": 200.078}, {"w": "இருக்கு", "s": 200.078, "e": 200.45}]}, {"t0": 200.49, "t1": 201.685, "w": [{"w": "இந்த", "s": 200.54, "e": 200.893}, {"w": "வீடியோவோட", "s": 200.893, "e": 201.735}]}, {"t0": 201.685, "t1": 203.26, "w": [{"w": "மிகப்பெரிய", "s": 201.735, "e": 202.43}, {"w": "ட்விஸ்ட்...", "s": 202.53, "e": 202.89}]}, {"t0": 203.26, "t1": 205.28, "w": [{"w": "கஃபேலயோ,", "s": 203.31, "e": 205.2}]}, {"t0": 205.28, "t1": 206.79, "w": [{"w": "ஹோட்டல்", "s": 205.33, "e": 205.64}, {"w": "ரூம்லயோ,", "s": 205.72, "e": 206.37}]}, {"t0": 206.79, "t1": 207.1, "w": [{"w": "இல்ல", "s": 206.84, "e": 206.89}, {"w": "ஏர்போர்ட்லயோ...", "s": 206.883, "e": 207.0}]}, {"t0": 207.1, "t1": 207.533, "w": [{"w": "ஒரு", "s": 207.15, "e": 207.366}, {"w": "புது", "s": 207.366, "e": 207.583}]}, {"t0": 207.533, "t1": 208.21, "w": [{"w": "ஒரிஜினல்", "s": 207.583, "e": 208.2}, {"w": "சார்ஜிங்", "s": 208.26, "e": 208.31}]}, {"t0": 208.21, "t1": 209.069, "w": [{"w": "கேபிள்", "s": 208.26, "e": 208.751}, {"w": "மாதிரி", "s": 208.751, "e": 209.119}]}, {"t0": 209.069, "t1": 209.73, "w": [{"w": "ஒண்ணு", "s": 209.119, "e": 209.39}, {"w": "அங்கயே", "s": 209.39, "e": 209.65}]}, {"t0": 209.73, "t1": 210.627, "w": [{"w": "சொருகி", "s": 209.78, "e": 210.136}, {"w": "இருக்குன்னு", "s": 210.136, "e": 210.677}]}, {"t0": 210.627, "t1": 211.8, "w": [{"w": "வச்சுக்கோங்க.", "s": 210.677, "e": 211.37}]}, {"t0": 211.8, "t1": 212.67, "w": [{"w": "சூப்பர்,", "s": 211.85, "e": 212.46}]}, {"t0": 212.67, "t1": 213.319, "w": [{"w": "யாரோ", "s": 212.72, "e": 213.009}, {"w": "மறந்து", "s": 213.009, "e": 213.369}]}, {"t0": 213.319, "t1": 214.61, "w": [{"w": "வச்சுட்டு", "s": 213.369, "e": 213.781}, {"w": "போயிட்டாங்கன்னு", "s": 213.781, "e": 214.56}]}, {"t0": 214.61, "t1": 215.07, "w": [{"w": "அதை", "s": 214.66, "e": 214.71}, {"w": "எடுத்து", "s": 214.66, "e": 215.05}]}, {"t0": 215.07, "t1": 215.6, "w": [{"w": "உங்க", "s": 215.12, "e": 215.59}, {"w": "போன்ல", "s": 215.65, "e": 215.7}]}, {"t0": 215.6, "t1": 216.83, "w": [{"w": "போடுவீங்களா?", "s": 215.65, "e": 216.44}]}, {"t0": 216.83, "t1": 218.02, "w": [{"w": "தயவுசெஞ்சு", "s": 216.88, "e": 217.604}, {"w": "அந்த", "s": 217.604, "e": 217.93}]}, {"t0": 218.02, "t1": 218.65, "w": [{"w": "தப்பை", "s": 218.07, "e": 218.41}, {"w": "மட்டும்", "s": 218.5, "e": 218.59}]}, {"t0": 218.65, "t1": 219.9, "w": [{"w": "பண்ணாதீங்க.", "s": 218.7, "e": 219.54}]}, {"t0": 219.9, "t1": 221.29, "w": [{"w": "இப்போ", "s": 219.95, "e": 220.49}, {"w": "ஹேக்கர்ஸ்", "s": 220.55, "e": 221.17}]}, {"t0": 221.29, "t1": 221.595, "w": [{"w": "O.MG", "s": 221.34, "e": 221.39}, {"w": "Cable", "s": 221.34, "e": 221.645}]}, {"t0": 221.595, "t1": 222.615, "w": [{"w": "மாதிரி", "s": 221.645, "e": 222.19}, {"w": "ரொம்ப", "s": 222.56, "e": 222.665}]}, {"t0": 222.615, "t1": 223.99, "w": [{"w": "அட்வான்ஸ்டு", "s": 222.665, "e": 223.42}, {"w": "ஹேக்கிங்", "s": 223.49, "e": 223.95}]}, {"t0": 223.99, "t1": 225.123, "w": [{"w": "கேபிள்ஸை", "s": 224.04, "e": 224.844}, {"w": "யூஸ்", "s": 224.844, "e": 225.173}]}, {"t0": 225.123, "t1": 226.47, "w": [{"w": "பண்றாங்க.", "s": 225.173, "e": 226.02}]}, {"t0": 226.47, "t1": 227.65, "w": [{"w": "இது", "s": 226.52, "e": 226.7}, {"w": "பார்க்குறதுக்கு", "s": 226.83, "e": 227.63}]}, {"t0": 227.65, "t1": 228.359, "w": [{"w": "100%", "s": 227.7, "e": 228.081}, {"w": "உங்க", "s": 228.081, "e": 228.409}]}, {"t0": 228.359, "t1": 229.343, "w": [{"w": "ஒரிஜினல்", "s": 228.409, "e": 229.05}, {"w": "ஆப்பிள்", "s": 229.13, "e": 229.393}]}, {"t0": 229.343, "t1": 230.18, "w": [{"w": "இல்லனா", "s": 229.393, "e": 229.86}, {"w": "சாம்சங்", "s": 229.96, "e": 230.16}]}, {"t0": 230.18, "t1": 231.31, "w": [{"w": "கேபிள்", "s": 230.23, "e": 230.731}, {"w": "மாதிரியே", "s": 230.731, "e": 231.36}]}, {"t0": 231.31, "t1": 232.65, "w": [{"w": "தான்", "s": 231.36, "e": 231.61}, {"w": "இருக்கும்.", "s": 231.61, "e": 232.2}]}, {"t0": 232.65, "t1": 233.34, "w": [{"w": "ஆனா,", "s": 232.7, "e": 233.13}]}, {"t0": 233.34, "t1": 233.912, "w": [{"w": "அந்த", "s": 233.39, "e": 233.59}, {"w": "கேபிளோட", "s": 233.71, "e": 233.962}]}, {"t0": 233.912, "t1": 234.86, "w": [{"w": "பிளாஸ்டிக்", "s": 233.962, "e": 234.24}, {"w": "தலைக்குள்ள,", "s": 234.37, "e": 234.77}]}, {"t0": 234.86, "t1": 236.41, "w": [{"w": "கண்ணுக்கே", "s": 234.91, "e": 235.54}, {"w": "தெரியாத", "s": 235.83, "e": 236.38}]}, {"t0": 236.41, "t1": 237.4, "w": [{"w": "அளவுக்கு", "s": 236.46, "e": 237.101}, {"w": "ஒரு", "s": 237.101, "e": 237.34}]}, {"t0": 237.4, "t1": 238.122, "w": [{"w": "சின்ன", "s": 237.45, "e": 237.61}, {"w": "Wi-Fi", "s": 237.71, "e": 238.172}]}, {"t0": 238.122, "t1": 239.87, "w": [{"w": "Chip", "s": 238.172, "e": 238.337}, {"w": "ஒளிஞ்சிருக்கும்!", "s": 238.337, "e": 239.49}]}, {"t0": 239.87, "t1": 240.43, "w": [{"w": "நீங்க", "s": 239.92, "e": 240.4}, {"w": "அந்த", "s": 240.48, "e": 240.53}]}, {"t0": 240.43, "t1": 241.43, "w": [{"w": "கேபிளை", "s": 240.48, "e": 241.145}, {"w": "உங்க", "s": 241.145, "e": 241.35}]}, {"t0": 241.43, "t1": 242.35, "w": [{"w": "போன்ல", "s": 241.48, "e": 241.865}, {"w": "சொருகுன", "s": 241.865, "e": 242.26}]}, {"t0": 242.35, "t1": 243.55, "w": [{"w": "அடுத்த", "s": 242.4, "e": 242.6}, {"w": "செகண்ட்,", "s": 242.73, "e": 243.33}]}, {"t0": 243.55, "t1": 244.34, "w": [{"w": "அந்த", "s": 243.6, "e": 243.78}, {"w": "கேபிள்", "s": 243.86, "e": 244.32}]}, {"t0": 244.34, "t1": 244.687, "w": [{"w": "ஒரு", "s": 244.39, "e": 244.44}, {"w": "Wi-Fi", "s": 244.39, "e": 244.737}]}, {"t0": 244.687, "t1": 245.68, "w": [{"w": "ஹாட்ஸ்பாட்", "s": 244.737, "e": 245.257}, {"w": "மாதிரி", "s": 245.257, "e": 245.67}]}, {"t0": 245.68, "t1": 246.88, "w": [{"w": "வேலை", "s": 245.73, "e": 246.007}, {"w": "செய்யும்.", "s": 246.007, "e": 246.43}]}, {"t0": 246.88, "t1": 247.69, "w": [{"w": "அங்க", "s": 246.93, "e": 247.183}, {"w": "இருந்து", "s": 247.183, "e": 247.68}]}, {"t0": 247.69, "t1": 247.994, "w": [{"w": "100", "s": 247.74, "e": 247.79}, {"w": "அடி", "s": 247.74, "e": 248.044}]}, {"t0": 247.994, "t1": 248.91, "w": [{"w": "தூரத்துல", "s": 248.044, "e": 248.54}, {"w": "உட்கார்ந்து", "s": 248.54, "e": 248.9}]}, {"t0": 248.91, "t1": 249.81, "w": [{"w": "இருக்குற", "s": 248.96, "e": 249.492}, {"w": "ஒரு", "s": 249.492, "e": 249.78}]}, {"t0": 249.81, "t1": 250.36, "w": [{"w": "ஹேக்கர்,", "s": 249.86, "e": 250.09}]}, {"t0": 250.36, "t1": 251.17, "w": [{"w": "தன்னோட", "s": 250.41, "e": 250.833}, {"w": "லேப்டாப்", "s": 250.833, "e": 251.16}]}, {"t0": 251.17, "t1": 252.08, "w": [{"w": "மூலமா", "s": 251.22, "e": 251.66}, {"w": "உங்க", "s": 251.76, "e": 252.04}]}, {"t0": 252.08, "t1": 252.77, "w": [{"w": "போனை", "s": 252.13, "e": 252.18}, {"w": "வயர்லெஸ்ஸா", "s": 252.13, "e": 252.82}]}, {"t0": 252.77, "t1": 254.38, "w": [{"w": "கட்டுப்படுத்த", "s": 252.82, "e": 253.526}, {"w": "முடியும்.", "s": 253.526, "e": 253.96}]}, {"t0": 254.38, "t1": 255.02, "w": [{"w": "நீங்க", "s": 254.43, "e": 254.69}, {"w": "டைப்", "s": 254.81, "e": 254.97}]}, {"t0": 255.02, "t1": 255.64, "w": [{"w": "பண்றதை", "s": 255.07, "e": 255.38}, {"w": "பார்க்க", "s": 255.48, "e": 255.63}]}, {"t0": 255.64, "t1": 256.42, "w": [{"w": "முடியும்...", "s": 255.69, "e": 256.02}]}, {"t0": 256.42, "t1": 256.93, "w": [{"w": "ஏன்,", "s": 256.47, "e": 256.79}]}, {"t0": 256.93, "t1": 257.43, "w": [{"w": "உங்க", "s": 256.98, "e": 257.35}, {"w": "போன்ல", "s": 257.48, "e": 257.53}]}, {"t0": 257.43, "t1": 258.17, "w": [{"w": "இருக்கிற", "s": 257.48, "e": 258.09}, {"w": "ஃபைல்ஸை", "s": 258.22, "e": 258.27}]}, {"t0": 258.17, "t1": 258.914, "w": [{"w": "கூட", "s": 258.22, "e": 258.601}, {"w": "எடுக்க", "s": 258.601, "e": 258.964}]}, {"t0": 258.914, "t1": 259.76, "w": [{"w": "முடியும்!", "s": 258.964, "e": 259.38}]}, {"t0": 259.76, "t1": 260.4, "w": [{"w": "இப்போ", "s": 259.81, "e": 260.32}, {"w": "உங்க", "s": 260.45, "e": 260.5}]}, {"t0": 260.4, "t1": 261.156, "w": [{"w": "மனசுல", "s": 260.45, "e": 260.961}, {"w": "ஒரு", "s": 260.961, "e": 261.206}]}, {"t0": 261.156, "t1": 262.063, "w": [{"w": "பெரிய", "s": 261.206, "e": 261.41}, {"w": "சந்தேகம்", "s": 261.55, "e": 262.113}]}, {"t0": 262.063, "t1": 262.98, "w": [{"w": "வரும்.", "s": 262.113, "e": 262.48}]}, {"t0": 262.98, "t1": 263.86, "w": [{"w": "இல்லையே!", "s": 263.03, "e": 263.46}]}, {"t0": 263.86, "t1": 264.51, "w": [{"w": "இப்போ", "s": 263.91, "e": 264.44}, {"w": "வர்ற", "s": 264.56, "e": 264.61}]}, {"t0": 264.51, "t1": 265.05, "w": [{"w": "புது", "s": 264.56, "e": 264.847}, {"w": "Android", "s": 264.847, "e": 265.1}]}, {"t0": 265.05, "t1": 265.936, "w": [{"w": "மற்றும்", "s": 265.1, "e": 265.48}, {"w": "iPhone-ல", "s": 265.48, "e": 265.986}]}, {"t0": 265.936, "t1": 266.7, "w": [{"w": "எல்லாம்,", "s": 265.986, "e": 266.48}]}, {"t0": 266.7, "t1": 267.52, "w": [{"w": "USB", "s": 266.75, "e": 266.914}, {"w": "கனெக்ட்", "s": 266.914, "e": 267.47}]}, {"t0": 267.52, "t1": 268.06, "w": [{"w": "பண்ணா", "s": 267.57, "e": 267.93}, {"w": "Trust", "s": 268.11, "e": 268.16}]}, {"t0": 268.06, "t1": 268.657, "w": [{"w": "this", "s": 268.11, "e": 268.16}, {"w": "Computer", "s": 268.11, "e": 268.707}]}, {"t0": 268.657, "t1": 269.76, "w": [{"w": "இல்லனா", "s": 268.707, "e": 269.23}, {"w": "Allow", "s": 269.33, "e": 269.72}]}, {"t0": 269.76, "t1": 270.533, "w": [{"w": "Data", "s": 269.81, "e": 269.86}, {"w": "Transfer-ன்னு", "s": 269.81, "e": 270.583}]}, {"t0": 270.533, "t1": 272.49, "w": [{"w": "பர்மிஷன்", "s": 270.583, "e": 271.15}, {"w": "கேட்குமே...", "s": 271.25, "e": 272.03}]}, {"t0": 272.49, "t1": 272.921, "w": [{"w": "நான்", "s": 272.54, "e": 272.75}, {"w": "Deny", "s": 272.75, "e": 272.971}]}, {"t0": 272.921, "t1": 274.82, "w": [{"w": "குடுத்தா", "s": 272.971, "e": 273.402}, {"w": "தப்பிச்சிடலாமே?", "s": 273.402, "e": 274.32}]}, {"t0": 274.82, "t1": 276.33, "w": [{"w": "நியாயமான", "s": 274.87, "e": 275.419}, {"w": "கேள்விதான்.", "s": 275.419, "e": 275.92}]}, {"t0": 276.33, "t1": 276.89, "w": [{"w": "ஆனா,", "s": 276.38, "e": 276.79}]}, {"t0": 276.89, "t1": 277.91, "w": [{"w": "அதையும்", "s": 276.94, "e": 277.397}, {"w": "தாண்டி", "s": 277.397, "e": 277.87}]}, {"t0": 277.91, "t1": 278.75, "w": [{"w": "மக்கள்", "s": 277.96, "e": 278.15}, {"w": "எப்படி", "s": 278.26, "e": 278.62}]}, {"t0": 278.75, "t1": 280.4, "w": [{"w": "ஏமாறுறாங்கன்னு", "s": 278.8, "e": 279.414}, {"w": "பாருங்க.", "s": 279.414, "e": 279.93}]}, {"t0": 280.4, "t1": 280.987, "w": [{"w": "மூணு", "s": 280.45, "e": 280.674}, {"w": "காரணம்", "s": 280.674, "e": 281.037}]}, {"t0": 280.987, "t1": 281.79, "w": [{"w": "இருக்கு.", "s": 281.037, "e": 281.41}]}, {"t0": 281.79, "t1": 282.93, "w": [{"w": "முதல்", "s": 281.84, "e": 282.17}, {"w": "காரணம்", "s": 282.17, "e": 282.68}]}, {"t0": 282.93, "t1": 282.93, "w": [{"w": "—", "s": 282.98, "e": 283.03}]}, {"t0": 282.93, "t1": 283.89, "w": [{"w": "அவசரம்.", "s": 282.98, "e": 283.41}]}, {"t0": 283.89, "t1": 284.69, "w": [{"w": "ஏர்போர்ட்ல", "s": 283.94, "e": 284.63}, {"w": "ஃப்ளைட்", "s": 284.74, "e": 284.79}]}, {"t0": 284.69, "t1": 285.306, "w": [{"w": "டைம்", "s": 284.74, "e": 284.95}, {"w": "ஆச்சுன்னு", "s": 285.04, "e": 285.356}]}, {"t0": 285.306, "t1": 286.94, "w": [{"w": "பதட்டத்துல", "s": 285.356, "e": 285.88}, {"w": "இருக்கும்போது,", "s": 285.94, "e": 286.74}]}, {"t0": 286.94, "t1": 287.722, "w": [{"w": "ஸ்கிரீன்ல", "s": 286.99, "e": 287.488}, {"w": "என்ன", "s": 287.488, "e": 287.772}]}, {"t0": 287.722, "t1": 288.616, "w": [{"w": "பாப்-அப்", "s": 287.772, "e": 287.99}, {"w": "வருதுன்னு", "s": 288.07, "e": 288.666}]}, {"t0": 288.616, "t1": 289.63, "w": [{"w": "கூட", "s": 288.666, "e": 288.91}, {"w": "படிக்காம,", "s": 288.97, "e": 289.55}]}, {"t0": 289.63, "t1": 290.45, "w": [{"w": "நிறைய", "s": 289.68, "e": 290.047}, {"w": "பேர்", "s": 290.047, "e": 290.38}]}, {"t0": 290.45, "t1": 291.39, "w": [{"w": "பழக்கதோஷத்துல", "s": 290.5, "e": 291.36}, {"w": "Allow", "s": 291.44, "e": 291.49}]}, {"t0": 291.39, "t1": 292.92, "w": [{"w": "தட்டிட்டு", "s": 291.44, "e": 291.806}, {"w": "போயிடுறாங்க.", "s": 291.806, "e": 292.54}]}, {"t0": 292.92, "t1": 294.29, "w": [{"w": "ரெண்டாவது", "s": 292.97, "e": 293.608}, {"w": "காரணம்", "s": 293.608, "e": 293.97}]}, {"t0": 294.29, "t1": 294.29, "w": [{"w": "—", "s": 294.34, "e": 294.39}]}, {"t0": 294.29, "t1": 295.75, "w": [{"w": "பழைய", "s": 294.34, "e": 294.625}, {"w": "சாப்ட்வேர்.", "s": 294.625, "e": 295.25}]}, {"t0": 295.75, "t1": 296.58, "w": [{"w": "நீங்க", "s": 295.8, "e": 296.171}, {"w": "உங்க", "s": 296.171, "e": 296.52}]}, {"t0": 296.58, "t1": 297.362, "w": [{"w": "போனை", "s": 296.63, "e": 296.849}, {"w": "ரெகுலரா", "s": 296.849, "e": 297.412}]}, {"t0": 297.362, "t1": 298.13, "w": [{"w": "அப்டேட்", "s": 297.412, "e": 297.7}, {"w": "பண்ணாம", "s": 297.76, "e": 298.1}]}, {"t0": 298.13, "t1": 299.33, "w": [{"w": "வச்சுருந்தா,", "s": 298.18, "e": 299.1}]}, {"t0": 299.33, "t1": 300.21, "w": [{"w": "அதுல", "s": 299.38, "e": 299.713}, {"w": "இருக்குற", "s": 299.713, "e": 300.19}]}, {"t0": 300.21, "t1": 301.55, "w": [{"w": "செக்யூரிட்டி", "s": 300.26, "e": 300.811}, {"w": "ஓட்டைகள்", "s": 300.811, "e": 301.49}]}, {"t0": 301.55, "t1": 302.26, "w": [{"w": "வழியா", "s": 301.6, "e": 301.65}, {"w": "ஹேக்கர்ஸ்", "s": 301.6, "e": 302.16}]}, {"t0": 302.26, "t1": 303.247, "w": [{"w": "பர்மிஷன்", "s": 302.31, "e": 302.553}, {"w": "இல்லாமலேயே", "s": 302.553, "e": 303.297}]}, {"t0": 303.247, "t1": 303.746, "w": [{"w": "உள்ள", "s": 303.297, "e": 303.574}, {"w": "வர", "s": 303.574, "e": 303.796}]}, {"t0": 303.746, "t1": 304.61, "w": [{"w": "முடியும்.", "s": 303.796, "e": 304.24}]}, {"t0": 304.61, "t1": 305.939, "w": [{"w": "மூணாவது", "s": 304.66, "e": 305.393}, {"w": "காரணம்", "s": 305.393, "e": 305.989}]}, {"t0": 305.939, "t1": 306.612, "w": [{"w": "தான்", "s": 305.989, "e": 306.28}, {"w": "ரொம்ப", "s": 306.28, "e": 306.662}]}, {"t0": 306.612, "t1": 307.727, "w": [{"w": "ஷாக்கிங்கானது", "s": 306.662, "e": 307.7}, {"w": "—", "s": 307.7, "e": 307.777}]}, {"t0": 307.727, "t1": 309.33, "w": [{"w": "Keyboard", "s": 307.777, "e": 308.17}, {"w": "Emulation.", "s": 308.25, "e": 308.77}]}, {"t0": 309.33, "t1": 310.239, "w": [{"w": "சில", "s": 309.38, "e": 309.88}, {"w": "ஹேக்கிங்", "s": 309.94, "e": 310.289}]}, {"t0": 310.239, "t1": 311.12, "w": [{"w": "போர்ட்கள்,", "s": 310.289, "e": 311.03}]}, {"t0": 311.12, "t1": 311.87, "w": [{"w": "உங்க", "s": 311.17, "e": 311.412}, {"w": "போனை", "s": 311.412, "e": 311.85}]}, {"t0": 311.87, "t1": 312.3, "w": [{"w": "ஏமாத்தி,", "s": 311.92, "e": 312.11}]}, {"t0": 312.3, "t1": 312.78, "w": [{"w": "நான்", "s": 312.35, "e": 312.74}, {"w": "ஒரு", "s": 312.83, "e": 312.88}]}, {"t0": 312.78, "t1": 313.73, "w": [{"w": "சார்ஜர்", "s": 312.83, "e": 313.2}, {"w": "இல்ல,", "s": 313.2, "e": 313.55}]}, {"t0": 313.73, "t1": 314.667, "w": [{"w": "ஒரு", "s": 313.78, "e": 314.056}, {"w": "சாதாரண", "s": 314.056, "e": 314.717}]}, {"t0": 314.667, "t1": 315.288, "w": [{"w": "USB", "s": 314.717, "e": 314.855}, {"w": "Keyboard-ன்னு", "s": 314.855, "e": 315.338}]}, {"t0": 315.288, "t1": 316.71, "w": [{"w": "நம்ப", "s": 315.338, "e": 315.682}, {"w": "வைக்கும்.", "s": 315.682, "e": 316.22}]}, {"t0": 316.71, "t1": 317.144, "w": [{"w": "அப்டேட்", "s": 316.76, "e": 316.977}, {"w": "ஆகாத", "s": 316.977, "e": 317.194}]}, {"t0": 317.144, "t1": 317.69, "w": [{"w": "பல", "s": 317.194, "e": 317.321}, {"w": "போன்கள்,", "s": 317.321, "e": 317.57}]}, {"t0": 317.69, "t1": 319.075, "w": [{"w": "கீபோர்டுக்கு", "s": 317.74, "e": 318.57}, {"w": "எந்த", "s": 318.76, "e": 319.125}]}, {"t0": 319.075, "t1": 321.15, "w": [{"w": "பர்மிஷனும்", "s": 319.125, "e": 319.959}, {"w": "கேட்காது!", "s": 319.959, "e": 320.76}]}, {"t0": 321.15, "t1": 322.21, "w": [{"w": "அது", "s": 321.2, "e": 321.38}, {"w": "தானாவே", "s": 321.53, "e": 322.17}]}, {"t0": 322.21, "t1": 322.75, "w": [{"w": "ஒரு", "s": 322.26, "e": 322.31}, {"w": "செகண்ட்ல", "s": 322.26, "e": 322.74}]}, {"t0": 322.75, "t1": 323.757, "w": [{"w": "உங்க", "s": 322.8, "e": 323.106}, {"w": "பிரவுசரை", "s": 323.106, "e": 323.807}]}, {"t0": 323.757, "t1": 324.65, "w": [{"w": "ஓபன்", "s": 323.807, "e": 324.131}, {"w": "பண்ணி,", "s": 324.131, "e": 324.52}]}, {"t0": 324.65, "t1": 325.3, "w": [{"w": "ஒரு", "s": 324.7, "e": 324.75}, {"w": "ஹேக்கிங்", "s": 324.77, "e": 325.35}]}, {"t0": 325.3, "t1": 325.95, "w": [{"w": "லிங்கை", "s": 325.35, "e": 325.67}, {"w": "டைப்", "s": 325.76, "e": 325.91}]}, {"t0": 325.95, "t1": 326.44, "w": [{"w": "பண்ணி,", "s": 326.0, "e": 326.29}]}, {"t0": 326.44, "t1": 327.108, "w": [{"w": "ஆப்பை", "s": 326.49, "e": 326.67}, {"w": "டவுன்லோட்", "s": 326.76, "e": 327.158}]}, {"t0": 327.108, "t1": 327.94, "w": [{"w": "பண்ணிடும்.", "s": 327.158, "e": 327.57}]}, {"t0": 327.94, "t1": 328.57, "w": [{"w": "சரி,", "s": 327.99, "e": 328.45}]}, {"t0": 328.57, "t1": 329.89, "w": [{"w": "பயந்தது", "s": 328.62, "e": 329.047}, {"w": "போதும்.", "s": 329.047, "e": 329.37}]}, {"t0": 329.89, "t1": 330.493, "w": [{"w": "இந்த", "s": 329.94, "e": 330.275}, {"w": "Juice", "s": 330.275, "e": 330.543}]}, {"t0": 330.493, "t1": 331.216, "w": [{"w": "Jacking", "s": 330.543, "e": 330.811}, {"w": "ஸ்கேம்ல", "s": 330.811, "e": 331.266}]}, {"t0": 331.216, "t1": 332.3, "w": [{"w": "இருந்து", "s": 331.266, "e": 331.735}, {"w": "ரொம்ப", "s": 331.735, "e": 332.23}]}, {"t0": 332.3, "t1": 333.5, "w": [{"w": "பாதுகாப்பா", "s": 332.35, "e": 332.834}, {"w": "இருக்க,", "s": 332.834, "e": 333.37}]}, {"t0": 333.5, "t1": 334.165, "w": [{"w": "நீங்க", "s": 333.55, "e": 333.907}, {"w": "செய்ய", "s": 333.907, "e": 334.215}]}, {"t0": 334.165, "t1": 335.077, "w": [{"w": "வேண்டியது", "s": 334.215, "e": 334.75}, {"w": "வெறும்", "s": 334.83, "e": 335.127}]}, {"t0": 335.077, "t1": 335.718, "w": [{"w": "மூணே", "s": 335.127, "e": 335.473}, {"w": "மூணு", "s": 335.473, "e": 335.768}]}, {"t0": 335.718, "t1": 336.704, "w": [{"w": "சிம்பிள்", "s": 335.768, "e": 336.32}, {"w": "விஷயங்கள்", "s": 336.41, "e": 336.754}]}, {"t0": 336.704, "t1": 337.43, "w": [{"w": "தான்.", "s": 336.754, "e": 337.05}]}, {"t0": 337.43, "t1": 337.971, "w": [{"w": "வழி", "s": 337.48, "e": 337.696}, {"w": "நம்பர்", "s": 337.696, "e": 338.021}]}, {"t0": 337.971, "t1": 338.94, "w": [{"w": "1:", "s": 338.021, "e": 338.4}]}, {"t0": 338.94, "t1": 340.31, "w": [{"w": "எப்பவுமே", "s": 338.99, "e": 339.76}, {"w": "பப்ளிக்", "s": 339.96, "e": 340.3}]}, {"t0": 340.31, "t1": 340.764, "w": [{"w": "USB", "s": 340.36, "e": 340.41}, {"w": "போர்ட்டை", "s": 340.36, "e": 340.814}]}, {"t0": 340.764, "t1": 342.21, "w": [{"w": "தவிர்த்துடுங்க.", "s": 340.814, "e": 341.82}]}, {"t0": 342.21, "t1": 343.17, "w": [{"w": "அதுக்கு", "s": 342.26, "e": 342.596}, {"w": "பதிலா,", "s": 342.596, "e": 342.97}]}, {"t0": 343.17, "t1": 343.97, "w": [{"w": "உங்க", "s": 343.22, "e": 343.5}, {"w": "சொந்த", "s": 343.5, "e": 343.94}]}, {"t0": 343.97, "t1": 344.76, "w": [{"w": "சார்ஜர்", "s": 344.02, "e": 344.07}, {"w": "அடாப்டரை", "s": 344.02, "e": 344.74}]}, {"t0": 344.76, "t1": 345.71, "w": [{"w": "எடுத்துட்டு", "s": 344.81, "e": 345.3}, {"w": "போய்,", "s": 345.36, "e": 345.58}]}, {"t0": 345.71, "t1": 347.14, "w": [{"w": "சாதாரண", "s": 345.76, "e": 346.53}, {"w": "3-Pin", "s": 346.6, "e": 347.12}]}, {"t0": 347.14, "t1": 347.507, "w": [{"w": "Wall", "s": 347.19, "e": 347.24}, {"w": "Socket-ல", "s": 347.19, "e": 347.557}]}, {"t0": 347.507, "t1": 348.17, "w": [{"w": "போட்டு", "s": 347.557, "e": 348.15}, {"w": "சார்ஜ்", "s": 348.22, "e": 348.27}]}, {"t0": 348.17, "t1": 349.52, "w": [{"w": "பண்ணுங்க.", "s": 348.22, "e": 349.05}]}, {"t0": 349.52, "t1": 350.21, "w": [{"w": "ஏன்னா,", "s": 349.57, "e": 349.99}]}, {"t0": 350.21, "t1": 351.1, "w": [{"w": "நார்மல்", "s": 350.26, "e": 350.82}, {"w": "பிளக்", "s": 350.9, "e": 351.03}]}, {"t0": 351.1, "t1": 351.72, "w": [{"w": "பாயிண்ட்ல", "s": 351.15, "e": 351.62}, {"w": "கரண்ட்", "s": 351.77, "e": 351.82}]}, {"t0": 351.72, "t1": 352.36, "w": [{"w": "மட்டும்", "s": 351.77, "e": 352.3}, {"w": "தான்", "s": 352.41, "e": 352.46}]}, {"t0": 352.36, "t1": 353.04, "w": [{"w": "வரும்,", "s": 352.41, "e": 352.83}]}, {"t0": 353.04, "t1": 354.28, "w": [{"w": "டேட்டா", "s": 353.09, "e": 353.443}, {"w": "வராது.", "s": 353.443, "e": 353.86}]}, {"t0": 354.28, "t1": 354.93, "w": [{"w": "இல்லனா,", "s": 354.33, "e": 354.76}]}, {"t0": 354.93, "t1": 355.78, "w": [{"w": "எப்பவுமே", "s": 354.98, "e": 355.75}, {"w": "ஒரு", "s": 355.83, "e": 355.88}]}, {"t0": 355.78, "t1": 356.08, "w": [{"w": "Power", "s": 355.83, "e": 355.99}, {"w": "Bank", "s": 356.13, "e": 356.18}]}, {"t0": 356.08, "t1": 357.74, "w": [{"w": "கையில", "s": 356.13, "e": 356.67}, {"w": "வச்சுக்கோங்க.", "s": 356.74, "e": 357.38}]}, {"t0": 357.74, "t1": 358.42, "w": [{"w": "வழி", "s": 357.79, "e": 358.067}, {"w": "நம்பர்", "s": 358.067, "e": 358.4}]}, {"t0": 358.42, "t1": 359.3, "w": [{"w": "2:", "s": 358.47, "e": 358.83}]}, {"t0": 359.3, "t1": 360.03, "w": [{"w": "நீங்க", "s": 359.35, "e": 359.73}, {"w": "அடிக்கடி", "s": 359.82, "e": 360.02}]}, {"t0": 360.03, "t1": 361.038, "w": [{"w": "டிராவல்", "s": 360.08, "e": 360.29}, {"w": "பண்றவரா", "s": 360.35, "e": 361.088}]}, {"t0": 361.038, "t1": 361.77, "w": [{"w": "இருந்தா,", "s": 361.088, "e": 361.56}]}, {"t0": 361.77, "t1": 362.54, "w": [{"w": "ஆன்லைன்ல", "s": 361.82, "e": 362.51}, {"w": "சுமார்", "s": 362.59, "e": 362.64}]}, {"t0": 362.54, "t1": 363.74, "w": [{"w": "200", "s": 362.59, "e": 363.164}, {"w": "ரூபாயில", "s": 363.164, "e": 363.79}]}, {"t0": 363.74, "t1": 364.7, "w": [{"w": "இருந்தே", "s": 363.79, "e": 364.299}, {"w": "கிடைக்கிற", "s": 364.299, "e": 364.65}]}, {"t0": 364.7, "t1": 365.28, "w": [{"w": "USB", "s": 364.75, "e": 365.069}, {"w": "Data", "s": 365.069, "e": 365.33}]}, {"t0": 365.28, "t1": 365.867, "w": [{"w": "Blocker", "s": 365.33, "e": 365.59}, {"w": "ஒண்ணு", "s": 365.59, "e": 365.917}]}, {"t0": 365.867, "t1": 367.53, "w": [{"w": "வாங்கி", "s": 365.917, "e": 366.295}, {"w": "வச்சுக்கோங்க.", "s": 366.295, "e": 367.13}]}, {"t0": 367.53, "t1": 367.97, "w": [{"w": "இது", "s": 367.58, "e": 367.96}, {"w": "உங்க", "s": 368.02, "e": 368.07}]}, {"t0": 367.97, "t1": 369.13, "w": [{"w": "கேபிள்ல", "s": 368.02, "e": 368.555}, {"w": "இருக்குற", "s": 368.555, "e": 369.11}]}, {"t0": 369.13, "t1": 369.609, "w": [{"w": "அந்த", "s": 369.18, "e": 369.23}, {"w": "ரெண்டு", "s": 369.18, "e": 369.659}]}, {"t0": 369.609, "t1": 370.561, "w": [{"w": "டேட்டா", "s": 369.659, "e": 370.042}, {"w": "வயரையும்", "s": 370.042, "e": 370.611}]}, {"t0": 370.561, "t1": 371.66, "w": [{"w": "பிளாக்", "s": 370.611, "e": 370.92}, {"w": "பண்ணிட்டு,", "s": 371.03, "e": 371.47}]}, {"t0": 371.66, "t1": 372.14, "w": [{"w": "வெறும்", "s": 371.71, "e": 372.02}, {"w": "பவரை", "s": 372.19, "e": 372.24}]}, {"t0": 372.14, "t1": 372.7, "w": [{"w": "மட்டும்", "s": 372.19, "e": 372.66}, {"w": "உள்ள", "s": 372.75, "e": 372.8}]}, {"t0": 372.7, "t1": 373.78, "w": [{"w": "அனுப்பும்.", "s": 372.75, "e": 373.41}]}, {"t0": 373.78, "t1": 374.467, "w": [{"w": "வழி", "s": 373.83, "e": 374.105}, {"w": "நம்பர்", "s": 374.105, "e": 374.517}]}, {"t0": 374.467, "t1": 375.37, "w": [{"w": "3:", "s": 374.517, "e": 374.86}]}, {"t0": 375.37, "t1": 376.14, "w": [{"w": "ஒருவேளை", "s": 375.42, "e": 376.11}, {"w": "வேற", "s": 376.19, "e": 376.24}]}, {"t0": 376.14, "t1": 377.252, "w": [{"w": "வழியே", "s": 376.19, "e": 376.795}, {"w": "இல்லாம", "s": 376.795, "e": 377.302}]}, {"t0": 377.252, "t1": 378.082, "w": [{"w": "பப்ளிக்", "s": 377.302, "e": 377.59}, {"w": "போர்ட்ல", "s": 377.76, "e": 378.132}]}, {"t0": 378.082, "t1": 378.87, "w": [{"w": "சார்ஜ்", "s": 378.132, "e": 378.44}, {"w": "போட", "s": 378.51, "e": 378.86}]}, {"t0": 378.87, "t1": 379.769, "w": [{"w": "வேண்டிய", "s": 378.92, "e": 379.261}, {"w": "சூழ்நிலை", "s": 379.261, "e": 379.819}]}, {"t0": 379.769, "t1": 380.69, "w": [{"w": "வந்தா...", "s": 379.819, "e": 380.26}]}, {"t0": 380.69, "t1": 381.43, "w": [{"w": "உங்க", "s": 380.74, "e": 381.029}, {"w": "போனை", "s": 381.029, "e": 381.42}]}, {"t0": 381.43, "t1": 381.85, "w": [{"w": "Lock", "s": 381.48, "e": 381.53}, {"w": "பண்ணி", "s": 381.48, "e": 381.78}]}, {"t0": 381.85, "t1": 382.89, "w": [{"w": "வச்சுக்கோங்க.", "s": 381.9, "e": 382.5}]}, {"t0": 382.89, "t1": 383.815, "w": [{"w": "ஸ்கிரீன்ல", "s": 382.94, "e": 383.46}, {"w": "ஆப்ஷன்", "s": 383.52, "e": 383.865}]}, {"t0": 383.815, "t1": 384.48, "w": [{"w": "கேட்டா,", "s": 383.865, "e": 384.34}]}, {"t0": 384.48, "t1": 385.45, "w": [{"w": "கண்டிப்பா", "s": 384.53, "e": 385.12}, {"w": "Charging", "s": 385.3, "e": 385.5}]}, {"t0": 385.45, "t1": 386.28, "w": [{"w": "Only", "s": 385.5, "e": 385.803}, {"w": "செலக்ட்", "s": 385.803, "e": 386.25}]}, {"t0": 386.28, "t1": 387.35, "w": [{"w": "பண்ணுங்க.", "s": 386.33, "e": 386.94}]}, {"t0": 387.35, "t1": 388.22, "w": [{"w": "முக்கியமா,", "s": 387.4, "e": 388.05}]}, {"t0": 388.22, "t1": 388.841, "w": [{"w": "உங்க", "s": 388.27, "e": 388.51}, {"w": "போன்", "s": 388.61, "e": 388.891}]}, {"t0": 388.841, "t1": 389.53, "w": [{"w": "செட்டிங்ஸ்ல", "s": 388.891, "e": 389.47}, {"w": "USB", "s": 389.58, "e": 389.63}]}, {"t0": 389.53, "t1": 390.393, "w": [{"w": "Debugging", "s": 389.58, "e": 390.09}, {"w": "ஆஃப்ல", "s": 390.09, "e": 390.443}]}, {"t0": 390.393, "t1": 391.36, "w": [{"w": "இருக்கான்னு", "s": 390.443, "e": 391.34}, {"w": "செக்", "s": 391.41, "e": 391.46}]}, {"t0": 391.36, "t1": 392.69, "w": [{"w": "பண்ணிக்கோங்க.", "s": 391.41, "e": 392.32}]}, {"t0": 392.69, "t1": 393.297, "w": [{"w": "இந்த", "s": 392.74, "e": 392.981}, {"w": "வீடியோ", "s": 392.981, "e": 393.347}]}, {"t0": 393.297, "t1": 394.17, "w": [{"w": "பிடிச்சிருந்தா", "s": 393.347, "e": 393.83}, {"w": "லைக்", "s": 393.9, "e": 394.14}]}, {"t0": 394.17, "t1": 394.87, "w": [{"w": "பண்ணுங்க,", "s": 394.22, "e": 394.58}]}, {"t0": 394.87, "t1": 395.62, "w": [{"w": "இது", "s": 394.92, "e": 395.166}, {"w": "மாதிரி", "s": 395.166, "e": 395.6}]}, {"t0": 395.62, "t1": 396.73, "w": [{"w": "டெக்", "s": 395.67, "e": 395.72}, {"w": "விஷயங்களுக்கு", "s": 395.67, "e": 396.7}]}, {"t0": 396.73, "t1": 397.35, "w": [{"w": "TechDecoded", "s": 396.78, "e": 397.32}, {"w": "தமிழ்", "s": 397.4, "e": 397.45}]}, {"t0": 397.35, "t1": 398.9, "w": [{"w": "சப்ஸ்க்ரைப்", "s": 397.4, "e": 397.967}, {"w": "பண்ணுங்க.", "s": 397.967, "e": 398.52}]}, {"t0": 398.9, "t1": 399.411, "w": [{"w": "பப்ளிக்", "s": 398.95, "e": 399.333}, {"w": "USB", "s": 399.333, "e": 399.461}]}, {"t0": 399.411, "t1": 400.292, "w": [{"w": "போர்ட்ல", "s": 399.461, "e": 399.895}, {"w": "இருந்து", "s": 399.895, "e": 400.342}]}, {"t0": 400.292, "t1": 401.85, "w": [{"w": "நீங்க", "s": 400.342, "e": 400.78}, {"w": "தப்பிச்சாலும்...", "s": 400.85, "e": 401.53}]}, {"t0": 401.85, "t1": 402.575, "w": [{"w": "இப்போ", "s": 401.9, "e": 402.289}, {"w": "உங்க", "s": 402.289, "e": 402.625}]}, {"t0": 402.575, "t1": 404.02, "w": [{"w": "போனை", "s": 402.625, "e": 403.06}, {"w": "தொடாமலேயே,", "s": 403.16, "e": 403.9}]}, {"t0": 404.02, "t1": 404.607, "w": [{"w": "வெறும்", "s": 404.07, "e": 404.396}, {"w": "3", "s": 404.396, "e": 404.657}]}, {"t0": 404.607, "t1": 405.4, "w": [{"w": "செகண்ட்", "s": 404.657, "e": 405.048}, {"w": "உங்க", "s": 405.048, "e": 405.36}]}, {"t0": 405.4, "t1": 406.094, "w": [{"w": "குரலை", "s": 405.45, "e": 405.64}, {"w": "வச்சு", "s": 405.74, "e": 406.144}]}, {"t0": 406.094, "t1": 406.57, "w": [{"w": "AI", "s": 406.144, "e": 406.274}, {"w": "மூலமா", "s": 406.274, "e": 406.44}]}, {"t0": 406.57, "t1": 407.802, "w": [{"w": "பேங்க்", "s": 406.62, "e": 407.083}, {"w": "அக்கவுண்ட்டை", "s": 407.083, "e": 407.852}]}, {"t0": 407.802, "t1": 408.441, "w": [{"w": "காலி", "s": 407.852, "e": 408.165}, {"w": "பண்ற", "s": 408.165, "e": 408.491}]}, {"t0": 408.441, "t1": 408.95, "w": [{"w": "ஒரு", "s": 408.491, "e": 408.94}, {"w": "புது", "s": 409.0, "e": 409.05}]}, {"t0": 408.95, "t1": 409.928, "w": [{"w": "ஸ்கேம்", "s": 409.0, "e": 409.17}, {"w": "நடந்துட்டு", "s": 409.34, "e": 409.978}]}, {"t0": 409.928, "t1": 411.03, "w": [{"w": "இருக்கு.", "s": 409.978, "e": 410.5}]}, {"t0": 411.03, "t1": 411.49, "w": [{"w": "அது", "s": 411.08, "e": 411.42}, {"w": "எப்படி", "s": 411.54, "e": 411.59}]}, {"t0": 411.49, "t1": 412.42, "w": [{"w": "நடக்குது,", "s": 411.54, "e": 412.23}]}, {"t0": 412.42, "t1": 413.17, "w": [{"w": "அதுல", "s": 412.47, "e": 412.752}, {"w": "இருந்து", "s": 412.752, "e": 413.1}]}, {"t0": 413.17, "t1": 414.063, "w": [{"w": "எப்படி", "s": 413.22, "e": 413.35}, {"w": "தப்பிக்கிறதுன்னு", "s": 413.47, "e": 414.113}]}, {"t0": 414.063, "t1": 414.92, "w": [{"w": "தெரிஞ்சுக்க...", "s": 414.113, "e": 414.63}]}, {"t0": 414.92, "t1": 415.54, "w": [{"w": "இப்போ", "s": 414.97, "e": 415.33}, {"w": "ஸ்கிரீன்ல", "s": 415.42, "e": 415.52}]}, {"t0": 415.54, "t1": 416.41, "w": [{"w": "தெரியுற", "s": 415.59, "e": 416.34}, {"w": "இந்த", "s": 416.46, "e": 416.51}]}, {"t0": 416.41, "t1": 417.31, "w": [{"w": "வீடியோவை", "s": 416.46, "e": 417.037}, {"w": "கிளிக்", "s": 417.037, "e": 417.25}]}, {"t0": 417.31, "t1": 420.11, "w": [{"w": "பண்ணி", "s": 417.36, "e": 417.46}, {"w": "பாருங்க!", "s": 417.55, "e": 418.06}]}];
+  const CX = 1060, CY = 1000, CS = 60;
+  CH.forEach(ch => { const g = el('g', {}, capL); const sp = measure(' ', CS, F.sans, 900);
+    const ws = ch.w.map(w => measure(w.w, CS, F.sans, 900)); const tw = ws.reduce((a, b) => a + b, 0) + sp * (ws.length - 1); let x = -tw / 2;
+    ch.items = ch.w.map((w, i) => { const wg = el('g', {}, g);
+      const r0 = el('rect', { x: x - 12, y: -CS * .9 + 8, width: ws[i] + 24, height: CS * 1.25, rx: 14, fill: '#A8301A' }, wg);
+      const r1 = el('rect', { x: x - 12, y: -CS * .9, width: ws[i] + 24, height: CS * 1.25, rx: 14, fill: 'url(#hlg)' }, wg);
+      const te = txt(wg, w.w, { x, y: 0, 'font-size': CS, 'font-family': F.sans, 'font-weight': 900, fill: C.ink, stroke: C.paper, 'stroke-width': 10, 'paint-order': 'stroke', 'stroke-linejoin': 'round' });
+      x += ws[i] + sp; return { r: [r0, r1], te, w }; }); ch.g = g; });
+  capUpdate = (t) => { const dark = isDark(t);
+    CH.forEach(ch => { const on = t >= ch.t0 && t < ch.t1; show(ch.g, on); if (!on) return;
+    const p = seg(t, ch.t0, ch.t0 + .3); tf(ch.g, CX, CY + 24 * (1 - E.out(p)), lerp(.85, 1, E.back(p)));
+    ch.items.forEach(it => { const hot = t >= it.w.s && t < it.w.e + .05; it.r.forEach(r => show(r, hot));
+      it.te.setAttribute('fill', hot ? '#FFFFFF' : (dark ? C.cream : C.ink)); it.te.setAttribute('stroke', dark ? C.slate : C.paper); it.te.setAttribute('stroke-width', hot ? 0 : 10); }); }); };
+
+  // ---------- Max (left, key moments only) ----------
+  const MAXC = { skin: '#F0C4A0', hair: 'messy', hairCol: '#5A3A26', glasses: 'round', hood: 'down', top: '#FF6B00', topS: '#D85E25', phones: 'none', beard: 'stubble' };
+  const MX = META.max.map(m => [m[0], m[1], m[2]]);
+  MX.forEach(m => { const g = el('g', { filter: 'url(#boil)' }, maxL); g.innerHTML = HOST.render(Object.assign({ char: MAXC, w: 400, h: 520 }, m[2])); m.push(g); });
+  maxUpdate = (t) => MX.forEach((m, i) => { const on = t >= m[0] && t < m[1]; show(m[3], on); if (on) { const cont = i > 0 && Math.abs(MX[i - 1][1] - m[0]) < .05;
+    tf(m[3], 40, 545 + (cont ? 0 : 520 * (1 - E.back(seg(t, m[0], m[0] + .35)))), 1); } });
+
+  // ---------- HUD ----------
+  const hg = el('g', {}, hud);
+  const caseNo = txt(hg, 'CASE No. 2026-USB-001', { x: 60, y: 70, 'font-size': 26, 'font-family': F.mono, 'font-weight': 800 });
+  const chip = el('g', {}, hg), chipBg = el('rect', { x: 60, y: 86, height: 44, rx: 6 }, chip);
+  const chipA = txt(chip, '', { x: 76, y: 117, 'font-size': 26, 'font-family': F.sans, 'font-weight': 900 });
+  const date = el('g', {}, hg), dateBg = el('rect', { x: 1620, y: 40, width: 240, height: 56, rx: 8, fill: 'none', 'stroke-width': 4 }, date);
+  const rec = el('circle', { cx: 1648, cy: 68, r: 10, fill: C.red }, date), dateT = txt(date, '', { x: 1668, y: 80, 'font-size': 27, 'font-family': F.mono, 'font-weight': 800 });
+  const chips = META.chips;
+  hudUpdate = (t) => { const c = chips.find(c => t >= c[0] && t < c[1]); show(hg, !!c && !isCard(t)); if (!c) return;
+    const dark = isDark(t), ink = dark ? C.cream : C.ink;
+    caseNo.setAttribute('fill', ink); chipBg.setAttribute('fill', ink); chipA.textContent = c[2]; chipA.setAttribute('fill', dark ? C.slate : C.cream);
+    chipBg.setAttribute('width', measure(c[2], 26, F.sans) + 34); dateT.textContent = c[3]; dateBg.setAttribute('stroke', ink); dateT.setAttribute('fill', ink); op(rec, Math.floor(t * 2) % 2 ? .25 : 1); };
+
+  // ---------- halftone-dot wipes ----------
+  const dg = el('g', {}, wipe), dots = [];
+  for (let y = 0; y <= H + 80; y += 80) for (let x = 0; x <= W + 80; x += 80) dots.push({ e: el('circle', { cx: x, cy: y, r: 0 }, dg), x, y });
+  const WIPES = META.wipes;
+  wipeUpdate = (t) => { const w = WIPES.find(([b]) => Math.abs(t - b) < .22); show(dg, !!w); if (!w) return; dg.setAttribute('fill', w[1]);
+    const u = (t - w[0] + .22) / .44; dots.forEach(d => { const delay = (d.x / W * .6 + d.y / H * .4) * .35, p = clamp((u - delay) / .65); d.e.setAttribute('r', (Math.sin(p * Math.PI) * 62).toFixed(1)); }); };
+}
+function buildPaper() {
+  const cv = document.getElementById('paper'), ctx = cv.getContext('2d'), r = rng(3);
+  const sm = document.createElement('canvas'); sm.width = 96; sm.height = 54; const sx = sm.getContext('2d'), si = sx.createImageData(96, 54);
+  for (let i = 0; i < si.data.length; i += 4) { const v = 242 + r() * 13; si.data[i] = si.data[i + 1] = si.data[i + 2] = v; si.data[i + 3] = 255; }
+  sx.putImageData(si, 0, 0); ctx.drawImage(sm, 0, 0, W, H);
+  const b = ctx.getImageData(0, 0, W, H);
+  for (let i = 0; i < b.data.length; i += 4) { const n = (r() - .5) * 24; b.data[i] = clamp(b.data[i] + n, 0, 255); b.data[i + 1] = clamp(b.data[i + 1] + n, 0, 255); b.data[i + 2] = clamp(b.data[i + 2] + n - 4, 0, 255); }
+  ctx.putImageData(b, 0, 0);
+  const gr = ctx.createRadialGradient(960, 540, 400, 960, 540, 1150); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(120,100,80,0.32)'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+}
+function drawFx(frame) {
+  const ctx = document.getElementById('fx').getContext('2d'); ctx.clearRect(0, 0, W, H); const r = rng(1000 + Math.floor(frame / 2));
+  ctx.fillStyle = 'rgba(255,248,235,0.7)'; for (let i = 0; i < 700; i++) { ctx.beginPath(); ctx.arc(r() * W, r() * H, .6 + r() * 1.8, 0, 7); ctx.fill(); }
+  ctx.fillStyle = 'rgba(31,26,23,0.22)'; for (let i = 0; i < 120; i++) { ctx.beginPath(); ctx.arc(r() * W, r() * H, .6 + r() * 1.3, 0, 7); ctx.fill(); }
+}
+const SHAKES = [[13.264999999999999, 14, 0.3], [18.718, 14, 0.3], [27.060000000000002, 14, 0.3], [49.928999999999995, 14, 0.3], [98.707, 14, 0.3], [128.94, 14, 0.3], [288.97, 14, 0.3], [320.009, 14, 0.3], [20.93, 20, 0.3], [21.65, 24, 0.35], [9.18, 16, 0.3], [202.43, 22, 0.35], [216.83, 18, 0.3]], FLASHES = [[21.65, 0.45], [9.18, 0.35], [202.43, 0.45], [99.42, 0.35]];
+const boilT = document.getElementById('boilT');
+function render(t) {
+  const frame = Math.round(t * FPS); boilT.setAttribute('seed', 1 + (Math.floor(t * 10) % 40));
+  for (const s of scenes) { const on = t >= s.t0 && t < s.t1; show(s.g, on); if (on) s.update(t); }
+  let dx = 0, dy = 0;
+  for (const [t0, a, d] of SHAKES) if (t >= t0 && t < t0 + d) { const k = 1 - (t - t0) / d; dx += a * k * k * Math.sin(t * 91 + t0); dy += a * k * k * Math.cos(t * 77 + t0 * 3); }
+  const s = (1 + 0.005 * Math.exp(-((t % 0.5) / 0.07))) * (1 + 0.035 * ((t % 4) / 4));
+  cam.setAttribute('transform', `translate(${(dx + 960 * (1 - s)).toFixed(2)} ${(dy + 540 * (1 - s)).toFixed(2)}) scale(${s.toFixed(4)})`);
+  let fl = 0; for (const [f, a] of FLASHES) if (t >= f && t < f + .3) fl = Math.max(fl, a * Math.pow(1 - (t - f) / .3, 2)); op(flash, fl);
+  maxUpdate(t); capUpdate(t); hudUpdate(t); wipeUpdate(t); drawFx(frame);
+}
+async function init() {
+  const fams = ['400 50px "Slab"', '400 50px "Bagel"', '800 50px "JBM"', '900 50px "Mont"'];
+  await Promise.all(fams.map(f => document.fonts.load(f, 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789$,.:?!·…%&\'அஆஇஈஉஊஎஏஐஒஓகஙசஞடணதநபமயரலவழளறனஜஷஸஹாிீுூெேைொோௌ்₹')));
+  await document.fonts.ready; buildPaper(); buildAll();
+  render(parseFloat(new URLSearchParams(location.search).get('t') || '0')); window.READY = true;
+}
+window.render = render; init();
+</script></body></html>
