@@ -11,6 +11,20 @@ from align_ta import load, frames_db
 tl = json.load(open(f'src/episodes/{sys.argv[1]}.timeline.json'))
 x = load('public/' + tl['vo']); SR = 16000
 fail = []
+import time, hashlib
+CACHE = f'episodes/.trcache_{sys.argv[1]}.json'
+cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+
+
+def judge(q):
+    # text-only judge: retry on 503 high demand, then fall back across text models (the transcript is the evidence)
+    models = [os.environ['JUDGE_MODEL']] if os.environ.get('JUDGE_MODEL') else ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite']
+    err = None
+    for m in models:
+        for k in range(3):
+            try: return gem(None, q, m)
+            except RuntimeError as e: err = e; time.sleep(4 * (k + 1))
+    raise err
 
 
 def wav_bytes(seg):
@@ -22,13 +36,15 @@ def wav_bytes(seg):
 
 for k, bt in enumerate(tl['beats']):
     seg = x[int(max(0, bt['start'] - .05) * SR): int((bt['start'] + bt['vo'] + .05) * SR)]
-    tr = gem(wav_bytes(seg), 'Transcribe this Tamil speech exactly in Tamil script (English words as spoken, numbers as digits). Output only the transcript.', os.environ.get('TR_MODEL', 'gemini-3.5-transcribe')).strip()
+    key = hashlib.md5(seg.tobytes()).hexdigest()
+    tr = cache.get(key) or gem(wav_bytes(seg), 'Transcribe this Tamil speech exactly in Tamil script (English words as spoken, numbers as digits). Output only the transcript.', os.environ.get('TR_MODEL', 'gemini-3.5-transcribe')).strip()
+    cache[key] = tr; json.dump(cache, open(CACHE, 'w'), ensure_ascii=False)
     q = ('You check a voice-over take against its script. Spelling variants of the same spoken word (e.g. ஸ்விட்சை / சுவிட்சை, '
          'numbers written as words or digits) are NOT errors. Report only real problems: words or phrases missing from the audio, '
          'extra or repeated words/phrases, words from a different line, or English director notes read aloud.\n'
          f'SCRIPT: {bt["text"]}\nTRANSCRIPT OF AUDIO: {tr}\n'
          'Reply with JSON only: {"ok": true|false, "problems": ["..."]}')
-    r = gem(None, q, os.environ.get('JUDGE_MODEL', 'gemini-3.5-flash'))
+    r = judge(q)
     try: j = json.loads(re.search(r'\{.*\}', r, re.S).group(0))
     except Exception: j = {'ok': False, 'problems': ['unparsable: ' + r[:200]]}
     print(f"line {k + 1:2d} {'ok ' if j['ok'] else 'BAD'} | {tr}" + ('' if j['ok'] else f"\n         -> {j['problems']}"))
