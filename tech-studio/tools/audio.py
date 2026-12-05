@@ -288,6 +288,10 @@ def episode(path):
             if miss:
                 raise SystemExit(f"vidIQ voiceover missing for {len(miss)} line(s); generate with vidiq_voiceover_generate and run tools/vidiq_fetch.py")
             takes += [vidiq_path(ep["voice"], t) for t, _ in chunk]
+        elif ep.get("engine") == "eleven":
+            import eleven
+            takes += [gtts.clean(eleven.say(t, ep["voice_id"], ep.get("model", "eleven_v4"), ep.get("language", "ta"), ep.get("stability", 0.5),
+                                            ep.get("similarity", 0.75), ep.get("speed", 1.0)))[0] for t, _ in chunk]
         elif ep.get("engine") == "kokoro":
             takes += [kokoro_say(t, ep["voice"], ep.get("speed", 0.95)) for t, _ in chunk]
         elif size == 1:
