@@ -1,0 +1,29 @@
+{
+ "id": "usb01-sample",
+ "format": "horizontal",
+ "profile": "tamil",
+ "gap": 0.3,
+ "captions": "big",
+ "voice": "Orus",
+ "batch": 4,
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "beats": [
+  {
+   "text": "Airport, Train, இல்ல Bus Stand-ல உங்க Phone-ல 5% charge தான் இருக்குன்னு, அங்க இருக்குற Public USB Port-ல cable-ஐ சொருகியிருக்கீங்களா?",
+   "dir": "curious, slightly worried question to the viewer, conversational; read 5% as 'அஞ்சு பர்சென்ட்'"
+  },
+  {
+   "text": "அப்படி பண்ணிருந்தா, உங்க Phone-ல சார்ஜ் ஏறுறதுக்கு முன்னாடியே, உங்க Photos, Bank OTP, ஏன் உங்க UPI App கூட வேற ஒருத்தர் கையில போயிருக்கலாம்!",
+   "dir": "rising alarm, faster, punch the last words"
+  },
+  {
+   "text": "இதுக்கு பேருதான் Juice Jacking. சாதாரண சார்ஜிங் போர்ட் மாதிரி தெரியுற இதுக்குள்ள, Hackers ஒரு சின்ன Chip-ஐ ஒளிச்சு வச்சுருக்கலாம்.",
+   "dir": "lower, suspenseful reveal; say 'Juice Jacking' clearly in English"
+  },
+  {
+   "text": "ஒரு சாதாரண USB cable எப்படி உங்க Phone-ஐ முழுசா கட்டுப்படுத்தும்? இதுல இருந்து தப்பிக்க நீங்க செய்ய வேண்டிய 3 சிம்பிள் விஷயங்கள் என்ன? வாங்க பார்க்கலாம்.",
+   "dir": "curious build-up, then confident and warm on 'வாங்க பார்க்கலாம்'; read 3 as 'மூணு'"
+  }
+ ]
+}
