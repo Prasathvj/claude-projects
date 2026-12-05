@@ -1,0 +1,1 @@
+PASS (2026-12-05): lines 1-27 ok via Gemini judge (check_vo.log); line 28 transcript compared by hand (spelling variants only: 3/மூன்று, USB/யூஎஸ்பி, AI/ஏஐ); no speech between lines. Judge model was overloaded (503).
