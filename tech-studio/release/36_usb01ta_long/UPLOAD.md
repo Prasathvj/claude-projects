@@ -37,3 +37,5 @@ Max is an animated character. Narration is AI-generated (ElevenLabs voice); the 
 **Settings:** Category: Science & Technology · Not made for kids · Altered/synthetic content: Yes (AI narration) · Language: Tamil
 
 SEO note (vidIQ, 5 Dec 2026, India): "juice jacking" and all related phrases (explained / what is / how to avoid / prevention / scam) < 750 searches/month each, low competition (11–52): a niche topic with little Tamil competition; rely on browse + Tamil title words (Public USB, Charge, ஸ்கேம்).
+
+**Thumbnails:** thumbnail_a.jpg (dark: "இதுல சார்ஜ் போடாதீங்க!") and thumbnail_b.jpg (cream: "FREE CHARGING = பேங்க் காலி?"); use one, A/B test the other with YouTube Test & Compare.
