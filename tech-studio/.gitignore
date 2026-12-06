@@ -6,3 +6,5 @@ public/sfx/
 __pycache__/
 .cache/
 hf/knight01-dossier/out_ta/
+hf/usb01en-shorts/out_*/
+hf/usb01en-shorts/*.png
