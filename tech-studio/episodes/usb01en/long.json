@@ -1,0 +1,103 @@
+{
+ "engine": "eleven",
+ "voice": "Eric",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model": "eleven_v4",
+ "language": "en",
+ "stability": 0.5,
+ "similarity": 0.75,
+ "speed": 1.0,
+ "batch": 1,
+ "max_tempo": 1.0,
+ "captions": "big",
+ "id": "usb01en-long",
+ "format": "horizontal",
+ "profile": "explainer",
+ "gap": 0.35,
+ "beats": [
+  {
+   "text": "Airport, train station, bus stand... your phone is on five percent, so you plug your cable into the free public USB port. Ever done that?"
+  },
+  {
+   "text": "If you have, your photos, your bank OTPs, even your UPI app could have ended up in someone else's hands before your phone even started charging."
+  },
+  {
+   "text": "It's called juice jacking. Behind a port that looks like an ordinary charger, a hacker could hide a tiny chip."
+  },
+  {
+   "text": "How can a normal USB cable take over your whole phone? And what are the three simple things that keep you safe? Let's find out."
+  },
+  {
+   "text": "Most of us think a charging cable carries only one thing: power. That's not true. Cut open a normal USB cable, and you'll find four tiny wires inside."
+  },
+  {
+   "text": "The red and black wires are the power wires. They charge your phone."
+  },
+  {
+   "text": "But the green and white wires right next to them are the data wires. When you connect your phone to a laptop to copy photos, the data travels through these two."
+  },
+  {
+   "text": "Now think about this. When you plug into a public USB port, it's not just power going into your phone. You can't see what's behind that wall. If a hacker has hidden a small computer or a microchip there instead of a simple power supply, you've basically plugged your phone straight into a hacker's computer."
+  },
+  {
+   "text": "So if a hacker gets in through those data wires, what can happen inside your phone in just three seconds?"
+  },
+  {
+   "text": "In the first few seconds after you connect, two big things can go wrong."
+  },
+  {
+   "text": "Danger number one: data theft. Your personal photos, contacts, saved passwords, messages... all of it can be copied in seconds without you knowing. Your screen shows only the charging icon. You won't see anything happening inside."
+  },
+  {
+   "text": "Danger number two is even worse: malware injection. Instead of stealing your data right away, the hacker quietly installs a small spyware or keylogger app on your phone."
+  },
+  {
+   "text": "And here's the scary part. You finish charging, unplug, leave the airport and go home. But the hacker's app stays inside your phone."
+  },
+  {
+   "text": "The next day, when you type your UPI PIN in GPay or PhonePe at a shop, the keylogger can record every digit and send it to the hacker. They could even see your bank OTPs live. You charged your phone at the airport... but your bank account gets emptied while you're sitting at home."
+  },
+  {
+   "text": "Now you might say: fine, I'll never use a public USB port. But what about a brand-new cable someone forgot at a caf\u00e9 or a hotel? Is that safe? That's where the biggest twist of this video is."
+  },
+  {
+   "text": "At a caf\u00e9, a hotel room or an airport, you spot what looks like a new, original charging cable, already plugged in. Someone must have forgotten it, you think, and you plug it into your phone. Please don't make that mistake."
+  },
+  {
+   "text": "Hackers now use advanced hacking cables like the O.MG Cable. It looks exactly like your original Apple or Samsung cable. But hidden inside the plastic plug is a Wi-Fi chip so tiny you'd never notice it."
+  },
+  {
+   "text": "The second you plug it in, that cable can work like a Wi-Fi hotspot. A hacker sitting a hundred feet away can control your phone wirelessly from a laptop, see what you type, and even pull files off your phone."
+  },
+  {
+   "text": "Now you're probably thinking: wait, new Android phones and iPhones ask \"Trust this computer?\" or \"Allow data transfer?\" when you connect USB. If I tap Deny, I'm safe, right? Fair question. But here's how people still get caught. There are three reasons."
+  },
+  {
+   "text": "Reason one: rush. At the airport, stressed about your flight, many people tap Allow out of habit, without even reading the pop-up."
+  },
+  {
+   "text": "Reason two: old software. If you don't update your phone regularly, hackers can get in through its security holes, no permission needed."
+  },
+  {
+   "text": "Reason three is the most shocking: keyboard emulation. Some hacking ports trick your phone into thinking, \"I'm not a charger, I'm just a USB keyboard.\" Many phones that aren't updated ask no permission for a keyboard. In a second, it can open your browser, type a hacking link and download an app, all by itself."
+  },
+  {
+   "text": "Okay, enough fear. To stay safe from juice jacking, you only need three simple habits."
+  },
+  {
+   "text": "Way number one: avoid public USB ports. Carry your own charger adapter and plug it into a normal three-pin wall socket. A normal wall socket gives only power, no data. Or keep a power bank with you."
+  },
+  {
+   "text": "Way number two: if you travel a lot, get a USB data blocker. You'll find them online from around two hundred rupees. It blocks the two data wires in your cable and lets only power through."
+  },
+  {
+   "text": "Way number three: if you really have to use a public port, keep your phone locked. If your screen asks, always choose \"Charging only\". And check that USB debugging is turned off in your phone's settings."
+  },
+  {
+   "text": "If this video helped, hit like, and subscribe to TechDecoded with Max for more tech, decoded."
+  },
+  {
+   "text": "You escaped the USB port... but right now there's a new scam that can empty your bank account without touching your phone, using just three seconds of your voice and AI. To see how it works and how to stay safe, click the video on your screen now."
+  }
+ ]
+}

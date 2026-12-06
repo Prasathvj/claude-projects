@@ -1,0 +1,40 @@
+{
+ "engine": "eleven",
+ "voice": "Eric",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model": "eleven_v4",
+ "language": "en",
+ "stability": 0.5,
+ "similarity": 0.75,
+ "speed": 1.0,
+ "batch": 1,
+ "max_tempo": 1.0,
+ "captions": "big",
+ "id": "usb01en-s1",
+ "format": "vertical",
+ "profile": "fast",
+ "gap": 0.25,
+ "beats": [
+  {
+   "text": "This free USB charging port could drain your bank account."
+  },
+  {
+   "text": "It's called juice jacking. Your charging cable has four wires, and two of them carry data, not power."
+  },
+  {
+   "text": "Behind a public port, a hacker could hide a tiny computer."
+  },
+  {
+   "text": "Plug in, and your photos, OTPs and passwords could be copied before your battery even moves."
+  },
+  {
+   "text": "Even a \"forgotten\" cable at a caf\u00e9 can hide a Wi-Fi chip."
+  },
+  {
+   "text": "The fix takes seconds. Three simple habits, in the full video."
+  },
+  {
+   "text": "Subscribe to TechDecoded with Max for more tech, decoded."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "engine": "eleven",
+ "voice": "Eric",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model": "eleven_v4",
+ "language": "en",
+ "stability": 0.5,
+ "similarity": 0.75,
+ "speed": 1.0,
+ "batch": 1,
+ "max_tempo": 1.0,
+ "captions": "big",
+ "id": "usb01en-s2",
+ "format": "vertical",
+ "profile": "fast",
+ "gap": 0.25,
+ "beats": [
+  {
+   "text": "This looks like a normal phone cable. It isn't."
+  },
+  {
+   "text": "It's an O.MG cable, a real hacking tool sold for security testing."
+  },
+  {
+   "text": "Hidden inside the plug is a Wi-Fi chip you'd never spot."
+  },
+  {
+   "text": "Plug it in, and it can pretend to be a keyboard and type commands on its own."
+  },
+  {
+   "text": "And a hacker across the room can control it over Wi-Fi."
+  },
+  {
+   "text": "So never plug in a charging cable you find lying around."
+  },
+  {
+   "text": "Subscribe to TechDecoded with Max for more tech, decoded."
+  }
+ ]
+}
