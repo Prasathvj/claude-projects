@@ -41,7 +41,11 @@ CUES = {
         'pull': (2, 0, .02), 'crack': (2, 7, .26), 'stain': (2, 11, .54), 'cross': (2, 16, .74),
         'magnet': (3, 5, .27), 'lock': (3, 8, .48), 'free': (3, 13, .8),
         'hidden': (4, 3, .2), 'gates': (4, 9, .64), 'alarm': (5, 0, .05), 'card': (5, 8, .62)},
-    2: {},
+    2: {'door': (0, 5, .55), 'gates2': (1, 2, .15), 'pulses': (1, 7, .6), 'strip': (2, 5, .28), 'fork': (2, 11, .55),
+        'khz': (2, 14, .72), 'ring': (3, 4, .25), 'stops': (3, 8, .5), 'keeps': (3, 11, .68), 'listen': (4, 2, .2),
+        'silence': (4, 5, .45), 'hear': (4, 6, .55), 'alarm2': (4, 9, .85), 'coil': (5, 4, .28), 'mhz': (5, 9, .6),
+        'same': (5, 11, .75), 'note': (5, 13, .88), 'beep': (6, 2, .15), 'shopping': (6, 10, .7), 'sub': (7, 0, .05),
+        'chan': (7, 2, .25)},
 }
 # per-language cue overrides: name -> word index inside the cue's beat (int) or seconds from the beat start (float)
 CUE_LANG = {'en': {}, 'ta': {
@@ -50,7 +54,11 @@ CUE_LANG = {'en': {}, 'ta': {
 LABELS = {
     'en': {'part': f'PART {PART}', 'illus': 'ILLUSTRATION', 'vial': 'GLASS VIAL', 'ink': 'PERMANENT INK', 'force': 'FORCE',
            'ruined': 'RUINED', 'price': 'PRICE', 'magnet': 'MAGNET', 'checkout': 'CHECKOUT', 'lock': 'HIDDEN LOCK',
-           'free': 'FREE', 'hidden': 'ONE MORE PART', 'exit': 'EXIT', 'next': 'PART 2', 'nextsub': 'How the door knows'},
+           'free': 'FREE', 'hidden': 'ONE MORE PART', 'exit': 'EXIT', 'next': 'PART 2', 'nextsub': 'How the door knows',
+           'pulse': 'PULSE', 'gap': 'GAP', 'mpulses': 'MAGNETIC PULSES', 'mstrip': 'METAL STRIP', 'fork': 'TUNING FORK',
+           'persec': 'per second', 'khz': '58 kHz', 'still': 'STILL RINGING', 'listen': 'LISTENING', 'alarm': 'ALARM',
+           'mhz': '8.2 MHz', 'coil': 'FLAT COIL', 'same': 'SAME TRICK', 'diff': 'DIFFERENT NOTE', 'beep': 'BEEP!',
+           'chan': 'TechDecoded with Max', 'subscribe': 'SUBSCRIBE', 'subscribed': 'SUBSCRIBED'},
     'ta': {'illus': 'விளக்கப்படம்', 'vial': 'கண்ணாடி குப்பி', 'ink': 'அழியாத INK', 'force': 'வலுக்கட்டாயமா', 'ruined': 'வீண்!',
            'price': 'விலை', 'checkout': 'BILLING', 'lock': 'ரகசிய LOCK', 'free': 'வெளியே', 'hidden': 'இன்னொரு பாகம்',
            'exit': 'வாசல்', 'nextsub': 'கதவுக்கு எப்படித் தெரியும்?'},  # falls back to English per key
@@ -70,7 +78,8 @@ def cue(name):
 
 CUE = {k: round(cue(k), 3) for k in CUES[PART]}
 PARTS = {1: [(0, 0, 'sceneHook'), (1, 1, 'sceneVials'), (2, 2, 'sceneForce'), (3, 3, 'sceneCheckout'), (4, 5, 'sceneGates')],
-         2: []}
+         2: [(0, 0, 'sceneRecap'), (1, 1, 'scenePulses'), (2, 2, 'sceneStrip'), (3, 3, 'sceneRing'), (4, 4, 'sceneListen'),
+             (5, 5, 'sceneRF'), (6, 6, 'sceneClose'), (7, 7, 'sceneSub')]}
 if not PARTS[PART]:
     sys.exit(f'Part {PART}: no scenes yet. Add them to PARTS[{PART}], CUES[{PART}] and the JS scene functions.')
 SCENES = [{'fn': fn, 't0': 0 if a == 0 else BS[a] - .12, 't1': DUR if c == len(B) - 1 else BS[c + 1] - .12} for a, c, fn in PARTS[PART]]
@@ -91,7 +100,9 @@ for k, ch in enumerate(chunks):
     CH.append({'t0': round(ch[0]['s'] - .06, 3), 't1': round(t1, 3), 'w': ch})
 
 FONTS = ROOT / 'hf/thumbs/fonts'
-DATA = {'DUR': DUR, 'BS': BS, 'CUE': CUE, 'CH': CH, 'SCENES': SCENES, 'L': L, 'PART': PART, 'LAST': len(B) - 1}
+_IC = json.load(open('hf/lib/node_modules/@iconify-json/ph/icons.json'))['icons']
+IC = {k: _IC[k]['body'] for k in ['ear-fill', 'bell-fill', 'music-note-fill', 'cursor-fill', 'check-bold', 'shopping-bag-fill']}
+DATA = {'IC': IC, 'DUR': DUR, 'BS': BS, 'CUE': CUE, 'CH': CH, 'SCENES': SCENES, 'L': L, 'PART': PART, 'LAST': len(B) - 1}
 
 HTML = r'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Pop;src:url('file://__FONTS__/poppins-latin-900-normal.woff2');font-weight:900}
@@ -380,6 +391,232 @@ SC.sceneGates = root => {                           // hidden part glows -> pull
   };
 };
 
+
+// ---------- Part 2 objects ----------
+const icon = (parent, n, x, y, sz, fill) => { const g = el('g', { transform: `translate(${x - sz / 2},${y - sz / 2}) scale(${sz / 256})`, fill }, parent); g.innerHTML = D.IC[n].replace(/currentColor/g, fill); return g; };
+function makeGate(parent, x, y, s = 1) {
+  const g = el('g', { transform: `translate(${x},${y}) scale(${s})` }, parent), o = { g };
+  o.glow = el('ellipse', { cx: 0, cy: 0, rx: 190, ry: 420, fill: 'url(#gRed)', opacity: 0 }, g);
+  o.tg = el('ellipse', { cx: 0, cy: 0, rx: 150, ry: 400, fill: 'url(#gGlow)', opacity: 0 }, g);
+  el('rect', { x: -48, y: -360, width: 96, height: 720, rx: 40, fill: 'url(#gGate)', stroke: '#C4CAD2', 'stroke-width': 5 }, g);
+  el('rect', { x: -20, y: -300, width: 40, height: 600, rx: 20, fill: 'none', stroke: 'rgba(196,202,210,.5)', 'stroke-width': 4 }, g);
+  o.bar = el('rect', { x: -30, y: -350, width: 60, height: 20, rx: 10, fill: '#5F6873' }, g);
+  el('rect', { x: -70, y: 350, width: 140, height: 24, rx: 10, fill: '#33373F' }, g);
+  return o;
+}
+function makeBag(parent) {
+  const g = el('g', {}, parent), o = { g };
+  el('path', { d: 'M-70 -150 Q-70 -230 0 -230 Q70 -230 70 -150', fill: 'none', stroke: '#8B6A45', 'stroke-width': 14 }, g);
+  el('path', { d: 'M-150 -150 L150 -150 L175 170 Q175 190 155 190 L-155 190 Q-175 190 -175 170 Z', fill: '#C8A27A', stroke: '#8B6A45', 'stroke-width': 5 }, g);
+  el('rect', { x: -150, y: -150, width: 300, height: 26, fill: 'rgba(0,0,0,.12)' }, g);
+  o.tag = el('g', { transform: 'translate(40,40)' }, g);
+  o.halo = el('ellipse', { cx: 0, cy: 0, rx: 110, ry: 60, fill: 'url(#gGlow)', opacity: 0 }, o.tag);
+  el('rect', { x: -60, y: -18, width: 120, height: 36, rx: 6, fill: '#E9EDF2', stroke: '#9AA1AB', 'stroke-width': 3 }, o.tag);
+  o.strip = el('rect', { x: -46, y: -5, width: 92, height: 10, rx: 4, fill: '#5EEAD4', opacity: 0 }, o.tag);
+  return o;
+}
+// pulse / gap timing bar. update(t, ring 0..1, listen 0..1)
+function makeBar(parent, y) {
+  const g = el('g', { transform: `translate(0,${y})` }, parent);
+  el('rect', { x: -420, y: -60, width: 840, height: 120, rx: 22, fill: 'rgba(18,20,23,.85)', stroke: '#33373F', 'stroke-width': 3 }, g);
+  const clip = 'cBar' + Math.round(y); const cp = el('clipPath', { id: clip }, g); el('rect', { x: -400, y: -50, width: 800, height: 100 }, cp);
+  const inner = el('g', { 'clip-path': `url(#${clip})` }, g);
+  const lp = label(g, -250, -100, D.L.pulse, { stroke: '#5EEAD4', fs: 30 }), lg = label(g, 250, -100, D.L.gap, { stroke: '#FBBF24', fs: 30 });
+  return { g, update(t, ring = 0, listen = 0) {
+    const W = 260, off = (t * 150) % W; let h = '';
+    for (let k = -1; k < 5; k++) {
+      const x = -400 + k * W - off;
+      h += `<rect x="${x}" y="-38" width="80" height="76" rx="8" fill="#5EEAD4"/>`;
+      if (ring > 0) h += `<path d="M${x + 80} -30 Q${x + 150} -8 ${x + 230} -2 L${x + 230} 2 Q${x + 150} 8 ${x + 80} 30 Z" fill="#F87736" opacity="${ring * .9}"/>`;
+      if (listen > 0) h += `<rect x="${x + 86}" y="-44" width="168" height="88" rx="10" fill="none" stroke="#FBBF24" stroke-width="5" stroke-dasharray="10 8" opacity="${listen}"/>`;
+    }
+    inner.innerHTML = h;
+  } };
+}
+function wavesFrom(parent, n, col) { const w = []; for (let i = 0; i < n; i++) w.push(el('path', { d: '', stroke: col, 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round', opacity: 0 }, parent)); return w; }
+function arcs(ws, t, x, y, dir, on, rate = 1.25, span = 360) {   // arcs travelling sideways (dir +1 right / -1 left)
+  ws.forEach((w, i) => { const ph = ((t * rate) + i / ws.length) % 1, r = 40 + ph * span;
+    set(w, { d: `M${x + dir * r * .55} ${y - r * .8} Q${x + dir * r * 1.05} ${y} ${x + dir * r * .55} ${y + r * .8}`, opacity: on ? (1 - ph) * .9 * on : 0 }); });
+}
+
+SC.sceneRecap = root => {                           // 1-s recap of Part 1's ink burst, then a bag walks through the gates
+  const A = el('g', {}, root), Bg = el('g', {}, root);
+  makeShirt(A); const inkLayer = el('g', { 'clip-path': 'url(#cShirt)' }, A); seed = 11; const ink = makeInk(inkLayer, 0, 60, 46, 300);
+  const tag = makeTag(A); set(tag.g, { transform: 'translate(0,60) scale(.78)' }); tag.inner.setAttribute('opacity', 0);
+  const g1 = makeGate(Bg, -300, 0), g2 = makeGate(Bg, 300, 0); const bag = makeBag(Bg);
+  const q = el('text', { x: 0, y: -470, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 200, fill: '#FBBF24', opacity: 0 }, Bg, '?');
+  return t => {
+    const cut = .85, inA = t < cut;
+    A.setAttribute('opacity', inA ? 1 : 0); Bg.setAttribute('opacity', inA ? 0 : 1);
+    set(A, { transform: `translate(540,800) scale(${1 + .06 * t})` }); ink.show(clamp(.35 + t / cut * .65));
+    $('flash').style.opacity = t > cut && t < cut + .08 ? .3 : 0;
+    set(Bg, { transform: `translate(540,860) scale(${.95 + .03 * lin(t, cut, D.BS[1])})` });
+    const bx = -560 + 560 * eio(lin(t, cut, D.CUE.door + .2));
+    set(bag.g, { transform: `translate(${bx},170) scale(.8) rotate(${3 * Math.sin(t * 9)})` });
+    const pl = .5 + .5 * Math.sin(t * 9); for (const g of [g1, g2]) g.tg.setAttribute('opacity', t > cut ? .25 + .5 * pl : 0);
+    set(q, { opacity: lin(t, D.CUE.door, D.CUE.door + .3), transform: `scale(${t > D.CUE.door ? back(lin(t, D.CUE.door, D.CUE.door + .35)) : 1})`, 'transform-origin': '0 -540' });
+  };
+};
+
+SC.scenePulses = root => {                          // both gates fire short magnetic pulses, again and again
+  const cam = el('g', {}, root);
+  const g1 = makeGate(cam, -330, -60), g2 = makeGate(cam, 330, -60);
+  const wl = wavesFrom(cam, 4, '#5EEAD4'), wr = wavesFrom(cam, 4, '#5EEAD4');
+  const lab = label(cam, 0, -520, D.L.mpulses, { stroke: '#5EEAD4', fs: 44 });
+  const bar = makeBar(cam, 430);
+  return t => {
+    const t0 = D.BS[1];
+    set(cam, { transform: `translate(540,760) scale(${1.0 + .05 * eio(lin(t, t0, D.BS[2]))})` });
+    const on = lin(t, D.CUE.gates2, D.CUE.gates2 + .3), beat = ((t - t0) * 150 % 260) < 80;   // waves only while the bar shows a pulse
+    arcs(wl, t, -300, -60, 1, on * (beat ? 1 : .25), 1.6, 300); arcs(wr, t, 300, -60, -1, on * (beat ? 1 : .25), 1.6, 300);
+    for (const g of [g1, g2]) g.tg.setAttribute('opacity', on * (beat ? .8 : .15));
+    pop(lab, t, D.CUE.pulses, 'translate(0,-520)');
+    bar.g.setAttribute('opacity', lin(t, D.CUE.pulses - .3, D.CUE.pulses)); bar.update(t - t0);
+  };
+};
+
+SC.sceneStrip = root => {                           // a flat label tag: a thin metal strip, like a tuning fork, 58,000 per second
+  const cam = el('g', {}, root);
+  const lbl = el('g', {}, cam);
+  el('rect', { x: -300, y: -110, width: 600, height: 220, rx: 18, fill: '#E9EDF2', stroke: '#9AA1AB', 'stroke-width': 4, filter: 'url(#fSh)' }, lbl);
+  for (let i = 0; i < 9; i++) el('rect', { x: -230 + i * 22, y: 50, width: i % 3 ? 6 : 10, height: 40, fill: '#5F6873' }, lbl);
+  const cut = el('g', { opacity: 0 }, lbl);
+  el('rect', { x: -260, y: -70, width: 520, height: 90, rx: 10, fill: '#1A1D22', stroke: '#5F6873', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, cut);
+  const strip = el('rect', { x: -230, y: -36, width: 460, height: 20, rx: 6, fill: 'url(#gMetal)' }, cut);
+  const sl = label(cam, 0, -230, D.L.mstrip, { stroke: '#5EEAD4' });
+  const fork = el('g', { opacity: 0 }, cam);
+  el('path', { d: 'M-40 -200 L-40 0 Q-40 50 0 50 Q40 50 40 0 L40 -200', fill: 'none', stroke: 'url(#gMetal)', 'stroke-width': 22, 'stroke-linecap': 'round' }, fork);
+  el('rect', { x: -12, y: 50, width: 24, height: 130, rx: 10, fill: 'url(#gMetal)' }, fork);
+  const fv = [-1, 1].map(s => el('path', { d: '', stroke: '#5EEAD4', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, fork));
+  const fl = label(fork, 0, 260, D.L.fork, { stroke: '#5EEAD4', fs: 34 });
+  const cnt = el('text', { x: 170, y: 170, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 96, fill: '#fff', opacity: 0 }, cam, '0');
+  const ps = el('text', { x: 170, y: 225, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 800, 'font-size': 40, fill: '#9AA3AF', opacity: 0 }, cam, D.L.persec);
+  const kh = label(cam, 170, 305, D.L.khz, { stroke: '#FBBF24', fill: '#FBBF24', fs: 40 });
+  return t => {
+    const t0 = D.BS[2], f = eo(lin(t, D.CUE.fork, D.CUE.fork + .4));
+    set(cam, { transform: `translate(540,${760}) scale(${1.15})` });
+    set(lbl, { transform: `translate(${-170 * f},${-180 * f}) scale(${1 - .25 * f})` });
+    cut.setAttribute('opacity', eo(lin(t, D.CUE.strip - .3, D.CUE.strip + .1)));
+    const vib = t > D.CUE.strip ? Math.sin(t * 60) * 3 : 0; set(strip, { transform: `translate(0,${vib})` });
+    pop(sl, t, D.CUE.strip + .1, `translate(${230 * f},${-230 + 50 * f})`);
+    set(fork, { opacity: f, transform: `translate(-250,140) scale(.75)` });
+    fv.forEach((v, i) => { const s = i ? 1 : -1, a = 8 + 6 * Math.sin(t * 40); set(v, { d: `M${s * 70} -180 Q${s * (70 + a)} -100 ${s * 70} -20 M${s * 95} -170 Q${s * (95 + a)} -100 ${s * 95} -30` }); });
+    const k = eo(lin(t, D.CUE.khz - .1, D.CUE.khz + .9));
+    cnt.textContent = Math.round(58000 * k).toLocaleString('en-US'); cnt.setAttribute('opacity', lin(t, D.CUE.khz - .2, D.CUE.khz));
+    ps.setAttribute('opacity', lin(t, D.CUE.khz, D.CUE.khz + .3)); pop(kh, t, D.CUE.khz + .9, 'translate(170,305)');
+  };
+};
+
+SC.sceneRing = root => {                            // each pulse makes it ring; after the pulse, it keeps ringing
+  const cam = el('g', {}, root);
+  el('rect', { x: -360, y: -80, width: 720, height: 160, rx: 14, fill: '#1A1D22', stroke: '#5F6873', 'stroke-width': 3, 'stroke-dasharray': '10 8' }, cam);
+  const strip = el('rect', { x: -320, y: -16, width: 640, height: 32, rx: 8, fill: 'url(#gMetal)' }, cam);
+  const vl = [-1, 1].map(() => el('path', { d: '', stroke: '#F87736', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, cam));
+  const still = label(cam, 0, -200, D.L.still, { stroke: '#F87736', fill: '#F87736', fs: 46 });
+  const bar = makeBar(cam, 380);
+  return t => {
+    const t0 = D.BS[3];
+    set(cam, { transform: `translate(540,720) scale(1.2)` });
+    const ph = ((t - t0) * 150 % 260), inP = ph < 80, ring = lin(t, D.CUE.ring - .3, D.CUE.ring);
+    const after = t > D.CUE.stops - .2 ? 1 : 0;      // before 'stops': rings only during the pulse; after: decays through the gap
+    const amp = ring * (inP ? 1 : after * Math.exp(-(ph - 80) / 110));
+    set(strip, { transform: `translate(0,${Math.sin(t * 70) * 10 * amp})` });
+    vl.forEach((v, i) => { const s = i ? 1 : -1; set(v, { d: `M-300 ${s * 40} Q0 ${s * (40 + 40 * amp * Math.sin(t * 35))} 300 ${s * 40}`, opacity: amp }); });
+    pop(still, t, D.CUE.keeps, 'translate(0,-200)');
+    bar.update(t - t0, after * ring, 0);
+  };
+};
+
+SC.sceneListen = root => {                          // the gate listens in the silence; hears the ring; alarm
+  const cam = el('g', {}, root);
+  const g1 = makeGate(cam, -330, -60), g2 = makeGate(cam, 330, -60);
+  const ear = el('g', {}, cam); el('circle', { cx: 0, cy: 0, r: 70, fill: 'rgba(18,20,23,.9)', stroke: '#FBBF24', 'stroke-width': 5 }, ear); icon(ear, 'ear-fill', 0, 0, 90, '#FBBF24');
+  const lis = label(cam, -130, -250, D.L.listen, { stroke: '#FBBF24', fill: '#FBBF24', fs: 36 });
+  const bag = makeBag(cam);
+  const ws = wavesFrom(cam, 3, '#F87736');
+  const al = label(cam, 0, -560, D.L.alarm + '!', { stroke: '#EF4444', fill: '#EF4444', fs: 80 });
+  const bar = makeBar(cam, 430);
+  return t => {
+    const t0 = D.BS[4], A = t > D.CUE.alarm2 - .05, blink = A ? (Math.sin((t - D.CUE.alarm2) * 14) > 0 ? 1 : .35) : 0;
+    set(cam, { transform: `translate(${540 + (A && t < D.CUE.alarm2 + .3 ? Math.sin(t * 90) * 8 : 0)},760)` });
+    set(bag.g, { transform: 'translate(0,120) scale(.7)' }); bag.strip.setAttribute('opacity', 1); bag.halo.setAttribute('opacity', lin(t, D.CUE.hear - .2, D.CUE.hear));
+    pop(ear, t, D.CUE.listen, 'translate(-330,-250)'); pop(lis, t, D.CUE.listen + .1, 'translate(-80,-250)');
+    arcs(ws, t, -10, 140, -1, t > D.CUE.hear && t < D.CUE.alarm2 + .4 ? 1 : 0, 1.4, 300);
+    for (const g of [g1, g2]) { g.glow.setAttribute('opacity', blink); g.bar.setAttribute('fill', A ? '#EF4444' : '#5F6873'); }
+    pop(al, t, D.CUE.alarm2, 'translate(0,-560)');
+    $('flash').style.opacity = A && t < D.CUE.alarm2 + .08 ? .3 : 0;
+    bar.update(t - t0, 1, lin(t, D.CUE.silence - .2, D.CUE.silence + .1));
+  };
+};
+
+SC.sceneRF = root => {                              // other stores: a flat coil tuned to ~8.2 MHz; same trick, different note
+  const cam = el('g', {}, root);
+  const st = el('g', {}, cam);
+  el('rect', { x: -230, y: -230, width: 460, height: 460, rx: 26, fill: '#F4F6F9', stroke: '#AEB6C0', 'stroke-width': 4, filter: 'url(#fSh)' }, st);
+  let d = ''; for (let i = 0; i < 7; i++) { const r = 190 - i * 22; d += `M${-r} ${-r} H${r} V${r} H${-r + 22} V${-r + 22} `; }
+  const coil = el('path', { d, fill: 'none', stroke: '#C2410C', 'stroke-width': 9, 'stroke-linejoin': 'round' }, st);
+  el('rect', { x: -40, y: -30, width: 80, height: 60, rx: 6, fill: '#7C2D12' }, st);
+  const glow = el('rect', { x: -250, y: -250, width: 500, height: 500, rx: 30, fill: 'url(#gGlow)', opacity: 0 }, st); st.insertBefore(glow, st.firstChild);
+  const cl = label(cam, 0, -320, D.L.coil, { stroke: '#F87736' });
+  const mh = label(cam, 0, 320, D.L.mhz, { stroke: '#FBBF24', fill: '#FBBF24', fs: 60 });
+  const sweep = el('path', { d: '', stroke: '#5EEAD4', 'stroke-width': 7, fill: 'none', 'stroke-linecap': 'round' }, cam);
+  const back1 = wavesFrom(cam, 3, '#F87736');
+  const same = label(cam, -170, 470, D.L.same, { stroke: '#5EEAD4', fs: 36 });
+  const note = el('g', {}, cam); icon(note, 'music-note-fill', -70, 0, 80, '#FBBF24'); label(note, 120, 14, D.L.diff, { stroke: '#FBBF24', fs: 34 });
+  return t => {
+    const t0 = D.BS[5];
+    set(cam, { transform: `translate(540,740) scale(${1.05 + .05 * eio(lin(t, t0, D.BS[6]))})` });
+    const k = eo(lin(t, t0, D.CUE.coil + .3)); set(st, { transform: `rotate(${-8 + 8 * k}) scale(${.8 + .2 * k})` });
+    pop(cl, t, D.CUE.coil, 'translate(0,-320)'); pop(mh, t, D.CUE.mhz, 'translate(0,320)');
+    let p = ''; const fr = .02 + .05 * (.5 + .5 * Math.sin(t * 2.2));      // sweeping frequency from the left edge
+    for (let x = -520; x <= -250; x += 6) p += (x === -520 ? 'M' : 'L') + `${x} ${Math.sin((x + t * 400) * fr) * 30}`;
+    set(sweep, { d: p, opacity: lin(t, D.CUE.coil, D.CUE.coil + .3) });
+    const r = t > D.CUE.same - .1 ? 1 : 0; glow.setAttribute('opacity', r * (.5 + .5 * Math.sin(t * 10)));
+    coil.setAttribute('stroke', r ? '#F87736' : '#C2410C');
+    arcs(back1, t, -240, 0, -1, r, 1.3, 240);
+    pop(same, t, D.CUE.same, 'translate(-170,470)'); pop(note, t, D.CUE.note, 'translate(-20,560)');
+  };
+};
+
+SC.sceneClose = root => {                           // pull back: the beep is your shopping, still ringing
+  const cam = el('g', {}, root);
+  const g1 = makeGate(cam, -300, 0), g2 = makeGate(cam, 300, 0); const bag = makeBag(cam);
+  const ws = wavesFrom(cam, 4, '#F87736');
+  const bp = label(cam, 0, -470, D.L.beep, { stroke: '#EF4444', fill: '#EF4444', fs: 70 });
+  const sr = label(cam, 0, 420, D.L.still, { stroke: '#F87736', fill: '#F87736', fs: 40 });
+  return t => {
+    const t0 = D.BS[6];
+    set(cam, { transform: `translate(540,820) scale(${1.15 - .15 * eio(lin(t, t0, t0 + 2))})` });
+    set(bag.g, { transform: `translate(0,170) scale(.8) rotate(${2 * Math.sin(t * 9)})` });
+    const s = lin(t, D.CUE.shopping - .2, D.CUE.shopping + .1), pl = .6 + .4 * Math.sin(t * 9);
+    bag.strip.setAttribute('opacity', .4 + .6 * s); bag.halo.setAttribute('opacity', s * pl);
+    for (let i = 0; i < ws.length; i++) { const ph = ((t * 1.3) + i / ws.length) % 1, r = 40 + ph * 260; set(ws[i], { d: `M${40 - r} ${210 - r * .4} Q40 ${210 - r} ${40 + r} ${210 - r * .4}`, opacity: s * (1 - ph) }); }
+    const b = t > D.CUE.beep ? (Math.sin((t - D.CUE.beep) * 14) > 0 ? 1 : .35) * (1 - lin(t, D.CUE.shopping, D.CUE.shopping + .5) * .7) : 0;
+    for (const g of [g1, g2]) { g.glow.setAttribute('opacity', b); g.tg.setAttribute('opacity', 0); }
+    pop(bp, t, D.CUE.beep, 'translate(0,-470)'); pop(sr, t, D.CUE.shopping + .3, 'translate(0,420)');
+  };
+};
+
+SC.sceneSub = root => {                             // spoken subscribe line + animated subscribe button (owner 2026-12-08)
+  const cam = el('g', {}, root);
+  const ch = el('text', { x: 0, y: -170, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 64, fill: '#fff', opacity: 0 }, cam, D.L.chan);
+  const btn = el('g', {}, cam);
+  const pill = el('rect', { x: -400, y: -80, width: 800, height: 160, rx: 80, fill: '#E11D48' }, btn);
+  const bt = el('text', { x: 40, y: 28, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 72, fill: '#fff', 'letter-spacing': 2 }, btn, D.L.subscribe);
+  const bell = el('g', {}, btn); icon(bell, 'bell-fill', 0, 0, 84, '#fff');
+  const ok = el('g', { opacity: 0 }, btn); icon(ok, 'check-bold', -310, 0, 70, '#fff');
+  const cur = el('g', {}, cam); icon(cur, 'cursor-fill', 30, 40, 110, '#fff');
+  return t => {
+    const t0 = D.BS[7], click = D.CUE.sub + .7, on = t > click;
+    set(cam, { transform: 'translate(540,780)' });
+    ch.setAttribute('opacity', lin(t, D.CUE.chan - .2, D.CUE.chan + .1));
+    const k = lin(t, t0, t0 + .35); set(btn, { transform: `scale(${t > t0 ? back(k) * (t > click && t < click + .15 ? .94 : 1) : .001})` });
+    pill.setAttribute('fill', on ? '#4B525C' : '#E11D48'); bt.textContent = on ? D.L.subscribed : D.L.subscribe; set(bt, { x: on ? 0 : 40, 'font-size': on ? 64 : 72 }); ok.setAttribute('opacity', on ? 1 : 0);
+    set(bell, { transform: `translate(${on ? 320 : -300},0) rotate(${on ? 18 * Math.sin((t - click) * 20) * Math.exp(-(t - click) * 2) : 0})` });
+    const cp = eio(lin(t, t0 + .2, click - .05)); set(cur, { transform: `translate(${420 - 330 * cp},${360 - 330 * cp}) scale(${t > click - .05 && t < click + .12 ? .85 : 1})` });
+  };
+};
+
 // ---------- shell: scenes, transitions, captions, badge, end card ----------
 const RUN = D.SCENES.map(s => { const root = el('g', { opacity: 0 }); return { ...s, root, up: SC[s.fn](root) }; });
 $('part').textContent = D.L.part; $('illus').textContent = D.L.illus;
@@ -398,9 +635,9 @@ window.render = t => {
   if (ci !== lastChunk) { capEl.innerHTML = ci < 0 ? '' : D.CH[ci].w.map(w => `<span>${w.w}</span>`).join(''); lastChunk = ci; }
   if (ci >= 0) [...capEl.children].forEach((sp, i) => sp.className = (t >= D.CH[ci].w[i].s - .04 && (i + 1 >= D.CH[ci].w.length || t < D.CH[ci].w[i + 1].s - .04)) ? 'on' : '');
   if (ci >= 0) { const k = lin(t, D.CH[ci].t0, D.CH[ci].t0 + .12); capEl.style.transform = `scale(${.92 + .08 * k})`; }
-  const ck = lin(t, D.CUE.card, D.CUE.card + .35), card = $('card');   // end card: PART 2 →
-  card.style.opacity = ck; card.style.transform = `translateY(${(1 - eo(ck)) * 80}px) scale(${t > D.CUE.card ? back(ck) * (1 + .02 * Math.sin(t * 5)) : .8})`;
-  $('illus').style.opacity = t > D.CUE.card ? 0 : 1;
+  const CARD = D.CUE.card ?? 1e9, ck = lin(t, CARD, CARD + .35), card = $('card');   // end card: PART 2 → (Part 1 only)
+  card.style.opacity = ck; card.style.transform = `translateY(${(1 - eo(ck)) * 80}px) scale(${t > CARD ? back(ck) * (1 + .02 * Math.sin(t * 5)) : .8})`;
+  $('illus').style.opacity = t > (D.CUE.card ?? D.CUE.sub ?? 1e9) - .2 ? 0 : 1;
 };
 document.fonts.ready.then(() => { for (const [r, tx] of LBL) { const w = tx.getComputedTextLength() + 40; set(r, { x: -w / 2, width: w }); } window.render(0); window.READY = true; });
 </script></body></html>'''
@@ -430,7 +667,12 @@ SFX = {1: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
            ('glitch', C['crack'], .55), ('snap', C['crack'], .6), ('thud', C['stain'] - .1, .55), ('stamp', C['cross'], .6),
            ('hum', C['magnet'], .4), ('lock', C['lock'], .55), ('click', C['free'], .6), ('ding', C['free'] + .2, .4),
            ('chirp', C['hidden'], .4), ('ping', C['gates'], .4), ('error', C['alarm'], .55), ('riser', C['card'] - .6, .35), ('impact', C['card'], .45)],
-       2: []}[PART]
+       2: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
+          [('glitch', .05, .4), ('impact', .85, .4), ('servo', 1.0, .3), ('error', C['door'], .3), ('hum', C['gates2'], .35),
+           ('ping', C['pulses'], .35), ('scan', C['strip'], .4), ('chirp', C['fork'], .4), ('tick', C['khz'], .3), ('ding', C['khz'] + .9, .35),
+           ('chirp', C['ring'], .35), ('hum', C['keeps'], .35), ('ping', C['listen'], .35), ('chirp', C['hear'], .4), ('error', C['alarm2'], .6),
+           ('pop', C['coil'], .4), ('scan', C['mhz'], .35), ('chirp', C['same'], .35), ('ding', C['note'], .35), ('error', C['beep'], .45),
+           ('pop', C['sub'], .4), ('click', C['sub'] + .7, .7), ('ding', C['sub'] + .75, .45)]}[PART]
 n = int(DUR * SR); mix = np.zeros((n, 2), np.float32)
 vo = load('public/' + tl['vo'])[:n]; mix[:len(vo)] += vo
 mu = load('public/' + tl['music'])[:n] * .12; mix[:len(mu)] += mu
