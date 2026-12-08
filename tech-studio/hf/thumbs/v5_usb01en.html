@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'TA';src:url('fonts/catamaran-tamil-900-normal.woff2')}
+@font-face{font-family:'Anton';src:url('fonts/anton-latin-400-normal.woff2')}
+*{margin:0;box-sizing:border-box} body{width:1920px;height:1080px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 28% 55%,#3B0A0A 0%,#140608 45%,#05070D 100%)}
+.t{position:absolute;white-space:nowrap} #max{position:absolute;left:1440px;top:500px;filter:drop-shadow(0 24px 24px rgba(0,0,0,.6))}
+</style><script src="/host/host.js"></script></head><body>
+<svg style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><filter id="gl"><feGaussianBlur stdDeviation="30"/></filter><filter id="gl2"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<circle cx="520" cy="560" r="430" fill="#EF4444" opacity=".35" filter="url(#gl)"/>
+<g transform="translate(520 560) rotate(-4)">
+ <rect x="-330" y="-400" width="660" height="800" rx="60" fill="#E2E8F0" stroke="#05070D" stroke-width="16"/>
+ <rect x="-300" y="-370" width="600" height="740" rx="44" fill="none" stroke="#CBD5E1" stroke-width="6"/>
+ <rect x="-210" y="-250" width="420" height="160" rx="22" fill="#05070D"/>
+ <ellipse cx="-70" cy="-170" rx="44" ry="26" fill="#EF4444" filter="url(#gl2)"/><ellipse cx="70" cy="-170" rx="44" ry="26" fill="#EF4444" filter="url(#gl2)"/>
+ <ellipse cx="-70" cy="-170" rx="30" ry="16" fill="#FF6B6B"/><ellipse cx="70" cy="-170" rx="30" ry="16" fill="#FF6B6B"/>
+ <rect x="-210" y="90" width="420" height="160" rx="22" fill="#05070D"/>
+ <rect x="-150" y="110" width="300" height="120" rx="12" fill="#F8FAFC" stroke="#05070D" stroke-width="10"/>
+ <text x="230" y="-290" text-anchor="end" font-family="Anton" font-size="70" fill="#05070D">USB</text>
+</g>
+<path d="M520 790 C 520 960 760 1040 980 1110" fill="none" stroke="#05070D" stroke-width="60" stroke-linecap="round"/>
+<path d="M520 790 C 520 960 760 1040 980 1110" fill="none" stroke="#F8FAFC" stroke-width="40" stroke-linecap="round"/>
+<path d="M1080 470 C 960 430 820 420 700 420" fill="none" stroke="#FBBF24" stroke-width="22" stroke-linecap="round"/>
+<path d="M730 380 L680 420 L735 465" fill="none" stroke="#FBBF24" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="t" style="left:1000px;top:60px;font:400 250px/0.9 'Anton';color:#FBBF24;text-shadow:8px 8px 0 #7F1D1D">DON'T</div>
+<div class="t" style="left:1000px;top:290px;font:400 250px/0.9 'Anton';color:#FFFFFF;text-shadow:8px 8px 0 #EF4444">PLUG IN!</div>
+<div id="max"></div><script>document.getElementById('max').innerHTML=HOST.render(Object.assign({char:{skin:'#F0C4A0',hair:'messy',hairCol:'#5A3A26',glasses:'round',hood:'down',top:'#FF6B00',topS:'#D85E25',phones:'none',beard:'stubble'},w:440,h:572},{brows:'high',eyes:'wide',mouth:'shock',arms:'hands-up',extra:['bang']}));</script>
+</body></html>

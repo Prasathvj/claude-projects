@@ -39,3 +39,5 @@ Max is an animated character. Narration is AI-generated (ElevenLabs voice); the 
 **Settings:** Category: Science & Technology · Not made for kids · Altered/synthetic content: Yes (AI narration) · Language: English
 
 SEO note (vidIQ, 6 Dec 2026): "juice jacking", "usb charging scam", "phone charging scam", "usb data blocker" each < 750 searches/month (low competition 24–52); broad terms "phone security" ≈ 108k/month and "cybersecurity" ≈ 2M/month (India 20%, US 16%): title targets the curiosity + 'public USB' angle, tags carry the broad terms.
+
+**Thumbnail v5 (8 Dec, after low CTR):** thumbnail_v5.jpg: one focal object (USB port with red eyes inside), 2–3 words, arrow, Max reacting. Old thumbnail scored 26/100 on vidIQ (cluttered, no focal point, no mystery). Use v5 now; Test & Compare against the old one.
