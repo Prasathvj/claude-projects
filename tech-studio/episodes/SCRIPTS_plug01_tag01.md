@@ -1,6 +1,6 @@
 # Scripts: plug01 + tag01 (Part 1 and Part 2)
 
-**Status (8 Dec):** English scripts APPROVED by the owner. Subscribe line dropped. Dark background (option A or B, see `plug01/background_options.png`). Tamil scripts below await approval.
+**Status (8 Dec):** English scripts APPROVED by the owner. Subscribe line dropped. Dark background: option B, clean studio dark. Tamil scripts below APPROVED (8 Dec). Each video is recorded and rendered in its own session.
 
 English channel, global audience. No Max. Voice: Gemini "Orus", line by line (batch 1), natural speed (max_tempo 1.0). About 33 to 36 s each. No subscribe line.
 Pipeline files: `episodes/plug01/short.json`, `episodes/tag01/short1.json`, `episodes/tag01/short2.json`. Nothing is recorded yet.
@@ -77,7 +77,7 @@ Safety note: the script explains *why* the tag works; it gives no way to defeat 
 
 ---
 
-## Tamil versions (for approval)
+## Tamil versions (approved 8 Dec)
 
 Files: `episodes/plug01ta/short.json`, `episodes/tag01ta/short1.json`, `episodes/tag01ta/short2.json` (profile "tamil", Gemini "Orus", no Max, dark, no subscribe line). Same visuals as English, with the Indian plug and Indian appliances where they differ.
 
@@ -117,5 +117,5 @@ Files: `episodes/plug01ta/short.json`, `episodes/tag01ta/short1.json`, `episodes
 
 ## Decisions for the owner
 1. Subscribe line: dropped (owner, 8 Dec).
-2. English scripts: approved (owner, 8 Dec). Tamil scripts above: awaiting approval.
-3. Background: dark (owner, 8 Dec). Pick option A (existing dark grid) or B (clean studio dark) from `plug01/background_options.png`.
+2. English and Tamil scripts: approved (owner, 8 Dec).
+3. Background: option B, clean studio dark (owner, 8 Dec).
