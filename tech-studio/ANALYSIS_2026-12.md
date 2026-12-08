@@ -4,7 +4,69 @@ Scope: English channel "TechDecoded with Max" (vidIQ-connected) plus what we kno
 
 Labels: **[data]** comes from analytics or vidIQ. **[repo]** comes from our files. **[opinion]** is my judgement; treat it as a hypothesis to test. Most video samples are small (20 to 800 views), so the numbers show direction, not precise rates.
 
-## Summary
+## Update after owner feedback: what channels that already work do, and a Part 1 / Part 2 plan
+
+The first version leaned on our own numbers. This section looks at channels that are **already winning** with this kind of content: what they post, how their thumbnails look, and how their Shorts start and end. Then it applies the owner's idea: split only the interesting stories into Part 1 and Part 2. (vidIQ spend for this section: 35 credits.)
+
+### What the winners do [data]
+
+| Channel | What wins | Evidence |
+|---|---|---|
+| **Exploded Works** (29k subs, US, long videos) | One fixed title: "How X Actually Works (3D Animation)". One fixed thumbnail: the real object cut open, glowing parts, the words "HOW IT WORKS" in huge white letters. No host, no face. | Internet 774k views, WiFi 572k, Plane 749k, Electricity 472k, Fuel 350k. Military topics on the same channel: 3k to 15k. **Everyday objects win, again.** |
+| **Bit by Bit Explained** (27k subs, UK, long) | Titles "Every X Explained in N Minutes" / "What Each X Actually Means". Thumbnail = a grid or ladder of **real photos with one-word labels** (CPU GPU NPU…, Bit → Yottabyte, 2 GB → 48 GB). | VRAM 1.56M, Every Processing Unit 987k, Every CPU nm 748k, Data Sizes 732k. Their **"Graphics APIs Simplified" got 534k; "part 2" got 23k** (about 4%). |
+| **How Things Work** (8k subs, **India**, Shorts) | 29-second 3D cut-away of a process. **No narration at all**, only sound effects. The action starts at frame 1 (drill hitting rock). Ends on the result, then a small subscribe animation. | "How Drilling Finds Water Underground": **6.6M views**. Channel +31% subscribers in 30 days. |
+| **Tech HQ** (40k subs, Shorts) | A numbered series: "Powerful Website You Should Know (Part 188)". 20 seconds. Says the title and the part number in the first 2 s, shows the thing, ends on one word ("Easy."). No subscribe line, no outro. | Part 188: 997k views; Parts 180 and 207: 74k and 94k. The part number tells the viewer "there are hundreds more; follow". |
+| Small scam/phone channels (1.6k to 85k subs) | One phone screen, one situation: "Scam Call" on an incoming call from "Mom"; "NO SERVICE. HELP?!" with a red phone → green phone. | "Every Scam Call Trick Explained" 14x the channel's usual; "Why Your Phone Can Call 911 With No Service" 9.5x. |
+
+### What this means for us (frank)
+
+1. **Our Shorts are 2 to 3 times too long and too wordy.** Winners: 20 to 30 seconds, one process, action in frame 1, sometimes no voice. Ours: 56 to 107 seconds and 110 to 160 words (GPS 57 s, Face ID 56 s, MH370 107 s, Knight Capital 70 s, Kodak 67 s).
+2. **Our thumbnails show a cartoon reacting; winners show the real thing.** Every winner thumbnail above is the object itself (cable, router, chip, phone screen), large and realistic, with 1 to 3 words. None uses a mascot. Max can stay small, but the object must be the hero.
+3. **One fixed formula, repeated.** Exploded Works and Bit by Bit use the same title pattern and thumbnail layout on every video, so a viewer recognises them instantly. We change look, voice and series every few days.
+4. **The content winners pick is the same as our own winners:** things people use every day (internet, WiFi, electricity, phone signal, scam calls, GPS, Face ID).
+
+### Part 1 / Part 2: how to use it so it brings subscribers
+
+**Why it works:** a viewer who wants the ending has to visit the channel. "Part 2 is on my channel" is a concrete reason to tap the name and follow, unlike "subscribe for more tech".
+
+**Honest limit [data]:** Part 2 gets far fewer views than Part 1 (Bit by Bit: 534k → 23k). That is fine: the goal of Part 1 is **subscribers and channel visits**, so judge Part 1 by subscribers per 1,000 views, not Part 2 by its views. Split only stories with a real cliffhanger; a split of a weak story gives two weak videos.
+
+**Rules:**
+1. Part 1: 25 to 35 s. Open on the action, build the mystery, **stop right before the answer**. Last line names what Part 2 reveals ("Part 2: the one thing the satellite heard that changed the search").
+2. Title ends with "(Part 1)"; on screen "PART 1" top-left (clear of YouTube's buttons) for the whole video; last 2 s a card "PART 2 → on the channel".
+3. **Publish Part 2 at the same time or within 24 hours**, so nobody who goes looking finds nothing. Set Part 1's Related video to Part 2, and pin a comment "Part 2 here 👇".
+4. Part 2 opens with a 2-second recap ("A plane vanished, but a satellite kept hearing it…"), then the payoff, then points to Part 3 or the long video.
+5. Both parts in one playlist named for the story; for the numbered running series, one playlist for all parts.
+6. No spoken subscribe line in either part (Tech HQ, How Things Work: none). The part card does that job. *Owner rule change; needs approval.*
+
+**Which of our videos to split (interesting stories only):**
+
+| Story (existing) | Part 1 ends on | Part 2 reveals | Work needed |
+|---|---|---|---|
+| MH370 Short (1:47, approved) | "A satellite kept hearing it for 7 hours… and the pings pointed somewhere nobody expected." | The 7 "handshakes", the arc, why the south Indian Ocean | **Cut only**: existing render and voice |
+| TV Hijack (long, CASE 001) | "Then someone else appears. Someone who was never supposed to be there." | The second hijack two hours later; why he was never caught | Cut from the long video |
+| Knight Capital (70 s) | "One server was never updated. Then the market opened." | $460 million lost in 45 minutes | Cut + new end card |
+| Kodak (67 s) | "A Kodak engineer built the first digital camera in 1975…" | Why Kodak buried it, and went bankrupt | Cut + new end card |
+| GPS (770 views, our best) | — (already complete) | **New Part 2**: "How your phone finds you indoors with no GPS" | New 30-s Short |
+| Face ID (309 views) | — | **New Part 2**: "Why twins can fool Face ID (and what else can)" | New 30-s Short |
+
+**Numbered running series (the Tech HQ mechanic):** one daily format with a number that grows, so the number itself says "follow for more". Two options that match our winners:
+- **"Your phone can do this (Part N)"**: one hidden phone feature or fact, 20 to 30 s.
+- **"Scam Decoded #N"**: one scam India is seeing, how it works, the one-line defence, 25 to 35 s.
+
+### Revised thumbnail formula (from the winners)
+- The **real object**, cut open or in its scene, filling most of the frame (Flow clips/images, Wikimedia photos, or rendered cut-aways). Realistic, bright, high contrast.
+- **One fixed series phrase** in huge white or yellow letters on every video, e.g. "HOW IT WORKS" or "SCAM CALL". The title says the topic; the thumbnail says the series.
+- For "all the types of X" topics: a labelled grid of real photos (Bit by Bit style).
+- Max: small or left out. *Owner rule (Max in thumbnails) — owner decision.*
+
+### Revised next steps (replaces the order in "Next 2 weeks")
+1. Cut **MH370 Part 1 + Part 2** and **TV Hijack Part 1 + Part 2** from existing renders (no new voice), publish each pair together. Measure subscribers per 1k views against our current 2.2.
+2. Make **GPS Part 2** and **Face ID Part 2** as 30-second Shorts, and link them from the originals.
+3. Start the numbered series (pick one of the two) at 20 to 30 s, daily for 2 weeks.
+4. First long video in the winners' format: **"How GPS Actually Works"** with a real-object cut-away thumbnail and the fixed phrase.
+
+## Summary (first version)
 
 The channel is not failing on effort or production. It has three problems that matter more than the animation style:
 
