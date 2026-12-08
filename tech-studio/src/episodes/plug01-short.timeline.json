@@ -1,0 +1,539 @@
+{
+ "id": "plug01-short",
+ "format": "vertical",
+ "captions": "big",
+ "fps": 30,
+ "duration": 33.944,
+ "vo": "plug01/plug01-short-vo.wav",
+ "music": "plug01/plug01-short-music.wav",
+ "beats": [
+  {
+   "text": "This pin touches first. On purpose.",
+   "dir": "gripping hook, low and certain",
+   "start": 0.25,
+   "vo": 3.426,
+   "dur": 3.576,
+   "words": [
+    {
+     "w": "This",
+     "s": 0.0,
+     "e": 0.32
+    },
+    {
+     "w": "pin",
+     "s": 0.32,
+     "e": 0.69
+    },
+    {
+     "w": "touches",
+     "s": 0.95,
+     "e": 1.47
+    },
+    {
+     "w": "first.",
+     "s": 1.52,
+     "e": 2.19
+    },
+    {
+     "w": "On",
+     "s": 2.62,
+     "e": 2.83
+    },
+    {
+     "w": "purpose.",
+     "s": 2.83,
+     "e": 3.4
+    }
+   ]
+  },
+  {
+   "text": "On US and UK plugs, the ground pin is longer than the other two.",
+   "dir": "clear, curious",
+   "start": 3.826,
+   "vo": 3.759,
+   "dur": 3.909,
+   "words": [
+    {
+     "w": "On",
+     "s": 0.0,
+     "e": 0.16
+    },
+    {
+     "w": "US",
+     "s": 0.16,
+     "e": 0.57
+    },
+    {
+     "w": "and",
+     "s": 0.57,
+     "e": 0.7
+    },
+    {
+     "w": "UK",
+     "s": 0.7,
+     "e": 1.03
+    },
+    {
+     "w": "plugs,",
+     "s": 1.03,
+     "e": 1.43
+    },
+    {
+     "w": "the",
+     "s": 1.59,
+     "e": 1.67
+    },
+    {
+     "w": "ground",
+     "s": 1.67,
+     "e": 2.08
+    },
+    {
+     "w": "pin",
+     "s": 2.08,
+     "e": 2.25
+    },
+    {
+     "w": "is",
+     "s": 2.25,
+     "e": 2.37
+    },
+    {
+     "w": "longer",
+     "s": 2.37,
+     "e": 3.03
+    },
+    {
+     "w": "than",
+     "s": 3.03,
+     "e": 3.16
+    },
+    {
+     "w": "the",
+     "s": 3.16,
+     "e": 3.29
+    },
+    {
+     "w": "other",
+     "s": 3.29,
+     "e": 3.47
+    },
+    {
+     "w": "two.",
+     "s": 3.47,
+     "e": 3.7
+    }
+   ]
+  },
+  {
+   "text": "Plug in, and ground connects before the power. Pull out, and ground lets go last.",
+   "dir": "steady, slight emphasis on before and last",
+   "start": 7.735,
+   "vo": 5.173,
+   "dur": 5.323,
+   "words": [
+    {
+     "w": "Plug",
+     "s": 0.0,
+     "e": 0.36
+    },
+    {
+     "w": "in,",
+     "s": 0.36,
+     "e": 0.58
+    },
+    {
+     "w": "and",
+     "s": 0.58,
+     "e": 0.85
+    },
+    {
+     "w": "ground",
+     "s": 0.85,
+     "e": 1.28
+    },
+    {
+     "w": "connects",
+     "s": 1.28,
+     "e": 1.68
+    },
+    {
+     "w": "before",
+     "s": 1.68,
+     "e": 2.24
+    },
+    {
+     "w": "the",
+     "s": 2.24,
+     "e": 2.34
+    },
+    {
+     "w": "power.",
+     "s": 2.34,
+     "e": 2.82
+    },
+    {
+     "w": "Pull",
+     "s": 3.01,
+     "e": 3.28
+    },
+    {
+     "w": "out,",
+     "s": 3.28,
+     "e": 3.57
+    },
+    {
+     "w": "and",
+     "s": 3.57,
+     "e": 3.77
+    },
+    {
+     "w": "ground",
+     "s": 3.77,
+     "e": 4.16
+    },
+    {
+     "w": "lets",
+     "s": 4.16,
+     "e": 4.38
+    },
+    {
+     "w": "go",
+     "s": 4.38,
+     "e": 4.51
+    },
+    {
+     "w": "last.",
+     "s": 4.51,
+     "e": 5.14
+    }
+   ]
+  },
+  {
+   "text": "Here's why. If a loose wire touches your toaster's metal case, the whole case goes live.",
+   "dir": "tension rising",
+   "start": 13.058,
+   "vo": 5.273,
+   "dur": 5.423,
+   "words": [
+    {
+     "w": "Here's",
+     "s": 0.01,
+     "e": 0.3
+    },
+    {
+     "w": "why.",
+     "s": 0.3,
+     "e": 0.74
+    },
+    {
+     "w": "If",
+     "s": 1.02,
+     "e": 1.16
+    },
+    {
+     "w": "a",
+     "s": 1.16,
+     "e": 1.21
+    },
+    {
+     "w": "loose",
+     "s": 1.21,
+     "e": 1.57
+    },
+    {
+     "w": "wire",
+     "s": 1.57,
+     "e": 1.96
+    },
+    {
+     "w": "touches",
+     "s": 1.96,
+     "e": 2.32
+    },
+    {
+     "w": "your",
+     "s": 2.32,
+     "e": 2.45
+    },
+    {
+     "w": "toaster's",
+     "s": 2.45,
+     "e": 2.92
+    },
+    {
+     "w": "metal",
+     "s": 2.92,
+     "e": 3.19
+    },
+    {
+     "w": "case,",
+     "s": 3.19,
+     "e": 3.55
+    },
+    {
+     "w": "the",
+     "s": 3.66,
+     "e": 3.78
+    },
+    {
+     "w": "whole",
+     "s": 3.78,
+     "e": 4.12
+    },
+    {
+     "w": "case",
+     "s": 4.12,
+     "e": 4.58
+    },
+    {
+     "w": "goes",
+     "s": 4.58,
+     "e": 4.83
+    },
+    {
+     "w": "live.",
+     "s": 4.83,
+     "e": 5.24
+    }
+   ]
+  },
+  {
+   "text": "Ground drains that current away from you, and the breaker trips or the fuse blows.",
+   "dir": "relief, payoff",
+   "start": 18.481,
+   "vo": 4.244,
+   "dur": 4.394,
+   "words": [
+    {
+     "w": "Ground",
+     "s": 0.01,
+     "e": 0.53
+    },
+    {
+     "w": "drains",
+     "s": 0.53,
+     "e": 0.99
+    },
+    {
+     "w": "that",
+     "s": 0.99,
+     "e": 1.15
+    },
+    {
+     "w": "current",
+     "s": 1.15,
+     "e": 1.44
+    },
+    {
+     "w": "away",
+     "s": 1.44,
+     "e": 1.79
+    },
+    {
+     "w": "from",
+     "s": 1.79,
+     "e": 2.0
+    },
+    {
+     "w": "you,",
+     "s": 2.0,
+     "e": 2.22
+    },
+    {
+     "w": "and",
+     "s": 2.22,
+     "e": 2.34
+    },
+    {
+     "w": "the",
+     "s": 2.34,
+     "e": 2.4
+    },
+    {
+     "w": "breaker",
+     "s": 2.4,
+     "e": 2.74
+    },
+    {
+     "w": "trips",
+     "s": 2.74,
+     "e": 3.11
+    },
+    {
+     "w": "or",
+     "s": 3.11,
+     "e": 3.26
+    },
+    {
+     "w": "the",
+     "s": 3.26,
+     "e": 3.34
+    },
+    {
+     "w": "fuse",
+     "s": 3.34,
+     "e": 3.75
+    },
+    {
+     "w": "blows.",
+     "s": 3.75,
+     "e": 4.22
+    }
+   ]
+  },
+  {
+   "text": "UK sockets go one step further: that long pin opens the shutters covering the other two holes.",
+   "dir": "surprised bonus fact",
+   "start": 22.875,
+   "vo": 5.588,
+   "dur": 5.738,
+   "words": [
+    {
+     "w": "UK",
+     "s": 0.01,
+     "e": 0.38
+    },
+    {
+     "w": "sockets",
+     "s": 0.38,
+     "e": 0.82
+    },
+    {
+     "w": "go",
+     "s": 0.82,
+     "e": 0.95
+    },
+    {
+     "w": "one",
+     "s": 0.95,
+     "e": 1.29
+    },
+    {
+     "w": "step",
+     "s": 1.29,
+     "e": 1.56
+    },
+    {
+     "w": "further:",
+     "s": 1.56,
+     "e": 2.0
+    },
+    {
+     "w": "that",
+     "s": 2.22,
+     "e": 2.42
+    },
+    {
+     "w": "long",
+     "s": 2.42,
+     "e": 2.89
+    },
+    {
+     "w": "pin",
+     "s": 2.89,
+     "e": 3.2
+    },
+    {
+     "w": "opens",
+     "s": 3.36,
+     "e": 3.8
+    },
+    {
+     "w": "the",
+     "s": 3.8,
+     "e": 3.88
+    },
+    {
+     "w": "shutters",
+     "s": 3.88,
+     "e": 4.35
+    },
+    {
+     "w": "covering",
+     "s": 4.35,
+     "e": 4.74
+    },
+    {
+     "w": "the",
+     "s": 4.74,
+     "e": 4.84
+    },
+    {
+     "w": "other",
+     "s": 4.84,
+     "e": 5.0
+    },
+    {
+     "w": "two",
+     "s": 5.0,
+     "e": 5.18
+    },
+    {
+     "w": "holes.",
+     "s": 5.18,
+     "e": 5.56
+    }
+   ]
+  },
+  {
+   "text": "A few millimetres of metal, between you and the wall.",
+   "dir": "quiet, satisfying close",
+   "start": 28.614,
+   "vo": 3.98,
+   "dur": 5.33,
+   "words": [
+    {
+     "w": "A",
+     "s": 0.01,
+     "e": 0.07
+    },
+    {
+     "w": "few",
+     "s": 0.07,
+     "e": 0.53
+    },
+    {
+     "w": "millimetres",
+     "s": 0.53,
+     "e": 1.3
+    },
+    {
+     "w": "of",
+     "s": 1.3,
+     "e": 1.39
+    },
+    {
+     "w": "metal,",
+     "s": 1.39,
+     "e": 1.84
+    },
+    {
+     "w": "between",
+     "s": 2.08,
+     "e": 2.44
+    },
+    {
+     "w": "you",
+     "s": 2.44,
+     "e": 2.92
+    },
+    {
+     "w": "and",
+     "s": 3.22,
+     "e": 3.37
+    },
+    {
+     "w": "the",
+     "s": 3.37,
+     "e": 3.43
+    },
+    {
+     "w": "wall.",
+     "s": 3.43,
+     "e": 3.92
+    }
+   ]
+  }
+ ]
+}
