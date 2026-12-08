@@ -1,6 +1,6 @@
 # Scripts: plug01 + tag01 (Part 1 and Part 2)
 
-**Status (8 Dec):** plug01 English RENDERED and APPROVED by the owner (release/plug01). plug01ta rendered in the same session at the owner's request. English scripts APPROVED by the owner. Subscribe line dropped. Dark background: option B, clean studio dark. Tamil scripts below APPROVED (8 Dec). Each video is recorded and rendered in its own session.
+**Status (8 Dec):** plug01 English RENDERED and APPROVED by the owner (release/plug01). plug01ta rendered in the same session at the owner's request and APPROVED by the owner (release/plug01ta). English scripts APPROVED by the owner. Subscribe line dropped. Dark background: option B, clean studio dark. Tamil scripts below APPROVED (8 Dec). Each video is recorded and rendered in its own session.
 
 English channel, global audience. No Max. Voice: Gemini "Orus", line by line (batch 1), natural speed (max_tempo 1.0). About 33 to 36 s each. No subscribe line.
 Pipeline files: `episodes/plug01/short.json`, `episodes/tag01/short1.json`, `episodes/tag01/short2.json`. Nothing is recorded yet.
