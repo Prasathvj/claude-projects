@@ -3,96 +3,96 @@
  "format": "vertical",
  "captions": "big",
  "fps": 30,
- "duration": 33.928,
+ "duration": 34.402,
  "vo": "tag01ta/tag01ta-short1-vo.wav",
  "music": "tag01ta/tag01ta-short1-music.wav",
  "beats": [
   {
-   "text": "இந்த tag ஒரு பொறி. வெட்டினா, சட்டை முழுக்க ink தெறிக்கும்.",
+   "text": "\u0b87\u0ba8\u0bcd\u0ba4 tag \u0b92\u0bb0\u0bc1 \u0baa\u0bca\u0bb1\u0bbf. \u0bb5\u0bc6\u0b9f\u0bcd\u0b9f\u0bbf\u0ba9\u0bbe, \u0b9a\u0b9f\u0bcd\u0b9f\u0bc8 \u0bae\u0bc1\u0bb4\u0bc1\u0b95\u0bcd\u0b95 ink \u0ba4\u0bc6\u0bb1\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
    "start": 0.25,
-   "vo": 4.172,
-   "dur": 4.422,
+   "vo": 4.646,
+   "dur": 4.896,
    "words": [
     {
-     "w": "இந்த",
-     "s": 0.03,
-     "e": 0.29
+     "w": "\u0b87\u0ba8\u0bcd\u0ba4",
+     "s": 0.0,
+     "e": 0.43
     },
     {
      "w": "tag",
-     "s": 0.39,
-     "e": 0.44
-    },
-    {
-     "w": "ஒரு",
-     "s": 0.39,
+     "s": 0.43,
      "e": 0.86
     },
     {
-     "w": "பொறி.",
-     "s": 0.96,
-     "e": 1.21
+     "w": "\u0b92\u0bb0\u0bc1",
+     "s": 0.86,
+     "e": 1.291
     },
     {
-     "w": "வெட்டினா,",
-     "s": 1.73,
-     "e": 2.36
+     "w": "\u0baa\u0bca\u0bb1\u0bbf.",
+     "s": 1.291,
+     "e": 1.979
     },
     {
-     "w": "சட்டை",
-     "s": 2.58,
-     "e": 2.75
+     "w": "\u0bb5\u0bc6\u0b9f\u0bcd\u0b9f\u0bbf\u0ba9\u0bbe,",
+     "s": 1.979,
+     "e": 2.667
     },
     {
-     "w": "முழுக்க",
-     "s": 2.9,
-     "e": 3.31
+     "w": "\u0b9a\u0b9f\u0bcd\u0b9f\u0bc8",
+     "s": 2.667,
+     "e": 3.097
+    },
+    {
+     "w": "\u0bae\u0bc1\u0bb4\u0bc1\u0b95\u0bcd\u0b95",
+     "s": 3.097,
+     "e": 3.528
     },
     {
      "w": "ink",
-     "s": 3.49,
-     "e": 3.54
+     "s": 3.528,
+     "e": 3.958
     },
     {
-     "w": "தெறிக்கும்.",
-     "s": 3.49,
-     "e": 4.16
+     "w": "\u0ba4\u0bc6\u0bb1\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
+     "s": 3.958,
+     "e": 4.646
     }
    ]
   },
   {
-   "text": "உள்ள சின்ன சின்ன கண்ணாடி குப்பிகள்ல, அழியாத ink இருக்கு.",
-   "start": 4.672,
+   "text": "\u0b89\u0bb3\u0bcd\u0bb3 \u0b9a\u0bbf\u0ba9\u0bcd\u0ba9 \u0b9a\u0bbf\u0ba9\u0bcd\u0ba9 \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf \u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0b95\u0bb3\u0bcd\u0bb2, \u0b85\u0bb4\u0bbf\u0baf\u0bbe\u0ba4 ink \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1.",
+   "start": 5.146,
    "vo": 3.347,
    "dur": 3.597,
    "words": [
     {
-     "w": "உள்ள",
+     "w": "\u0b89\u0bb3\u0bcd\u0bb3",
      "s": 0.0,
      "e": 0.28
     },
     {
-     "w": "சின்ன",
+     "w": "\u0b9a\u0bbf\u0ba9\u0bcd\u0ba9",
      "s": 0.36,
      "e": 0.598
     },
     {
-     "w": "சின்ன",
+     "w": "\u0b9a\u0bbf\u0ba9\u0bcd\u0ba9",
      "s": 0.598,
      "e": 0.93
     },
     {
-     "w": "கண்ணாடி",
+     "w": "\u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf",
      "s": 1.0,
      "e": 1.5
     },
     {
-     "w": "குப்பிகள்ல,",
+     "w": "\u0b95\u0bc1\u0baa\u0bcd\u0baa\u0bbf\u0b95\u0bb3\u0bcd\u0bb2,",
      "s": 1.56,
      "e": 2.02
     },
     {
-     "w": "அழியாத",
+     "w": "\u0b85\u0bb4\u0bbf\u0baf\u0bbe\u0ba4",
      "s": 2.25,
      "e": 2.76
     },
@@ -102,30 +102,30 @@
      "e": 2.876
     },
     {
-     "w": "இருக்கு.",
+     "w": "\u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1.",
      "s": 2.876,
      "e": 3.34
     }
    ]
   },
   {
-   "text": "Pin-ஐ வலுக்கட்டாயமா இழுத்தா, tag தானே அந்த கண்ணாடியை உடைச்சிடும். சட்டை வீணாயிடும், அதனால திருடியும் பயனில்ல.",
-   "start": 8.269,
+   "text": "Pin-\u0b90 \u0bb5\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0b9f\u0bcd\u0b9f\u0bbe\u0baf\u0bae\u0bbe \u0b87\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bbe, tag \u0ba4\u0bbe\u0ba9\u0bc7 \u0b85\u0ba8\u0bcd\u0ba4 \u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf\u0baf\u0bc8 \u0b89\u0b9f\u0bc8\u0b9a\u0bcd\u0b9a\u0bbf\u0b9f\u0bc1\u0bae\u0bcd. \u0b9a\u0b9f\u0bcd\u0b9f\u0bc8 \u0bb5\u0bc0\u0ba3\u0bbe\u0baf\u0bbf\u0b9f\u0bc1\u0bae\u0bcd, \u0b85\u0ba4\u0ba9\u0bbe\u0bb2 \u0ba4\u0bbf\u0bb0\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bcd \u0baa\u0baf\u0ba9\u0bbf\u0bb2\u0bcd\u0bb2.",
+   "start": 8.743,
    "vo": 7.267,
    "dur": 7.517,
    "words": [
     {
-     "w": "Pin-ஐ",
+     "w": "Pin-\u0b90",
      "s": 0.0,
      "e": 0.277
     },
     {
-     "w": "வலுக்கட்டாயமா",
+     "w": "\u0bb5\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0b9f\u0bcd\u0b9f\u0bbe\u0baf\u0bae\u0bbe",
      "s": 0.277,
      "e": 1.36
     },
     {
-     "w": "இழுத்தா,",
+     "w": "\u0b87\u0bb4\u0bc1\u0ba4\u0bcd\u0ba4\u0bbe,",
      "s": 1.36,
      "e": 1.97
     },
@@ -135,55 +135,55 @@
      "e": 2.21
     },
     {
-     "w": "தானே",
+     "w": "\u0ba4\u0bbe\u0ba9\u0bc7",
      "s": 2.25,
      "e": 2.579
     },
     {
-     "w": "அந்த",
+     "w": "\u0b85\u0ba8\u0bcd\u0ba4",
      "s": 2.579,
      "e": 2.855
     },
     {
-     "w": "கண்ணாடியை",
+     "w": "\u0b95\u0ba3\u0bcd\u0ba3\u0bbe\u0b9f\u0bbf\u0baf\u0bc8",
      "s": 2.855,
      "e": 3.439
     },
     {
-     "w": "உடைச்சிடும்.",
+     "w": "\u0b89\u0b9f\u0bc8\u0b9a\u0bcd\u0b9a\u0bbf\u0b9f\u0bc1\u0bae\u0bcd.",
      "s": 3.439,
      "e": 4.09
     },
     {
-     "w": "சட்டை",
+     "w": "\u0b9a\u0b9f\u0bcd\u0b9f\u0bc8",
      "s": 4.36,
      "e": 4.55
     },
     {
-     "w": "வீணாயிடும்,",
+     "w": "\u0bb5\u0bc0\u0ba3\u0bbe\u0baf\u0bbf\u0b9f\u0bc1\u0bae\u0bcd,",
      "s": 4.68,
      "e": 5.25
     },
     {
-     "w": "அதனால",
+     "w": "\u0b85\u0ba4\u0ba9\u0bbe\u0bb2",
      "s": 5.58,
      "e": 6.19
     },
     {
-     "w": "திருடியும்",
+     "w": "\u0ba4\u0bbf\u0bb0\u0bc1\u0b9f\u0bbf\u0baf\u0bc1\u0bae\u0bcd",
      "s": 6.29,
      "e": 6.656
     },
     {
-     "w": "பயனில்ல.",
+     "w": "\u0baa\u0baf\u0ba9\u0bbf\u0bb2\u0bcd\u0bb2.",
      "s": 6.656,
      "e": 7.26
     }
    ]
   },
   {
-   "text": "Billing counter-ல, ஒரு strong magnet உள்ள இருக்கிற ரகசிய lock-ஐ திறக்குது. Pin அப்படியே வெளிய வந்துடும்.",
-   "start": 15.786,
+   "text": "Billing counter-\u0bb2, \u0b92\u0bb0\u0bc1 strong magnet \u0b89\u0bb3\u0bcd\u0bb3 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0bb1 \u0bb0\u0b95\u0b9a\u0bbf\u0baf lock-\u0b90 \u0ba4\u0bbf\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bc1. Pin \u0b85\u0baa\u0bcd\u0baa\u0b9f\u0bbf\u0baf\u0bc7 \u0bb5\u0bc6\u0bb3\u0bbf\u0baf \u0bb5\u0ba8\u0bcd\u0ba4\u0bc1\u0b9f\u0bc1\u0bae\u0bcd.",
+   "start": 16.26,
    "vo": 6.262,
    "dur": 6.512,
    "words": [
@@ -193,12 +193,12 @@
      "e": 0.356
     },
     {
-     "w": "counter-ல,",
+     "w": "counter-\u0bb2,",
      "s": 0.356,
      "e": 0.98
     },
     {
-     "w": "ஒரு",
+     "w": "\u0b92\u0bb0\u0bc1",
      "s": 1.23,
      "e": 1.49
     },
@@ -213,27 +213,27 @@
      "e": 1.913
     },
     {
-     "w": "உள்ள",
+     "w": "\u0b89\u0bb3\u0bcd\u0bb3",
      "s": 1.913,
      "e": 2.254
     },
     {
-     "w": "இருக்கிற",
+     "w": "\u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0bb1",
      "s": 2.254,
      "e": 2.868
     },
     {
-     "w": "ரகசிய",
+     "w": "\u0bb0\u0b95\u0b9a\u0bbf\u0baf",
      "s": 2.868,
      "e": 3.414
     },
     {
-     "w": "lock-ஐ",
+     "w": "lock-\u0b90",
      "s": 3.414,
      "e": 3.687
     },
     {
-     "w": "திறக்குது.",
+     "w": "\u0ba4\u0bbf\u0bb1\u0b95\u0bcd\u0b95\u0bc1\u0ba4\u0bc1.",
      "s": 3.687,
      "e": 4.37
     },
@@ -243,123 +243,123 @@
      "e": 5.2
     },
     {
-     "w": "அப்படியே",
+     "w": "\u0b85\u0baa\u0bcd\u0baa\u0b9f\u0bbf\u0baf\u0bc7",
      "s": 5.26,
      "e": 5.34
     },
     {
-     "w": "வெளிய",
+     "w": "\u0bb5\u0bc6\u0bb3\u0bbf\u0baf",
      "s": 5.55,
      "e": 5.79
     },
     {
-     "w": "வந்துடும்.",
+     "w": "\u0bb5\u0ba8\u0bcd\u0ba4\u0bc1\u0b9f\u0bc1\u0bae\u0bcd.",
      "s": 5.79,
      "e": 6.25
     }
    ]
   },
   {
-   "text": "ஆனா நிறைய tag-ல இன்னொரு பாகமும் மறைஞ்சிருக்கு. அது வாசல்ல இருக்கிற gate-கூட பேசும்.",
-   "start": 22.298,
+   "text": "\u0b86\u0ba9\u0bbe \u0ba8\u0bbf\u0bb1\u0bc8\u0baf tag-\u0bb2 \u0b87\u0ba9\u0bcd\u0ba9\u0bca\u0bb0\u0bc1 \u0baa\u0bbe\u0b95\u0bae\u0bc1\u0bae\u0bcd \u0bae\u0bb1\u0bc8\u0b9e\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1. \u0b85\u0ba4\u0bc1 \u0bb5\u0bbe\u0b9a\u0bb2\u0bcd\u0bb2 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0bb1 gate-\u0b95\u0bc2\u0b9f \u0baa\u0bc7\u0b9a\u0bc1\u0bae\u0bcd.",
+   "start": 22.772,
    "vo": 5.771,
    "dur": 6.021,
    "words": [
     {
-     "w": "ஆனா",
+     "w": "\u0b86\u0ba9\u0bbe",
      "s": 0.0,
      "e": 0.32
     },
     {
-     "w": "நிறைய",
+     "w": "\u0ba8\u0bbf\u0bb1\u0bc8\u0baf",
      "s": 0.32,
      "e": 0.774
     },
     {
-     "w": "tag-ல",
+     "w": "tag-\u0bb2",
      "s": 0.774,
      "e": 1.041
     },
     {
-     "w": "இன்னொரு",
+     "w": "\u0b87\u0ba9\u0bcd\u0ba9\u0bca\u0bb0\u0bc1",
      "s": 1.041,
      "e": 1.508
     },
     {
-     "w": "பாகமும்",
+     "w": "\u0baa\u0bbe\u0b95\u0bae\u0bc1\u0bae\u0bcd",
      "s": 1.508,
      "e": 2.029
     },
     {
-     "w": "மறைஞ்சிருக்கு.",
+     "w": "\u0bae\u0bb1\u0bc8\u0b9e\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1.",
      "s": 2.029,
      "e": 2.95
     },
     {
-     "w": "அது",
+     "w": "\u0b85\u0ba4\u0bc1",
      "s": 3.49,
      "e": 3.738
     },
     {
-     "w": "வாசல்ல",
+     "w": "\u0bb5\u0bbe\u0b9a\u0bb2\u0bcd\u0bb2",
      "s": 3.738,
      "e": 4.223
     },
     {
-     "w": "இருக்கிற",
+     "w": "\u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0bb1",
      "s": 4.223,
      "e": 4.781
     },
     {
-     "w": "gate-கூட",
+     "w": "gate-\u0b95\u0bc2\u0b9f",
      "s": 4.781,
      "e": 5.46
     },
     {
-     "w": "பேசும்.",
+     "w": "\u0baa\u0bc7\u0b9a\u0bc1\u0bae\u0bcd.",
      "s": 5.52,
      "e": 5.75
     }
    ]
   },
   {
-   "text": "நீங்க பணம் கட்டலைன்னு கதவுக்கு எப்படித் தெரியும்? அது Part 2-ல.",
-   "start": 28.319,
+   "text": "\u0ba8\u0bc0\u0b99\u0bcd\u0b95 \u0baa\u0ba3\u0bae\u0bcd \u0b95\u0b9f\u0bcd\u0b9f\u0bb2\u0bc8\u0ba9\u0bcd\u0ba9\u0bc1 \u0b95\u0ba4\u0bb5\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b8e\u0baa\u0bcd\u0baa\u0b9f\u0bbf\u0ba4\u0bcd \u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bcd? \u0b85\u0ba4\u0bc1 Part 2-\u0bb2.",
+   "start": 28.793,
    "vo": 4.159,
    "dur": 5.609,
    "words": [
     {
-     "w": "நீங்க",
+     "w": "\u0ba8\u0bc0\u0b99\u0bcd\u0b95",
      "s": 0.0,
      "e": 0.26
     },
     {
-     "w": "பணம்",
+     "w": "\u0baa\u0ba3\u0bae\u0bcd",
      "s": 0.41,
      "e": 0.753
     },
     {
-     "w": "கட்டலைன்னு",
+     "w": "\u0b95\u0b9f\u0bcd\u0b9f\u0bb2\u0bc8\u0ba9\u0bcd\u0ba9\u0bc1",
      "s": 0.753,
      "e": 1.24
     },
     {
-     "w": "கதவுக்கு",
+     "w": "\u0b95\u0ba4\u0bb5\u0bc1\u0b95\u0bcd\u0b95\u0bc1",
      "s": 1.36,
      "e": 2.134
     },
     {
-     "w": "எப்படித்",
+     "w": "\u0b8e\u0baa\u0bcd\u0baa\u0b9f\u0bbf\u0ba4\u0bcd",
      "s": 2.134,
      "e": 2.35
     },
     {
-     "w": "தெரியும்?",
+     "w": "\u0ba4\u0bc6\u0bb0\u0bbf\u0baf\u0bc1\u0bae\u0bcd?",
      "s": 2.97,
      "e": 3.25
     },
     {
-     "w": "அது",
+     "w": "\u0b85\u0ba4\u0bc1",
      "s": 3.45,
      "e": 3.66
     },
@@ -369,7 +369,7 @@
      "e": 3.95
     },
     {
-     "w": "2-ல.",
+     "w": "2-\u0bb2.",
      "s": 3.9,
      "e": 4.14
     }
