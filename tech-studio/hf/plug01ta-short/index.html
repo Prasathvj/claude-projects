@@ -1,0 +1,245 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Pop';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/catamaran-tamil-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900;unicode-range:U+0000-0B7F,U+0C00-FFFF}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07080a}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 46%,#2a2f38 0%,#171a20 52%,#07080a 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.62) 100%);pointer-events:none}
+#stage{position:absolute;inset:0;transform-origin:540px 900px}
+svg{position:absolute;left:0;top:0}
+#head{position:absolute;left:50%;width:max-content;margin-left:0;translate:-50% 0;white-space:nowrap;transform-origin:50% 50%;top:215px;text-align:center;font:900 80px 'Cat';color:#fff;letter-spacing:1px;text-shadow:0 0 14px rgba(0,0,0,.95),0 6px 24px rgba(0,0,0,.8)}
+#head b{color:#FBBF24}
+#cap{position:absolute;left:40px;right:40px;top:1500px;text-align:center;font:900 80px 'Cat';color:#fff;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.75)}
+#cap span{display:inline-block;padding:0 14px;border-radius:16px;margin:0 2px}
+#cap span.on{background:#F87736;color:#fff;text-shadow:none}
+#tag{position:absolute;left:56px;top:1760px;font:900 24px 'Pop';letter-spacing:3px;color:rgba(196,202,210,.45)}
+</style></head><body><div id="bg"></div><div id="stage"><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="vig"></div><div id="head"></div><div id="cap"></div><div id="tag"></div>
+<script>
+const CFG={"timeline": "plug01ta-short", "plug": "in", "pair": ["in"], "appliance": "iron", "scene6": "thick", "cues": {"first": [0, 4, 0], "purpose": [0, 6, 0], "us": [1, 2, 0], "uk": [1, 2, 0], "ground": [1, 7, 0], "longer": [1, 12, 0], "thicker": [1, 13, 0], "gconn": [2, 5, 0], "power": [2, 7, 0.45], "pull": [2, 8, 0], "last": [2, 9, 0], "why": [3, 0, 0], "loose": [3, 6, 0], "touches": [3, 9, 0], "whole": [3, 12, 0], "live": [3, 13, 0], "drains": [4, 3, 0], "you": [4, 7, 0], "trips": [4, 13, 0], "fuse": [4, 16, 0], "blows": [4, 17, 0], "thick": [5, 1, 0], "s6a": [5, 6, 0], "opens": [6, 0, 9], "mm": [6, 1, 0], "between": [6, 4, 0], "wall": [6, 8, 0]}, "capFont": "'Cat'", "headFont": "'Cat'", "coverFont": "Cat", "capWords": 2, "capChars": 99, "capSize": 80, "cover": "வேணும்னே செஞ்சது", "texts": {"h1": ["வேணும்னே ", "செஞ்சது"], "first": "1st", "h2": ["EARTH PIN = ", "நீளம் + தடிமன்"], "pairA": "3-PIN PLUG", "pairB": "", "longer": "நீளம்", "thickL": "தடிமன்", "h3": ["முதல்ல உள்ள, ", "கடைசியா வெளிய"], "lampG": "EARTH", "lampP": "CURRENT", "firstIn": "1st IN", "lastOut": "LAST OUT", "h4": ["ஏன் ", "தெரியுமா?"], "fault": "FAULT", "live": "BODY-ல CURRENT", "h5": ["EARTH ", "காப்பாத்தும்"], "safe": "SAFE", "breaker": "MCB", "on": "ON", "off": "OFF", "fuse": "FUSE", "blown": "BLOWN", "orw": "OR", "earth": "EARTH", "h6": ["தப்பான ஓட்டையில ", "போகாது"], "thick": "தடிமன்", "wrong": "தப்பான ஓட்டை", "h7": ["கொஞ்சம் ", "extra metal"], "mm": "extra metal", "illus": "ILLUSTRATION"}}, CUE={"first": 1.314, "purpose": 2.39, "us": 4.623, "uk": 4.623, "ground": 7.063, "longer": 8.603, "thicker": 9.187, "gconn": 13.423, "power": 13.873, "pull": 14.393, "last": 15.203, "why": 16.32, "loose": 19.78, "touches": 21.374, "whole": 22.011, "live": 22.51, "drains": 24.393, "you": 25.723, "trips": 28.071, "fuse": 29.477, "blows": 29.793, "thick": 30.481, "s6a": 32.471, "opens": 43.769, "mm": 35.339, "between": 36.489, "wall": 37.817}, BS=[0.25, 3.963, 10.593, 16.32, 22.983, 30.201, 34.759], END=[3.713, 10.343, 16.071, 22.733, 29.952, 34.509, 39.288], CH=[{"t0": 0.21, "t1": 0.59, "w": [{"w": "இந்த", "s": 0.25, "e": 0.55}, {"w": "pin", "s": 0.62, "e": 0.67}]}, {"t0": 0.58, "t1": 1.284, "w": [{"w": "தான்", "s": 0.62, "e": 0.896}, {"w": "முதல்ல", "s": 0.896, "e": 1.314}]}, {"t0": 1.274, "t1": 2.36, "w": [{"w": "உள்ள", "s": 1.314, "e": 1.613}, {"w": "போகும்.", "s": 1.613, "e": 2.02}]}, {"t0": 2.35, "t1": 3.032, "w": [{"w": "வேணும்னே", "s": 2.39, "e": 2.761}, {"w": "அப்படி", "s": 2.761, "e": 3.062}]}, {"t0": 3.022, "t1": 3.933, "w": [{"w": "செஞ்சிருக்காங்க.", "s": 3.062, "e": 3.7}]}, {"t0": 3.923, "t1": 4.593, "w": [{"w": "நம்ம", "s": 3.963, "e": 4.383}, {"w": "வீட்டு", "s": 4.443, "e": 4.523}]}, {"t0": 4.583, "t1": 5.149, "w": [{"w": "3-pin", "s": 4.623, "e": 4.793}, {"w": "plug-ஐ", "s": 4.863, "e": 5.179}]}, {"t0": 5.139, "t1": 6.023, "w": [{"w": "பாருங்க.", "s": 5.179, "e": 5.693}]}, {"t0": 6.013, "t1": 7.033, "w": [{"w": "மேல", "s": 6.053, "e": 6.387}, {"w": "இருக்கிற", "s": 6.387, "e": 7.003}]}, {"t0": 7.023, "t1": 7.593, "w": [{"w": "earth", "s": 7.063, "e": 7.113}, {"w": "pin,", "s": 7.153, "e": 7.363}]}, {"t0": 7.583, "t1": 8.353, "w": [{"w": "மத்த", "s": 7.623, "e": 7.773}, {"w": "ரெண்டையும்", "s": 7.923, "e": 8.383}]}, {"t0": 8.343, "t1": 9.157, "w": [{"w": "விட", "s": 8.383, "e": 8.603}, {"w": "நீளமாவும்", "s": 8.603, "e": 9.187}]}, {"t0": 9.147, "t1": 10.563, "w": [{"w": "தடிமனாவும்", "s": 9.187, "e": 9.837}, {"w": "இருக்கும்.", "s": 9.837, "e": 10.333}]}, {"t0": 10.553, "t1": 11.713, "w": [{"w": "Plug", "s": 10.593, "e": 10.823}, {"w": "போடும்போது,", "s": 10.913, "e": 11.533}]}, {"t0": 11.703, "t1": 12.536, "w": [{"w": "current", "s": 11.743, "e": 11.978}, {"w": "வர்றதுக்கு", "s": 11.978, "e": 12.566}]}, {"t0": 12.526, "t1": 13.393, "w": [{"w": "முன்னாடியே", "s": 12.566, "e": 13.353}, {"w": "earth", "s": 13.423, "e": 13.473}]}, {"t0": 13.383, "t1": 14.363, "w": [{"w": "connect", "s": 13.423, "e": 13.473}, {"w": "ஆகிடும்.", "s": 13.423, "e": 14.013}]}, {"t0": 14.353, "t1": 15.173, "w": [{"w": "எடுக்கும்போது,", "s": 14.393, "e": 15.093}]}, {"t0": 15.163, "t1": 15.723, "w": [{"w": "கடைசியா", "s": 15.203, "e": 15.563}, {"w": "தான்", "s": 15.563, "e": 15.753}]}, {"t0": 15.713, "t1": 16.29, "w": [{"w": "விடும்.", "s": 15.753, "e": 16.053}]}, {"t0": 16.28, "t1": 17.32, "w": [{"w": "ஏன்", "s": 16.32, "e": 16.477}, {"w": "தெரியுமா?", "s": 16.477, "e": 16.99}]}, {"t0": 17.31, "t1": 18.89, "w": [{"w": "Iron", "s": 17.35, "e": 17.96}, {"w": "box-க்குள்ள", "s": 18.02, "e": 18.85}]}, {"t0": 18.88, "t1": 19.75, "w": [{"w": "ஒரு", "s": 18.92, "e": 19.38}, {"w": "wire", "s": 19.48, "e": 19.7}]}, {"t0": 19.74, "t1": 20.94, "w": [{"w": "கழண்டு,", "s": 19.78, "e": 20.75}]}, {"t0": 20.93, "t1": 21.344, "w": [{"w": "metal", "s": 20.97, "e": 21.131}, {"w": "body-ல", "s": 21.131, "e": 21.374}]}, {"t0": 21.334, "t1": 21.618, "w": [{"w": "பட்டா,", "s": 21.374, "e": 21.648}]}, {"t0": 21.608, "t1": 21.981, "w": [{"w": "அந்த", "s": 21.648, "e": 21.85}, {"w": "body", "s": 21.85, "e": 22.011}]}, {"t0": 21.971, "t1": 22.48, "w": [{"w": "முழுசும்", "s": 22.011, "e": 22.45}, {"w": "current", "s": 22.51, "e": 22.56}]}, {"t0": 22.47, "t1": 22.953, "w": [{"w": "பாயும்.", "s": 22.51, "e": 22.73}]}, {"t0": 22.943, "t1": 24.073, "w": [{"w": "Earth", "s": 22.983, "e": 23.223}, {"w": "இருந்தா,", "s": 23.323, "e": 23.893}]}, {"t0": 24.063, "t1": 24.585, "w": [{"w": "அந்த", "s": 24.103, "e": 24.323}, {"w": "current", "s": 24.393, "e": 24.615}]}, {"t0": 24.575, "t1": 25.267, "w": [{"w": "உங்க", "s": 24.615, "e": 24.899}, {"w": "உடம்பு", "s": 24.899, "e": 25.297}]}, {"t0": 25.257, "t1": 26.383, "w": [{"w": "வழியா", "s": 25.297, "e": 25.663}, {"w": "போகாம,", "s": 25.723, "e": 26.173}]}, {"t0": 26.373, "t1": 26.613, "w": [{"w": "earth", "s": 26.413, "e": 26.583}, {"w": "wire", "s": 26.643, "e": 26.693}]}, {"t0": 26.603, "t1": 27.843, "w": [{"w": "வழியா", "s": 26.643, "e": 27.084}, {"w": "ஓடிடும்.", "s": 27.084, "e": 27.503}]}, {"t0": 27.833, "t1": 28.239, "w": [{"w": "MCB", "s": 27.873, "e": 28.071}, {"w": "trip", "s": 28.071, "e": 28.269}]}, {"t0": 28.229, "t1": 29.133, "w": [{"w": "ஆகும்,", "s": 28.269, "e": 28.863}]}, {"t0": 29.123, "t1": 29.763, "w": [{"w": "இல்லன்னா", "s": 29.163, "e": 29.477}, {"w": "fuse", "s": 29.477, "e": 29.723}]}, {"t0": 29.753, "t1": 30.171, "w": [{"w": "போயிடும்.", "s": 29.793, "e": 29.933}]}, {"t0": 30.161, "t1": 30.679, "w": [{"w": "அது", "s": 30.201, "e": 30.401}, {"w": "தடிமனா", "s": 30.481, "e": 30.709}]}, {"t0": 30.669, "t1": 31.434, "w": [{"w": "இருக்கிறதுக்கும்", "s": 30.709, "e": 31.305}, {"w": "ஒரு", "s": 31.305, "e": 31.464}]}, {"t0": 31.424, "t1": 32.441, "w": [{"w": "காரணம்", "s": 31.464, "e": 31.773}, {"w": "இருக்கு:", "s": 31.773, "e": 32.091}]}, {"t0": 32.431, "t1": 33.366, "w": [{"w": "தப்பான", "s": 32.471, "e": 32.561}, {"w": "ஓட்டைக்குள்ள", "s": 32.721, "e": 33.396}]}, {"t0": 33.356, "t1": 33.998, "w": [{"w": "அதைப்", "s": 33.396, "e": 33.611}, {"w": "போடவே", "s": 33.731, "e": 34.028}]}, {"t0": 33.988, "t1": 34.739, "w": [{"w": "முடியாது.", "s": 34.028, "e": 34.491}]}, {"t0": 34.729, "t1": 35.309, "w": [{"w": "கொஞ்சம்", "s": 34.769, "e": 35.249}, {"w": "extra", "s": 35.339, "e": 35.389}]}, {"t0": 35.299, "t1": 36.459, "w": [{"w": "metal", "s": 35.339, "e": 35.759}, {"w": "தான்.", "s": 35.759, "e": 36.099}]}, {"t0": 36.449, "t1": 37.059, "w": [{"w": "ஆனா", "s": 36.489, "e": 36.869}, {"w": "அது", "s": 37.089, "e": 37.139}]}, {"t0": 37.049, "t1": 37.787, "w": [{"w": "தான்", "s": 37.089, "e": 37.139}, {"w": "உங்களுக்கும்", "s": 37.089, "e": 37.817}]}, {"t0": 37.777, "t1": 38.799, "w": [{"w": "சுவருக்கும்", "s": 37.817, "e": 38.379}, {"w": "நடுவுல", "s": 38.379, "e": 38.829}]}, {"t0": 38.789, "t1": 40.279, "w": [{"w": "நிக்குது.", "s": 38.829, "e": 39.279}]}], IC={"hand-palm-fill": "<path fill=\"currentColor\" d=\"M216 104v48a88 88 0 0 1-176 0V64a16 16 0 0 1 32 0v56a8 8 0 0 0 16 0V32a16 16 0 0 1 32 0v80a8 8 0 0 0 16 0V48a16 16 0 0 1 32 0v80.67A48.08 48.08 0 0 0 128 176a8 8 0 0 0 16 0a32 32 0 0 1 32-32a8 8 0 0 0 8-8v-32a16 16 0 0 1 32 0\"/>", "lightning-fill": "<path fill=\"currentColor\" d=\"m213.85 125.46l-112 120a8 8 0 0 1-13.69-7l14.66-73.33l-57.63-21.64a8 8 0 0 1-3-13l112-120a8 8 0 0 1 13.69 7l-14.7 73.41l57.63 21.61a8 8 0 0 1 3 12.95Z\"/>", "lock-simple-fill": "<path fill=\"currentColor\" d=\"M208 80h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Z\"/>", "lock-simple-open-fill": "<path fill=\"currentColor\" d=\"M224 96v112a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16V96a16 16 0 0 1 16-16h32V56a48.05 48.05 0 0 1 48-48c23.2 0 43.32 16.15 47.84 38.41a8 8 0 0 1-15.68 3.18C157.2 35 143.37 24 128 24a32 32 0 0 0-32 32v24h112a16 16 0 0 1 16 16\"/>", "check-circle-fill": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m45.66 85.66l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32\"/>", "x-circle-fill": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m37.66 130.34a8 8 0 0 1-11.32 11.32L128 139.31l-26.34 26.35a8 8 0 0 1-11.32-11.32L116.69 128l-26.35-26.34a8 8 0 0 1 11.32-11.32L128 116.69l26.34-26.35a8 8 0 0 1 11.32 11.32L139.31 128Z\"/>"}, DUR=40.29, TX=CFG.texts;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=u=>1-Math.pow(1-cl(u),3), eio=u=>{u=cl(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+const back=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const P=(t,t0,d=.3)=>cl((t-t0)/d);
+// piecewise keyframes [[t,v],...] with ease-in-out
+function KF(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return lerp(k[i-1][1],k[i][1],eio((t-k[i-1][0])/(k[i][0]-k[i-1][0])));return k[k.length-1][1]}
+const icon=(n,x,y,sz,fill,extra='')=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/256})" fill="${fill}" ${extra}>${IC[n].replace(/currentColor/g,fill)}</g>`;
+const GRN='#22C55E', ORG='#F87736', RED='#EF4444', YEL='#FBBF24', MUT='#9AA3AF', CARD='#23262C', EDGE='#33373F';
+const DEFS=`<defs>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8A6A2A"/><stop offset=".45" stop-color="#F2D488"/><stop offset="1" stop-color="#A9843A"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#6F767F"/><stop offset=".45" stop-color="#ECEFF2"/><stop offset="1" stop-color="#8F969E"/></linearGradient>
+<linearGradient id="plas" x1="0" x2="1"><stop offset="0" stop-color="#BDB9B1"/><stop offset=".35" stop-color="#F6F4F0"/><stop offset="1" stop-color="#C9C5BD"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#CFCBC3"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D5DAE0"/><stop offset=".5" stop-color="#9AA2AC"/><stop offset="1" stop-color="#6B727C"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".55"/></filter>
+<pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#DAD6CE"/><line x1="0" y1="0" x2="0" y2="14" stroke="#B9B4AA" stroke-width="5"/></pattern>
+</defs>`;
+
+// ---------------------------------------------------------------- plug + socket geometry
+const PINS={uk:{ln:{dx:92,w:30,len:170,sleeve:62},e:{w:36,len:220},mat:'brass'},
+            us:{ln:{dx:70,w:40,len:165,hole:1},e:{w:30,len:210,round:1},mat:'steel'},
+            in:{ln:{dx:90,w:28,len:170,round:1},e:{w:50,len:215,round:1},mat:'brass'}};
+const extra=st=>PINS[st].e.len-PINS[st].ln.len;
+function pin(x,y,w,len,mat,o={}){let s=`<rect x="${x-w/2}" y="${y}" width="${w}" height="${len}" rx="${o.round?w/2:4}" fill="url(#${mat})" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`;
+  if(o.sleeve)s+=`<rect x="${x-w/2-1}" y="${y}" width="${w+2}" height="${o.sleeve}" rx="3" fill="#1C1D20"/>`;
+  if(o.hole)s+=`<circle cx="${x}" cy="${y+len-40}" r="${w*.18}" fill="#2a2f38"/>`;
+  if(o.glow>0)s+=`<rect x="${x-w/2-10}" y="${y+len*.3}" width="${w+20}" height="${len*.75}" rx="${w/2}" fill="${o.col}" opacity="${o.glow*.85}" filter="url(#glow)"/><rect x="${x-w/2}" y="${y+len*.55}" width="${w}" height="${len*.45}" rx="${o.round?w/2:4}" fill="${o.col}" opacity="${o.glow*.55}"/>`;
+  return s}
+// plug with its pin roots (body bottom) at (cx, by), scale s; g/p = ground/power glow 0..1
+function plug(cx,by,s,st,g=0,p=0,cord=true){const Q=PINS[st];let o=`<g transform="translate(${cx},${by}) scale(${s})" filter="url(#sh)">`;
+  if(cord)o+=`<path d="M0 -250 C0 -420 30 -520 20 -900" stroke="#C9C5BD" stroke-width="64" fill="none"/><path d="M0 -250 C0 -420 30 -520 20 -900" stroke="#E9E6E0" stroke-width="30" fill="none" opacity=".6"/>`;
+  o+=`<path d="M-170 0 L-170 -170 Q-170 -250 -90 -250 L90 -250 Q170 -250 170 -170 L170 0 Z" fill="url(#plas)" stroke="#8E8A83" stroke-width="3"/>`;
+  for(let k=-2;k<=2;k++)o+=`<rect x="${k*34-4}" y="-215" width="8" height="70" rx="4" fill="#BDB9B1"/>`;
+  for(const sg of [-1,1])o+=pin(sg*Q.ln.dx,0,Q.ln.w,Q.ln.len,Q.mat,{sleeve:Q.ln.sleeve,hole:Q.ln.hole,round:Q.ln.round,glow:p,col:ORG});
+  o+=pin(0,0,Q.e.w,Q.e.len,Q.mat,{round:Q.e.round,glow:g,col:GRN});
+  return o+'</g>'}
+// socket cut-away: plate top at ys; contacts start at Yc = ys + 110 s. shutter: 0 closed .. 1 open (or null = none)
+const YC=(ys,s)=>ys+110*s;
+function socket(cx,ys,s,st,g=0,p=0,shutter=null,wireOn=1){const Q=PINS[st];let o=`<g transform="translate(${cx},${ys}) scale(${s})">`;
+  o+=`<rect x="-330" y="50" width="660" height="210" rx="10" fill="#101215" stroke="${EDGE}" stroke-width="3" stroke-dasharray="14 10"/>`;
+  const wires=[[-Q.ln.dx,'#8B4513',p],[0,GRN,g],[Q.ln.dx,'#2563EB',p]];
+  for(const [x,c,on] of wires){o+=`<path d="M${x} 230 L${x} 262" stroke="${c}" stroke-width="22"/>`;
+    if(on>0&&wireOn)o+=`<path d="M${x} 170 L${x} 262" stroke="${x==0?GRN:ORG}" stroke-width="30" opacity="${on*.7}" filter="url(#glow2)"/>`}
+  o+=`<path d="M0 240 L0 262" stroke="${YEL}" stroke-width="22" stroke-dasharray="10 12"/>`;
+  for(const [x,w,on,col] of [[-Q.ln.dx,Q.ln.w,p,ORG],[0,Q.e.w,g,GRN],[Q.ln.dx,Q.ln.w,p,ORG]]){
+    for(const sg of [-1,1]){const xx=x+sg*(w/2+6);
+      o+=`<path d="M${xx+sg*14} 108 Q${xx-sg*2} 150 ${xx+sg*12} 232" stroke="url(#brass)" stroke-width="12" fill="none" stroke-linecap="round"/>`}
+    if(on>0)o+=`<ellipse cx="${x}" cy="165" rx="${w/2+34}" ry="70" fill="${col}" opacity="${on*.55}" filter="url(#glow)"/>`}
+  o+=`<rect x="-330" y="0" width="660" height="50" fill="url(#hatch)" stroke="#8E8A83" stroke-width="3"/>`;
+  for(const [x,w] of [[-Q.ln.dx,Q.ln.w],[0,Q.e.w],[Q.ln.dx,Q.ln.w]])o+=`<rect x="${x-w/2-6}" y="-1" width="${w+12}" height="52" fill="#101215"/>`;
+  if(shutter!==null)for(const sg of [-1,1]){const x=sg*Q.ln.dx+sg*shutter*(Q.ln.w+26);
+    o+=`<rect x="${x-Q.ln.w/2-16}" y="56" width="${Q.ln.w+32}" height="20" rx="4" fill="#5C6BC0" stroke="#C5CAE9" stroke-width="2"/>`}
+  return o+'</g>'}
+// whole assembly: ins = earth-tip depth past the contact line (px, unscaled). Returns svg.
+function assembly(cx,ys,s,st,ins,shutter=null){const Q=PINS[st],dl=extra(st);
+  const g=cl(ins/8),p=cl((ins-dl)/8),by=YC(ys,s)+ins*s-Q.e.len*s;
+  return socket(cx,ys,s,st,g,p,shutter)+plug(cx,by,s,st,g,p)}
+const MC=document.createElement('canvas').getContext('2d');
+const chip=(x,y,txt,bg,fg,sz=40,a=1,sc=1)=>{MC.font=`900 ${sz}px Cat`;const w=MC.measureText(txt).width+48;return `<g transform="translate(${x},${y}) scale(${sc})" opacity="${a}"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="${sz*.4}" fill="${bg}"/><text x="0" y="${sz*.36}" text-anchor="middle" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fg}">${txt}</text></g>`};
+const txt=(x,y,t,sz,fill,a=1,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fill}" opacity="${a}">${t}</text>`;
+function spark(x,y,r,a,col=YEL){if(a<=0)return '';let o=`<g opacity="${a}"><circle cx="${x}" cy="${y}" r="${r*.5}" fill="${col}" filter="url(#glow)"/>`;
+  for(let k=0;k<8;k++){const an=k*Math.PI/4+.3;o+=`<line x1="${x+Math.cos(an)*r*.35}" y1="${y+Math.sin(an)*r*.35}" x2="${x+Math.cos(an)*r}" y2="${y+Math.sin(an)*r}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`}
+  return o+'</g>'}
+
+// ---------------------------------------------------------------- appliances (contact point = where the loose wire touches the case)
+function toaster(cx,cy,s,o){let r=`<g transform="translate(${cx},${cy}) scale(${s})" filter="url(#sh)">`;
+  const live=o.live||0,pulse=live*(.6+.4*Math.sin(o.t*22));
+  r+=`<rect x="-330" y="215" width="70" height="26" rx="8" fill="#2B2E33"/><rect x="260" y="215" width="70" height="26" rx="8" fill="#2B2E33"/>`;
+  r+=`<rect x="-340" y="-230" width="680" height="450" rx="110" fill="url(#metal)" stroke="#E6EAEE" stroke-width="4"/>`;
+  if(live>0)r+=`<rect x="-340" y="-230" width="680" height="450" rx="110" fill="${RED}" opacity="${pulse*.75}"/><rect x="-350" y="-240" width="700" height="470" rx="118" fill="none" stroke="${RED}" stroke-width="26" opacity="${pulse}" filter="url(#glow2)"/>`;
+  r+=`<rect x="-250" y="-262" width="190" height="40" rx="18" fill="#1A1C20"/><rect x="60" y="-262" width="190" height="40" rx="18" fill="#1A1C20"/>`;
+  r+=`<rect x="330" y="-120" width="44" height="120" rx="14" fill="#2B2E33"/><circle cx="352" cy="${-90+(o.lever||0)*60}" r="26" fill="#3A3D44"/>`;
+  // cut-away window
+  r+=`<rect x="-270" y="-160" width="540" height="310" rx="40" fill="#121418" stroke="${EDGE}" stroke-width="4" stroke-dasharray="16 10"/>`;
+  r+=`<path d="M-220 -90 ${Array.from({length:12},(_,k)=>`L${-200+k*36} ${k%2?-40:-110}`).join(' ')}" stroke="#E0603A" stroke-width="9" fill="none" opacity=".75"/>`;
+  r+=`<path d="M-220 60 ${Array.from({length:12},(_,k)=>`L${-200+k*36} ${k%2?110:40}`).join(' ')}" stroke="#E0603A" stroke-width="9" fill="none" opacity=".75"/>`;
+  // wires from the cord (bottom left)
+  r+=`<path d="M-150 220 C-150 160 -210 160 -220 110" stroke="#2563EB" stroke-width="12" fill="none"/>`;
+  const w=o.wire||0, ex=lerp(-60,262,w)+Math.sin(o.t*9)*(1-w)*18, ey=lerp(150,-20,w)+Math.cos(o.t*7)*(1-w)*14;
+  r+=`<path d="M-110 220 C-110 170 ${lerp(-80,120,w)} ${lerp(190,100,w)} ${ex} ${ey}" stroke="#8B4513" stroke-width="13" fill="none" stroke-linecap="round"/>`;
+  r+=`<rect x="${ex-14}" y="${ey-10}" width="28" height="20" rx="4" fill="url(#brass)"/>`;
+  r+=`<path d="M0 220 C0 200 120 200 130 150" stroke="${GRN}" stroke-width="12" fill="none"/><circle cx="130" cy="150" r="11" fill="url(#brass)"/>`;
+  r+=spark(270,-20,70,o.spark||0);
+  return r+'</g>'}
+function iron(cx,cy,s,o){let r=`<g transform="translate(${cx},${cy}) scale(${s})" filter="url(#sh)">`;
+  const live=o.live||0,pulse=live*(.6+.4*Math.sin(o.t*22));
+  const body='M-360 200 L360 200 Q330 40 200 -20 L-260 -20 Q-360 40 -360 200 Z';
+  r+=`<path d="M-200 -20 Q-200 -200 0 -200 L170 -200 Q250 -200 250 -120 L250 -20" stroke="#2B2E33" stroke-width="70" fill="none"/>`;
+  r+=`<path d="${body}" fill="url(#metal)" stroke="#E6EAEE" stroke-width="4"/>`;
+  if(live>0)r+=`<path d="${body}" fill="${RED}" opacity="${pulse*.75}"/><path d="${body}" fill="none" stroke="${RED}" stroke-width="26" opacity="${pulse}" filter="url(#glow2)"/>`;
+  r+=`<rect x="-250" y="20" width="500" height="150" rx="30" fill="#121418" stroke="${EDGE}" stroke-width="4" stroke-dasharray="16 10"/>`;
+  r+=`<path d="M-220 120 ${Array.from({length:12},(_,k)=>`L${-200+k*36} ${k%2?140:90}`).join(' ')}" stroke="#E0603A" stroke-width="9" fill="none" opacity=".75"/>`;
+  const w=o.wire||0, ex=lerp(-60,242,w)+Math.sin(o.t*9)*(1-w)*18, ey=lerp(60,80,w)+Math.cos(o.t*7)*(1-w)*14;
+  r+=`<path d="M-200 50 C-120 40 ${lerp(-80,120,w)} 50 ${ex} ${ey}" stroke="#8B4513" stroke-width="13" fill="none" stroke-linecap="round"/><rect x="${ex-14}" y="${ey-10}" width="28" height="20" rx="4" fill="url(#brass)"/>`;
+  r+=spark(250,80,70,o.spark||0);
+  return r+'</g>'}
+const appliance=(cx,cy,s,o)=>(CFG.appliance==='iron'?iron:toaster)(cx,cy,s,o);
+
+// ---------------------------------------------------------------- scenes
+const T=CUE;
+function s1(t){ // close-up: the long pin touches first
+  const s=1.45,ys=1000,ins=KF(t,[[0,-330],[T.first,0],[T.purpose,22],[BS[1],26]]);
+  let o=assembly(540,ys,s,CFG.plug,ins);
+  const g=cl(ins/8);
+  o+=spark(540,YC(ys,s)+6,90*back(P(t,T.first,.35)),g*(1-P(t,T.first+.5,.6))*1);
+  o+=chip(880,YC(ys,s)-70,TX.first,GRN,'#06260F',46,P(t,T.first,.2),back(P(t,T.first,.35)));
+  return {svg:o,head:t>=T.purpose-.05?TX.h1:null,hp:P(t,T.purpose-.05,.3)}}
+function s2(t){ // US vs UK: ground pin is longer
+  let o='',pair=CFG.pair,xs=pair.length==2?[280,800]:[600],cues=[T.us,T.uk];
+  pair.forEach((st,k)=>{const a=P(t,cues[k]-.1,.3),Q=PINS[st],s=pair.length==2?1.2:1.6,by=(pair.length==2?930:880)+(1-back(a))*80;
+    if(a<=0)return;
+    const g=t>=T.ground?.8+.2*Math.sin(t*10):0;
+    o+=`<g opacity="${a}">`+plug(xs[k],by,s,st,g,0,false);
+    o+=chip(xs[k],by-250*s-60,k?TX.pairB:TX.pairA,'#1E293B','#fff',54,1);
+    const yl=by+Q.ln.len*s,ye=by+Q.e.len*s,u=P(t,T.longer,.35);
+    if(u>0){o+=`<line x1="${xs[k]-230}" x2="${xs[k]+230}" y1="${yl}" y2="${yl}" stroke="#fff" stroke-width="4" stroke-dasharray="14 10" opacity="${u}"/>`;
+      o+=`<path d="M${xs[k]+80} ${yl} L${xs[k]+80} ${lerp(yl,ye,eo(u))}" stroke="${YEL}" stroke-width="8"/><path d="M${xs[k]+60} ${yl} h40 M${xs[k]+60} ${lerp(yl,ye,eo(u))} h40" stroke="${YEL}" stroke-width="8"/>`;
+      o+=chip(xs[k],ye+80,TX.longer,YEL,'#1E293B',pair.length==2?40:46,u,back(u))}
+    if(T.thicker!==undefined){const v=P(t,T.thicker,.3);o+=`<path d="M${xs[k]-Q.e.w*s/2-14} ${by+40} h-40 M${xs[k]+Q.e.w*s/2+14} ${by+40} h40" stroke="${YEL}" stroke-width="8" opacity="${v}"/>`+chip(xs[k]-Q.e.w*s/2-200,by+70,TX.thickL,YEL,'#1E293B',44,v,back(v))}
+    o+='</g>'});
+  return {svg:o,head:t>=T.ground-.1?TX.h2:null,hp:P(t,T.ground-.1,.3)}}
+function s3(t){ // first in, last out
+  const st=CFG.plug,s=1.12,ys=930,dl=extra(st),full=110;
+  const ins=KF(t,[[BS[2],-260],[T.gconn,4],[T.power-.15,dl-6],[T.power+.05,dl+6],[T.power+.45,full],[T.pull,full],[T.pull+.45,dl-6],[T.last-.15,3],[T.last+.1,-12],[END[2]+.2,-200]]);
+  let o=assembly(540,ys,s,st,ins);
+  const g=cl(ins/8),p=cl((ins-dl)/8);
+  o+=`<rect x="160" y="400" width="760" height="110" rx="30" fill="${CARD}" stroke="${EDGE}" stroke-width="3"/>`;
+  for(const [x,lab,on,col] of [[250,TX.lampG,g,GRN],[600,TX.lampP,p,ORG]]){
+    o+=`<circle cx="${x}" cy="455" r="26" fill="${on>0?col:'#3A3F47'}"/>`+(on>0?`<circle cx="${x}" cy="455" r="34" fill="${col}" opacity=".6" filter="url(#glow2)"/>`:'')+txt(x+50,470,lab,42,on>0?'#fff':MUT,1,'start')}
+  const y=YC(ys,s)+60;
+  o+=chip(850,y-120,TX.firstIn,GRN,'#06260F',40,P(t,T.gconn,.2)*(1-P(t,T.pull,.2)),back(P(t,T.gconn,.35)));
+  o+=chip(850,y-120,TX.lastOut,GRN,'#06260F',40,P(t,T.last-.1,.2),back(P(t,T.last-.1,.35)));
+  return {svg:o,head:TX.h3,hp:P(t,BS[2]+.05,.3)}}
+function s4(t){ // fault: the loose wire makes the case live
+  const w=KF(t,[[BS[3],0],[T.loose,.15],[T.touches+.15,1]]),live=P(t,T.whole,.25);
+  let o=appliance(540,900,1.15,{t,wire:w,spark:P(t,T.touches+.1,.15)*(1-P(t,T.touches+.6,.4)),live});
+  o+=chip(820,560,TX.fault,RED,'#fff',56,P(t,T.live-.2,.15),back(P(t,T.live-.2,.35)));
+  if(live>0)for(const [x,y,r] of [[170,700,-20],[920,760,15],[200,1150,10],[900,1170,-12]])o+=icon('lightning-fill',x,y,110*back(P(t,T.whole+.1,.3)),YEL,`opacity="${live}" transform="rotate(${r} ${x} ${y})"`);
+  o+=chip(540,1260,TX.live,RED,'#fff',48,P(t,T.live,.2));
+  return {svg:o,head:TX.h4,hp:P(t,BS[3]+.02,.25)}}
+function s5(t){ // ground drains the fault; breaker trips or fuse blows
+  const flow=P(t,T.drains-.1,.4),st=CFG.plug,trip=P(t,T.trips,.12),blow=P(t,T.blows,.12);
+  const live=(1-trip)*(t<T.blows?1:.0);
+  let o=appliance(360,640,.6,{t,wire:1,live:live*.5});
+  // cord -> plug in socket -> ground wire -> earth symbol
+  o+=`<path d="M300 772 C300 860 380 860 380 930" stroke="#C9C5BD" stroke-width="26" fill="none"/>`;
+  o+=socket(380,1040,.42,st,1,1-trip,null,1)+plug(380,1040-PINS[st].e.len*.42+(110)*.42,.42,st,1,1-trip,false);
+  o+=`<path d="M380 1150 L380 1300" stroke="${GRN}" stroke-width="16"/>`;
+  for(const [w,y] of [[150,1300],[100,1328],[50,1356]])o+=`<line x1="${380-w/2}" x2="${380+w/2}" y1="${y}" y2="${y}" stroke="${GRN}" stroke-width="12" stroke-linecap="round"/>`;
+  o+=txt(380,1430,TX.earth,40,GRN);
+  if(flow>0){const path='M330 700 C330 820 300 860 380 930 L380 1150 L380 1300';
+    o+=`<path d="${path}" stroke="${YEL}" stroke-width="20" fill="none" opacity="${flow*.5}" filter="url(#glow2)"/><path d="${path}" stroke="${YEL}" stroke-width="12" fill="none" stroke-dasharray="18 30" stroke-dashoffset="${-t*260}" opacity="${flow*(1-P(t,T.blows+.4,.4)*.7)}" stroke-linecap="round"/>`}
+  // hand touching the case, safe
+  const hx=lerp(720,640,eo(P(t,BS[4],.4)));
+  o+=`<g transform="rotate(-90 ${hx} 640)">${icon('hand-palm-fill',hx,640,190,'#E8B48C')}</g>`;
+  const sa=P(t,T.you-.1,.25);o+=icon('check-circle-fill',hx+40,520,90*back(sa),GRN,`opacity="${sa}"`)+chip(hx+40,445,TX.safe,GRN,'#06260F',36,sa);
+  // breaker (right) and fuse
+  o+=`<rect x="700" y="880" width="290" height="250" rx="26" fill="${CARD}" stroke="${EDGE}" stroke-width="3"/>`+txt(845,940,TX.breaker,36,MUT);
+  o+=`<rect x="805" y="965" width="80" height="140" rx="14" fill="#14161A"/><rect x="815" y="${lerp(975,1035,eo(trip))}" width="60" height="60" rx="10" fill="${trip>.5?RED:GRN}"/>`;
+  o+=txt(930,1050,trip>.5?TX.off:TX.on,34,trip>.5?RED:GRN,1,'start');
+  o+=txt(845,1200,TX.orw,40,MUT,P(t,T.fuse-.3,.2));
+  const fa=P(t,T.fuse-.2,.25);
+  o+=`<g opacity="${fa}"><rect x="720" y="1240" width="250" height="90" rx="45" fill="rgba(200,220,255,.12)" stroke="#C4CAD2" stroke-width="4"/><rect x="700" y="1255" width="40" height="60" rx="8" fill="url(#steel)"/><rect x="950" y="1255" width="40" height="60" rx="8" fill="url(#steel)"/>`;
+  o+=blow<.5?`<path d="M740 1285 Q800 1260 845 1285 T950 1285" stroke="#F2D488" stroke-width="6" fill="none"/>`:`<path d="M740 1285 Q790 1265 820 1280" stroke="#6b5a3a" stroke-width="6" fill="none"/><path d="M870 1290 Q910 1300 950 1285" stroke="#6b5a3a" stroke-width="6" fill="none"/>`;
+  o+=spark(845,1285,80,blow*(1-P(t,T.blows+.3,.4)))+chip(845,1390,TX.blown,RED,'#fff',34,blow)+'</g>';
+  return {svg:o,head:TX.h5,hp:P(t,BS[4]+.02,.25)}}
+function s6(t){ return CFG.scene6==='thick'?s6thick(t):s6shutter(t)}
+function s6shutter(t){ // UK: the long earth pin opens the shutters
+  const st='uk',s=1.0,ys=1010,dl=extra(st);
+  const ins=KF(t,[[BS[5],-300],[T.longpin,-40],[T.opens,8],[T.opens+.5,dl-8],[T.others,dl+8],[T.others+.5,110]]);
+  const sh=cl((ins-4)/(dl-14));
+  let o=assembly(540,ys,s,st,ins,sh);
+  // front view inset of the socket face
+  const fx=830,fy=560,fa=P(t,BS[5]+.1,.3);
+  o+=`<g opacity="${fa}"><rect x="${fx-150}" y="${fy-150}" width="300" height="300" rx="34" fill="url(#plate)" stroke="#8E8A83" stroke-width="3"/>`;
+  o+=`<rect x="${fx-14}" y="${fy-105}" width="28" height="70" rx="4" fill="#101215"/>`;
+  for(const sg of [-1,1]){o+=`<rect x="${fx+sg*70-35}" y="${fy+50}" width="70" height="26" rx="4" fill="#101215"/>`;
+    o+=`<rect x="${fx+sg*70-35+sg*sh*60}" y="${fy+50}" width="70" height="26" rx="4" fill="#5C6BC0" opacity="${1-sh*.85}"/>`}
+  o+=icon(sh>.6?'lock-simple-open-fill':'lock-simple-fill',fx,fy+5,56,sh>.6?GRN:'#5C6BC0');
+  o+=txt(fx,fy+200,sh>.6?TX.open:TX.locked,38,sh>.6?GRN:'#A5B4FC')+'</g>';
+  o+=chip(240,ys+70,TX.shutter,'#3949AB','#fff',36,P(t,T.longpin,.25));
+  return {svg:o,head:TX.h6,hp:P(t,BS[5]+.02,.25)}}
+function s6thick(t){ // India: the thick earth pin cannot enter a live/neutral hole
+  const fx=540,fy=900,R=[[0,-150,58],[-150,90,36],[150,90,36]];
+  let o=`<rect x="${fx-330}" y="${fy-330}" width="660" height="660" rx="60" fill="url(#plate)" stroke="#8E8A83" stroke-width="3" filter="url(#sh)"/>`;
+  for(const [x,y,r] of R)o+=`<circle cx="${fx+x}" cy="${fy+y}" r="${r}" fill="#101215"/>`;
+  const u1=P(t,T.s6a+.3,.6),bump=P(t,T.s6a+.9,.25),u2=P(t,T.opens,.6);
+  let px=lerp(fx+150,fx,eo(u2)),py=lerp(fy+90,fy-150,eo(u2)); if(u1<1){px=lerp(fx+380,fx+150,eo(u1));py=lerp(fy+380,fy+90,eo(u1))}
+  px+=Math.sin(bump*Math.PI*3)*(1-bump)*20;
+  o+=`<circle cx="${px}" cy="${py}" r="62" fill="url(#brass)" stroke="#000" stroke-opacity=".4" stroke-width="3" filter="url(#sh)"/>`;
+  const x1=P(t,T.s6a+.9,.2)*(1-u2);o+=icon('x-circle-fill',fx+150,fy+200,110,RED,`opacity="${x1}"`)+chip(fx+150,fy+400,TX.wrong,RED,'#fff',44,x1);
+  const ok=P(t,T.opens+.6,.2);o+=icon('check-circle-fill',fx+150,fy-230,100,GRN,`opacity="${ok}"`);
+  o+=chip(fx-170,fy-400,TX.thick,YEL,'#1E293B',48,P(t,T.thick??T.s6a,.3),back(P(t,T.thick??T.s6a,.35)));
+  return {svg:o,head:TX.h6,hp:P(t,BS[5]+.02,.25)}}
+function s7(t){ // back to the close-up: a few millimetres
+  const st=CFG.plug,s=lerp(1.45,1.2,eio(P(t,T.between,1.2))),ys=lerp(1000,1040,eio(P(t,T.between,1.2))),dl=extra(st),ins=110;
+  const Q=PINS[st];let o=assembly(540,ys,s,st,ins);
+  const by=YC(ys,s)+ins*s-Q.e.len*s,yl=by+Q.ln.len*s,ye=by+Q.e.len*s,u=P(t,T.mm-.1,.4),x=540+Q.ln.dx*s+90;
+  if(u>0){o+=`<g opacity="${u}"><line x1="${540-Q.e.w*s}" x2="${x}" y1="${yl}" y2="${yl}" stroke="#fff" stroke-width="4" stroke-dasharray="12 9"/><line x1="${540+Q.e.w*s/2}" x2="${x}" y1="${ye}" y2="${ye}" stroke="#fff" stroke-width="4" stroke-dasharray="12 9"/>`;
+    o+=`<path d="M${x} ${yl} L${x} ${ye}" stroke="${YEL}" stroke-width="8"/><path d="M${x-20} ${yl} h40 M${x-20} ${ye} h40" stroke="${YEL}" stroke-width="8"/></g>`;
+    o+=chip(x-10,ye+80,TX.mm,YEL,'#1E293B',40,u,back(u))}
+  const h=t>=T.between-.1;
+  return {svg:o,head:h?CFG.texts.h1:TX.h7,hp:h?P(t,T.between-.1,.3):P(t,BS[6]+.02,.25)}}
+const SC=[s1,s2,s3,s4,s5,s6,s7];
+
+function capHTML(t){const c=CH.find(c=>t>=c.t0&&t<c.t1);if(!c)return '';
+  let a=-1;c.w.forEach((w,i)=>{if(t>=w.s-.02)a=i});return c.w.map((w,i)=>`<span class="${i==a?'on':''}">${w.w}</span>`).join(' ')}
+const sv=document.getElementById('sv'),st=document.getElementById('stage'),hd=document.getElementById('head'),cp=document.getElementById('cap');
+document.getElementById('tag').textContent=TX.illus;
+window.render=function(t){let k=0;for(let i=0;i<BS.length;i++)if(t>=BS[i]-.12||i==0)k=i;
+  const r=SC[k](t),t0=k?BS[k]-.12:0,u=P(t,t0,.28);
+  sv.innerHTML=DEFS+r.svg;
+  const z=k?lerp(1.12,1,eo(u)):1, bl=k?(1-u)*10:0, dx=k?(1-eo(u))*-90:0;
+  st.style.transform=`translateX(${dx}px) scale(${z})`;st.style.filter=bl>.3?`blur(${bl}px)`:'none';
+  if(r.head){hd.innerHTML=r.head[0]+'<b>'+r.head[1]+'</b>';hd.style.top='215px';hd.style.lineHeight='1.15';if(hd.scrollWidth>1150&&r.head[0]){hd.innerHTML=r.head[0]+'<br><b>'+r.head[1]+'</b>';hd.style.top='175px'}hd.style.opacity=r.hp;const fs=Math.min(1,980/Math.max(1,hd.scrollWidth));hd.style.transform=`scale(${fs*lerp(.8,1,back(r.hp))})`}else hd.style.opacity=0;
+  cp.innerHTML=window.COVER?'':capHTML(t)};
+window.cover=function(){window.COVER=1;render(CUE.purpose+.4);hd.style.display='none';cp.innerHTML='';
+  sv.innerHTML+=`<g><text x="540" y="1580" text-anchor="middle" font-family="${CFG.coverFont}" font-weight="900" font-size="${CFG.coverFont=='Mont'?150:120}" fill="#fff" stroke="#07080a" stroke-width="10" paint-order="stroke">${CFG.cover.split(' ')[0]}</text>
+  <text x="540" y="1750" text-anchor="middle" font-family="${CFG.coverFont}" font-weight="900" font-size="${CFG.coverFont=='Mont'?150:120}" fill="${YEL}" stroke="#07080a" stroke-width="10" paint-order="stroke">${CFG.cover.split(' ').slice(1).join(' ')}</text></g>`;
+  document.getElementById('tag').style.display='none'};
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>

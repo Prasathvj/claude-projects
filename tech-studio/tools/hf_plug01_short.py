@@ -33,7 +33,7 @@ CUES_EN = {
 CONFIGS = {
     'plug01': dict(
         timeline='plug01-short', plug='uk', pair=['us', 'uk'], appliance='toaster', scene6='shutters', cues=CUES_EN,
-        capFont="'Pop'", headFont="'Mont'", cover='ON PURPOSE',
+        capFont="'Pop'", headFont="'Mont'", coverFont='Mont', cover='ON PURPOSE',
         texts=dict(h1=['ON ', 'PURPOSE'], first='1st', h2=['GROUND PIN = ', 'LONGEST'], pairA='US', pairB='UK', longer='LONGER',
                    h3=['FIRST IN, ', 'LAST OUT'], lampG='GROUND', lampP='POWER', firstIn='1st IN', lastOut='LAST OUT',
                    h4=["HERE'S ", 'WHY'], fault='FAULT', live='CASE IS LIVE', h5=['GROUND ', 'SAVES YOU'], safe='SAFE',
@@ -41,15 +41,25 @@ CONFIGS = {
                    h6=['UK SOCKETS: ', 'SHUTTERS'], shutter='SHUTTER', locked='LOCKED', open='OPEN',
                    h7=['A FEW ', 'MILLIMETRES'], mm='a few mm', illus='ILLUSTRATION')),
     # Tamil (plug01ta, owner-approved script 2026-12-08): Indian 3-pin plug, iron box, "thicker pin" fact in scene 6.
-    # Fill 'cues' with Tamil word indexes after tamil_audio.py + align_ta.py, and the Tamil heading texts, then render.
+    # Cues are Tamil word indexes in src/episodes/plug01ta-short.timeline.json (align_ta.py). Headings are short Tamil
+    # phrases taken from the approved script; tech labels stay English (channel style: English tech words).
     'plug01ta': dict(
-        timeline='plug01ta-short', plug='in', pair=['in'], appliance='iron', scene6='thick', cues=None,
-        capFont="'Cat'", headFont="'Cat'", cover='TODO',
-        texts=dict(h1=['', 'TODO'], first='1st', h2=['EARTH PIN', ''], pairA='3-PIN', pairB='', longer='LONGER',
-                   h3=['', ''], lampG='EARTH', lampP='CURRENT', firstIn='1st IN', lastOut='LAST OUT',
-                   h4=['', ''], fault='FAULT', live='', h5=['', ''], safe='SAFE', breaker='MCB', on='ON', off='OFF',
-                   fuse='FUSE', blown='BLOWN', orw='OR', earth='EARTH', h6=['', ''], thick='THICKER', wrong='WRONG HOLE',
-                   h7=['', ''], mm='', illus='ILLUSTRATION')),
+        timeline='plug01ta-short', plug='in', pair=['in'], appliance='iron', scene6='thick',
+        cues={'first': [0, 4, 0], 'purpose': [0, 6, 0],
+              'us': [1, 2, 0], 'uk': [1, 2, 0], 'ground': [1, 7, 0], 'longer': [1, 12, 0], 'thicker': [1, 13, 0],
+              'gconn': [2, 5, 0], 'power': [2, 7, .45], 'pull': [2, 8, 0], 'last': [2, 9, 0],
+              'why': [3, 0, 0], 'loose': [3, 6, 0], 'touches': [3, 9, 0], 'whole': [3, 12, 0], 'live': [3, 13, 0],
+              'drains': [4, 3, 0], 'you': [4, 7, 0], 'trips': [4, 13, 0], 'fuse': [4, 16, 0], 'blows': [4, 17, 0],
+              'thick': [5, 1, 0], 's6a': [5, 6, 0], 'opens': [6, 0, 9],
+              'mm': [6, 1, 0], 'between': [6, 4, 0], 'wall': [6, 8, 0]},
+        capFont="'Cat'", headFont="'Cat'", coverFont='Cat', capWords=2, capChars=99, capSize=80, cover='வேணும்னே செஞ்சது',
+        texts=dict(h1=['வேணும்னே ', 'செஞ்சது'], first='1st', h2=['EARTH PIN = ', 'நீளம் + தடிமன்'], pairA='3-PIN PLUG', pairB='',
+                   longer='நீளம்', thickL='தடிமன்',
+                   h3=['முதல்ல உள்ள, ', 'கடைசியா வெளிய'], lampG='EARTH', lampP='CURRENT', firstIn='1st IN', lastOut='LAST OUT',
+                   h4=['ஏன் ', 'தெரியுமா?'], fault='FAULT', live='BODY-ல CURRENT', h5=['EARTH ', 'காப்பாத்தும்'], safe='SAFE',
+                   breaker='MCB', on='ON', off='OFF', fuse='FUSE', blown='BLOWN', orw='OR', earth='EARTH',
+                   h6=['தப்பான ஓட்டையில ', 'போகாது'], thick='தடிமன்', wrong='தப்பான ஓட்டை',
+                   h7=['கொஞ்சம் ', 'extra metal'], mm='extra metal', illus='ILLUSTRATION')),
 }
 C = CONFIGS[EP]
 assert C['cues'], f'{EP}: cues not filled in yet (see CONFIGS)'
@@ -68,7 +78,7 @@ for b in B:
     cur = []
     for w in b['words']:
         cur.append({'w': w['w'], 's': round(b['start'] + w['s'], 3), 'e': round(b['start'] + w['e'], 3)})
-        if re.search(r'[.,:;?!]$', w['w']) or len(cur) >= 3 or sum(len(x['w']) + 1 for x in cur) >= 17:
+        if re.search(r'[.,:;?!]$', w['w']) or len(cur) >= C.get('capWords', 3) or sum(len(x['w']) + 1 for x in cur) >= C.get('capChars', 17):
             chunks.append(cur); cur = []
     if cur: chunks.append(cur)
 CH = []
@@ -83,7 +93,7 @@ HTML = r"""<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:'Pop';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900}
 @font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
 @font-face{font-family:'Cat';src:url('fonts/catamaran-tamil-900-normal.woff2');font-weight:900}
-@font-face{font-family:'Cat';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900;unicode-range:U+0000-00FF}
+@font-face{font-family:'Cat';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900;unicode-range:U+0000-0B7F,U+0C00-FFFF}
 *{margin:0;box-sizing:border-box}
 body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07080a}
 #bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 46%,#2a2f38 0%,#171a20 52%,#07080a 100%)}
@@ -92,7 +102,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07
 svg{position:absolute;left:0;top:0}
 #head{position:absolute;left:50%;width:max-content;margin-left:0;translate:-50% 0;white-space:nowrap;transform-origin:50% 50%;top:215px;text-align:center;font:900 80px __HF__;color:#fff;letter-spacing:1px;text-shadow:0 0 14px rgba(0,0,0,.95),0 6px 24px rgba(0,0,0,.8)}
 #head b{color:#FBBF24}
-#cap{position:absolute;left:40px;right:40px;top:1500px;text-align:center;font:900 92px __CF__;color:#fff;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.75)}
+#cap{position:absolute;left:40px;right:40px;top:1500px;text-align:center;font:900 __CS__px __CF__;color:#fff;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.75)}
 #cap span{display:inline-block;padding:0 14px;border-radius:16px;margin:0 2px}
 #cap span.on{background:#F87736;color:#fff;text-shadow:none}
 #tag{position:absolute;left:56px;top:1760px;font:900 24px 'Pop';letter-spacing:3px;color:rgba(196,202,210,.45)}
@@ -159,8 +169,9 @@ function socket(cx,ys,s,st,g=0,p=0,shutter=null,wireOn=1){const Q=PINS[st];let o
 function assembly(cx,ys,s,st,ins,shutter=null){const Q=PINS[st],dl=extra(st);
   const g=cl(ins/8),p=cl((ins-dl)/8),by=YC(ys,s)+ins*s-Q.e.len*s;
   return socket(cx,ys,s,st,g,p,shutter)+plug(cx,by,s,st,g,p)}
-const chip=(x,y,txt,bg,fg,sz=40,a=1,sc=1)=>{const w=txt.length*sz*.68+44;return `<g transform="translate(${x},${y}) scale(${sc})" opacity="${a}"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="${sz*.4}" fill="${bg}"/><text x="0" y="${sz*.36}" text-anchor="middle" font-family="Pop" font-weight="900" font-size="${sz}" fill="${fg}">${txt}</text></g>`};
-const txt=(x,y,t,sz,fill,a=1,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Pop" font-weight="900" font-size="${sz}" fill="${fill}" opacity="${a}">${t}</text>`;
+const MC=document.createElement('canvas').getContext('2d');
+const chip=(x,y,txt,bg,fg,sz=40,a=1,sc=1)=>{MC.font=`900 ${sz}px Cat`;const w=MC.measureText(txt).width+48;return `<g transform="translate(${x},${y}) scale(${sc})" opacity="${a}"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="${sz*.4}" fill="${bg}"/><text x="0" y="${sz*.36}" text-anchor="middle" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fg}">${txt}</text></g>`};
+const txt=(x,y,t,sz,fill,a=1,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fill}" opacity="${a}">${t}</text>`;
 function spark(x,y,r,a,col=YEL){if(a<=0)return '';let o=`<g opacity="${a}"><circle cx="${x}" cy="${y}" r="${r*.5}" fill="${col}" filter="url(#glow)"/>`;
   for(let k=0;k<8;k++){const an=k*Math.PI/4+.3;o+=`<line x1="${x+Math.cos(an)*r*.35}" y1="${y+Math.sin(an)*r*.35}" x2="${x+Math.cos(an)*r}" y2="${y+Math.sin(an)*r}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`}
   return o+'</g>'}
@@ -209,16 +220,17 @@ function s1(t){ // close-up: the long pin touches first
   o+=chip(880,YC(ys,s)-70,TX.first,GRN,'#06260F',46,P(t,T.first,.2),back(P(t,T.first,.35)));
   return {svg:o,head:t>=T.purpose-.05?TX.h1:null,hp:P(t,T.purpose-.05,.3)}}
 function s2(t){ // US vs UK: ground pin is longer
-  let o='',pair=CFG.pair,xs=pair.length==2?[280,800]:[540],cues=[T.us,T.uk];
-  pair.forEach((st,k)=>{const a=P(t,cues[k]-.1,.3),Q=PINS[st],s=1.2,by=930+(1-back(a))*80;
+  let o='',pair=CFG.pair,xs=pair.length==2?[280,800]:[600],cues=[T.us,T.uk];
+  pair.forEach((st,k)=>{const a=P(t,cues[k]-.1,.3),Q=PINS[st],s=pair.length==2?1.2:1.6,by=(pair.length==2?930:880)+(1-back(a))*80;
     if(a<=0)return;
     const g=t>=T.ground?.8+.2*Math.sin(t*10):0;
     o+=`<g opacity="${a}">`+plug(xs[k],by,s,st,g,0,false);
-    o+=chip(xs[k],560,k?TX.pairB:TX.pairA,'#1E293B','#fff',54,1);
+    o+=chip(xs[k],by-250*s-60,k?TX.pairB:TX.pairA,'#1E293B','#fff',54,1);
     const yl=by+Q.ln.len*s,ye=by+Q.e.len*s,u=P(t,T.longer,.35);
     if(u>0){o+=`<line x1="${xs[k]-230}" x2="${xs[k]+230}" y1="${yl}" y2="${yl}" stroke="#fff" stroke-width="4" stroke-dasharray="14 10" opacity="${u}"/>`;
       o+=`<path d="M${xs[k]+80} ${yl} L${xs[k]+80} ${lerp(yl,ye,eo(u))}" stroke="${YEL}" stroke-width="8"/><path d="M${xs[k]+60} ${yl} h40 M${xs[k]+60} ${lerp(yl,ye,eo(u))} h40" stroke="${YEL}" stroke-width="8"/>`;
-      o+=chip(xs[k],ye+80,TX.longer,YEL,'#1E293B',40,u,back(u))}
+      o+=chip(xs[k],ye+80,TX.longer,YEL,'#1E293B',pair.length==2?40:46,u,back(u))}
+    if(T.thicker!==undefined){const v=P(t,T.thicker,.3);o+=`<path d="M${xs[k]-Q.e.w*s/2-14} ${by+40} h-40 M${xs[k]+Q.e.w*s/2+14} ${by+40} h40" stroke="${YEL}" stroke-width="8" opacity="${v}"/>`+chip(xs[k]-Q.e.w*s/2-200,by+70,TX.thickL,YEL,'#1E293B',44,v,back(v))}
     o+='</g>'});
   return {svg:o,head:t>=T.ground-.1?TX.h2:null,hp:P(t,T.ground-.1,.3)}}
 function s3(t){ // first in, last out
@@ -290,9 +302,9 @@ function s6thick(t){ // India: the thick earth pin cannot enter a live/neutral h
   let px=lerp(fx+150,fx,eo(u2)),py=lerp(fy+90,fy-150,eo(u2)); if(u1<1){px=lerp(fx+380,fx+150,eo(u1));py=lerp(fy+380,fy+90,eo(u1))}
   px+=Math.sin(bump*Math.PI*3)*(1-bump)*20;
   o+=`<circle cx="${px}" cy="${py}" r="62" fill="url(#brass)" stroke="#000" stroke-opacity=".4" stroke-width="3" filter="url(#sh)"/>`;
-  const x1=P(t,T.s6a+.9,.2)*(1-u2);o+=icon('x-circle-fill',fx+150,fy+200,110,RED,`opacity="${x1}"`)+chip(fx+150,fy+290,TX.wrong,RED,'#fff',34,x1);
+  const x1=P(t,T.s6a+.9,.2)*(1-u2);o+=icon('x-circle-fill',fx+150,fy+200,110,RED,`opacity="${x1}"`)+chip(fx+150,fy+400,TX.wrong,RED,'#fff',44,x1);
   const ok=P(t,T.opens+.6,.2);o+=icon('check-circle-fill',fx+150,fy-230,100,GRN,`opacity="${ok}"`);
-  o+=chip(fx-170,fy-260,TX.thick,YEL,'#1E293B',36,P(t,T.s6a,.3));
+  o+=chip(fx-170,fy-400,TX.thick,YEL,'#1E293B',48,P(t,T.thick??T.s6a,.3),back(P(t,T.thick??T.s6a,.35)));
   return {svg:o,head:TX.h6,hp:P(t,BS[5]+.02,.25)}}
 function s7(t){ // back to the close-up: a few millimetres
   const st=CFG.plug,s=lerp(1.45,1.2,eio(P(t,T.between,1.2))),ys=lerp(1000,1040,eio(P(t,T.between,1.2))),dl=extra(st),ins=110;
@@ -314,15 +326,15 @@ window.render=function(t){let k=0;for(let i=0;i<BS.length;i++)if(t>=BS[i]-.12||i
   sv.innerHTML=DEFS+r.svg;
   const z=k?lerp(1.12,1,eo(u)):1, bl=k?(1-u)*10:0, dx=k?(1-eo(u))*-90:0;
   st.style.transform=`translateX(${dx}px) scale(${z})`;st.style.filter=bl>.3?`blur(${bl}px)`:'none';
-  if(r.head){hd.innerHTML=r.head[0]+'<b>'+r.head[1]+'</b>';hd.style.opacity=r.hp;const fs=Math.min(1,980/Math.max(1,hd.scrollWidth));hd.style.transform=`scale(${fs*lerp(.8,1,back(r.hp))})`}else hd.style.opacity=0;
+  if(r.head){hd.innerHTML=r.head[0]+'<b>'+r.head[1]+'</b>';hd.style.top='215px';hd.style.lineHeight='1.15';if(hd.scrollWidth>1150&&r.head[0]){hd.innerHTML=r.head[0]+'<br><b>'+r.head[1]+'</b>';hd.style.top='175px'}hd.style.opacity=r.hp;const fs=Math.min(1,980/Math.max(1,hd.scrollWidth));hd.style.transform=`scale(${fs*lerp(.8,1,back(r.hp))})`}else hd.style.opacity=0;
   cp.innerHTML=window.COVER?'':capHTML(t)};
 window.cover=function(){window.COVER=1;render(CUE.purpose+.4);hd.style.display='none';cp.innerHTML='';
-  sv.innerHTML+=`<g><text x="540" y="1580" text-anchor="middle" font-family="Mont" font-weight="900" font-size="150" fill="#fff" stroke="#07080a" stroke-width="10" paint-order="stroke">${CFG.cover.split(' ')[0]}</text>
-  <text x="540" y="1750" text-anchor="middle" font-family="Mont" font-weight="900" font-size="150" fill="${YEL}" stroke="#07080a" stroke-width="10" paint-order="stroke">${CFG.cover.split(' ').slice(1).join(' ')}</text></g>`;
+  sv.innerHTML+=`<g><text x="540" y="1580" text-anchor="middle" font-family="${CFG.coverFont}" font-weight="900" font-size="${CFG.coverFont=='Mont'?150:120}" fill="#fff" stroke="#07080a" stroke-width="10" paint-order="stroke">${CFG.cover.split(' ')[0]}</text>
+  <text x="540" y="1750" text-anchor="middle" font-family="${CFG.coverFont}" font-weight="900" font-size="${CFG.coverFont=='Mont'?150:120}" fill="${YEL}" stroke="#07080a" stroke-width="10" paint-order="stroke">${CFG.cover.split(' ').slice(1).join(' ')}</text></g>`;
   document.getElementById('tag').style.display='none'};
 document.fonts.ready.then(()=>{window.READY=true});
 </script></body></html>"""
-page_html = HTML.replace('__HF__', C['headFont']).replace('__CF__', C['capFont'])
+page_html = HTML.replace('__HF__', C['headFont']).replace('__CF__', C['capFont']).replace('__CS__', str(C.get('capSize', 92)))
 for k, v in {'__CFG__': C, '__CUE__': CUE, '__BS__': BS, '__END__': END, '__CH__': CH, '__IC__': IC, '__DUR__': DUR}.items():
     page_html = page_html.replace(k, json.dumps(v, ensure_ascii=False))
 page = (D / 'index.html'); page.write_text(page_html); page = page.resolve()
@@ -351,7 +363,12 @@ SFX += [S('servo', 0.05, .35), S('snap', cue['first'], .7), S('ping', cue['first
         S('static', cue['touches'], .45), S('glitch', cue['whole'], .5), S('error', cue['live'], .5), S('stamp', cue['live'] - .15, .7),
         S('scan', cue['drains'], .4), S('ding', cue['you'], .35), S('switch', cue['trips'], .7), S('powerdown', cue['trips'] + .05, .35),
         S('snap', cue['blows'], .6), S('hiss', cue['blows'] + .05, .3),
-        S('servo', cue['longpin'], .35), S('lock', cue['opens'], .6), S('click', cue['others'] + .3, .5),
+       ]
+if C['scene6'] == 'shutters':
+    SFX += [S('servo', cue['longpin'], .35), S('lock', cue['opens'], .6), S('click', cue['others'] + .3, .5)]
+else:
+    SFX += [S('pop', cue['thick'], .4), S('servo', cue['s6a'] + .3, .35), S('thud', cue['s6a'] + .9, .6), S('error', cue['s6a'] + 1.0, .45)]
+SFX += [
         S('tick', cue['mm'], .5), S('riser', cue['between'] - .2, .3), S('impact', cue['wall'], .45)]
 SR = 48000
 def load(p):
