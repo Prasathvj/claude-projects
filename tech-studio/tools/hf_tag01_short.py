@@ -661,18 +661,18 @@ def load(p):
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(p), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(r, dtype=np.float32).reshape(-1, 2).copy()
 C = CUE
-SFX = {1: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
+SFX = {1: lambda: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
           [('snap', C['snip'] - .03, .8), ('impact', C['burst'] - .05, .7), ('hiss', C['burst'], .35), ('scan', C['reveal'], .35),
            ('pop', C['vials'], .4), ('pop', C['vials'] + .12, .35), ('pop', C['inklabel'], .35), ('servo', C['pull'] + .1, .4),
            ('glitch', C['crack'], .55), ('snap', C['crack'], .6), ('thud', C['stain'] - .1, .55), ('stamp', C['cross'], .6),
            ('hum', C['magnet'], .4), ('lock', C['lock'], .55), ('click', C['free'], .6), ('ding', C['free'] + .2, .4),
            ('chirp', C['hidden'], .4), ('ping', C['gates'], .4), ('error', C['alarm'], .55), ('riser', C['card'] - .6, .35), ('impact', C['card'], .45)],
-       2: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
+       2: lambda: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
           [('glitch', .05, .4), ('impact', .85, .4), ('servo', 1.0, .3), ('error', C['door'], .3), ('hum', C['gates2'], .35),
            ('ping', C['pulses'], .35), ('scan', C['strip'], .4), ('chirp', C['fork'], .4), ('tick', C['khz'], .3), ('ding', C['khz'] + .9, .35),
            ('chirp', C['ring'], .35), ('hum', C['keeps'], .35), ('ping', C['listen'], .35), ('chirp', C['hear'], .4), ('error', C['alarm2'], .6),
            ('pop', C['coil'], .4), ('scan', C['mhz'], .35), ('chirp', C['same'], .35), ('ding', C['note'], .35), ('error', C['beep'], .45),
-           ('pop', C['sub'], .4), ('click', C['sub'] + .7, .7), ('ding', C['sub'] + .75, .45)]}[PART]
+           ('pop', C['sub'], .4), ('click', C['sub'] + .7, .7), ('ding', C['sub'] + .75, .45)]}[PART]()   # lambdas: only the selected part's cues must exist
 n = int(DUR * SR); mix = np.zeros((n, 2), np.float32)
 vo = load('public/' + tl['vo'])[:n]; mix[:len(vo)] += vo
 mu = load('public/' + tl['music'])[:n] * .12; mix[:len(mu)] += mu
