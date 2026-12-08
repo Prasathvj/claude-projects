@@ -66,6 +66,7 @@ Safety note: the script explains *why* the tag works; it gives no way to defeat 
 | 5 | The gate listens in that silence. Hear the ring? Alarm. | The gap on the timeline lights up; the gate's "ear" icon picks up the ring; gates flash red. |
 | 6 | Other stores use a flat coil tuned to about eight megahertz. Same trick, different note. | A flat spiral coil sticker (RF label) with "8.2 MHz"; it rings back to a sweeping signal. |
 | 7 | So the beep isn't the gate finding you. It's your shopping, still ringing. | Pull back to the bag passing the gate; the tag glows; end card. |
+| 8 | Subscribe to TechDecoded with Max for more tech, decoded. | Channel name + animated SUBSCRIBE button, cursor clicks it. (Added by the owner, 8 Dec: Part 2 ends with a subscribe line; Part 1 does not.) |
 
 **Facts and sources (both parts)**
 - Ink tags hold glass vials of permanent ink and attach with a magnetic lock that needs a special tool; forced removal fractures the vials; it is "benefit denial". Some ink tags also contain an EAS tag. [Wikipedia: Ink tag](https://en.wikipedia.org/wiki/Ink_tag) · [US patent 5852856, anti-theft ink tag](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/5852856)
@@ -114,6 +115,7 @@ Files: `episodes/plug01ta/short.json`, `episodes/tag01ta/short1.json`, `episodes
 | 5 | அந்த அமைதியில தான் gate காது கொடுத்துக் கேட்குது. சத்தம் கேட்டா? Alarm. | The gate listens in that silence. Hear it? Alarm. |
 | 6 | சில கடைகள்ல, சுமார் எட்டு megahertz-க்கு tune பண்ண flat coil-ஐ use பண்றாங்க. அதே trick, வேற சுருதி. | Some shops use a flat coil tuned to about 8 megahertz. Same trick, different note. |
 | 7 | அதனால அந்த beep, gate உங்களைக் கண்டுபிடிச்சதால இல்ல. உங்க பொருள் இன்னும் அதிர்ந்துட்டே இருக்கிறதால தான். | So the beep isn't because the gate found you. It's because your item is still vibrating. |
+| 8 | இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க. | For more tech stories like this, subscribe to TechDecoded Tamil. (Owner, 8 Dec; same line as earlier Tamil videos.) |
 
 ## Decisions for the owner
 1. Subscribe line: dropped (owner, 8 Dec).

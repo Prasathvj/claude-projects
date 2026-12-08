@@ -61,7 +61,7 @@ LABELS = {
            'chan': 'TechDecoded with Max', 'subscribe': 'SUBSCRIBE', 'subscribed': 'SUBSCRIBED'},
     'ta': {'illus': 'விளக்கப்படம்', 'vial': 'கண்ணாடி குப்பி', 'ink': 'அழியாத INK', 'force': 'வலுக்கட்டாயமா', 'ruined': 'வீண்!',
            'price': 'விலை', 'checkout': 'BILLING', 'lock': 'ரகசிய LOCK', 'free': 'வெளியே', 'hidden': 'இன்னொரு பாகம்',
-           'exit': 'வாசல்', 'nextsub': 'கதவுக்கு எப்படித் தெரியும்?'},  # falls back to English per key
+           'exit': 'வாசல்', 'nextsub': 'கதவுக்கு எப்படித் தெரியும்?', 'chan': 'TechDecoded தமிழ்'},  # falls back to English per key
 }
 L = {**LABELS['en'], **LABELS.get(LANG, {})}
 
