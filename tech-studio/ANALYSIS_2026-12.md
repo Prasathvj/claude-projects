@@ -4,6 +4,47 @@ Scope: English channel "TechDecoded with Max" (vidIQ-connected) plus what we kno
 
 Labels: **[data]** comes from analytics or vidIQ. **[repo]** comes from our files. **[opinion]** is my judgement; treat it as a hypothesis to test. Most video samples are small (20 to 800 views), so the numbers show direction, not precise rates.
 
+## Proven content to remake (owner's direction, 8 Dec)
+
+**Rule:** take topics that have **already gone viral on other channels**, keep the same topic and format, and change the details: our own researched script, our own visuals, an India angle, and a sharper or more accurate twist. Never reuse their footage, thumbnails, script or exact title. All numbers below are vidIQ data from 8 Dec 2026 (views; "x" = how many times that channel's usual views).
+
+### Shorts (25 to 35 s, real object / cut-away, action in the first second)
+
+| # | Proven video (channel, size) | Views | Our remake (title) | Change we make | Part 1 / Part 2 |
+|---|---|---|---|---|---|
+| 1 | "How Electrical Outlets Work" (PP Interesting Facts, 43k) | 6.1M | **Why Indian plugs have one fat pin** | Indian 3-pin plug: the earth pin is longer and thicker so it connects first and breaks last | No |
+| 2 | "How Security Tags Hide a Glass Bomb" (In Plain Motion, 24k) | 2.2M (36x) | **The shop tag that explodes ink if you cut it** | Cut-away of the ink tag + how the gate at the shop door detects it | P1: inside the tag, stop at "so how does the door know?" · P2: the gate |
+| 3 | "The basic principles of a gas pump" (SciBite888, 57k) | 1.4M (108x) | **How the petrol pump knows your tank is full** | The small air tube in the nozzle that clicks it off; Indian petrol bunk setting | No |
+| 4 | "Mobile codes reveal caller ID tricks, IMEI info…" (Alex Vargas, 16k) | 648k (411x) | **3 phone codes that really work, and 1 scammers use on you** | Fact-checked: which codes are real and which are myths; India's call-forwarding OTP scam | P1: the real codes · P2: the scam code (strong cliffhanger) |
+| 5 | "3 HIDDEN iPhone 18 Pro Features" (Raylo, 11k) / "Samsung Phones have this Hidden Gallery Feature" (107k) / "iOS 27 Hidden Tips Part 2" (62k) | 433k / 254k / 230k | **Your phone can do this (Part N)** | Numbered daily series, Android-first (Samsung, Redmi, Vivo, OnePlus: what India uses) | Running series, Part 1, 2, 3… |
+| 6 | "Why Thieves Can't Unscrew This Screw" (The Catch, **363 subs**) | 368k (14x) | **Why your phone uses screws no shop has a tool for** | Pentalobe and security screws in phones and laptops | No |
+| 7 | "How does a drill work" / "hair clipper" / "electric toothbrush" (EngineeredWithin, 2.5k) | 328k / 209k / 160k | **How your phone vibrates: the tiny motor inside** | Cut-away of the vibration motor (spinning weight vs linear motor) | No |
+| 8 | "How a Box of Cash in a Wall Becomes an ATM" (Things Opened, 31k) | 234k | **What happens inside an ATM in the 10 seconds you wait** | Note counting, the camera, the cash cassette; Indian ATM | P1: card in → "then it counts your notes twice" · P2: inside the cassette |
+| 9 | "How Scammers Get Remote Access to Your PC" (Tech News Weekly, 161k) | 101k (87x) | **How a fake "customer care" call takes over your phone** | Screen-sharing app trick; Indian bank/UPI version, with the official warnings | P1: the call · P2: the one setting that stops it |
+| 10 | "Stop blaming your phone network before checking this" (ThankTech, 10k) | 60k (19x) | **Full bars but no internet? Check this one setting** | Jio/Airtel/Vi angle | No |
+
+### Long videos (8 to 15 min)
+
+| # | Proven video (channel, size) | Views | Our remake (title) | Change we make |
+|---|---|---|---|---|
+| 11 | "How the Internet Actually Works (3D Animation)" (Exploded Works, 29k) | 774k (74x) | **How the Internet Reaches Your Phone in India** | Undersea cables landing in Mumbai and Chennai, to the tower, to your phone |
+| 12 | "How WiFi Actually Works (3D Animation)" (Exploded Works) | 572k (15x) | **How WiFi Actually Works (and Why Yours Is Slow)** | Search demand ≈ 95k/month, India 21% |
+| 13 | "Every Processing Unit Explained in 20 Minutes" / "Data Sizes Explained" (Bit by Bit, 27k) | 987k / 732k | **Every Spec on a Phone Box Explained (RAM, mAh, Hz, nm, MP)** | For Indian phone buyers; labelled photo-grid thumbnail |
+| 14 | "Why Your Phone Can Call 911 Even When There Is No Service" (85k) | 21k (9.5x) | **Why Your Phone Can Call 112 With No Network** | India's 112 |
+| 15 | "Every Scam Call Trick Explained" (Gridbyte, 1.6k) / "Why Scammers Stay Silent for 5 Seconds" (Tech Mansion, 2.2k) | 11.6k (14x) / 2.7k (7x) | **Why Scam Callers Stay Silent for 5 Seconds** | The auto-dialler; the Indian versions of the tricks |
+
+### Format to copy from them
+- **Shorts:** 25 to 35 s. First frame = the object doing something. One process, step by step. End on the result; on Part 1, end on the open question plus a "PART 2 →" card. No spoken subscribe line in Part 1/2 (owner rule change; needs approval).
+- **Thumbnails (long):** the real object, cut open, big; one fixed phrase in huge letters ("HOW IT WORKS"); or a labelled photo grid for "every X explained". Max small or left out (owner decision).
+- **Titles:** keep their proven pattern ("How X Actually Works", "Why X…", "Every X Explained"), with our own wording.
+- **Before each one:** watch the original, note what it shows and where it is weak, verify every fact from primary sources (as we always do), then write our version.
+
+### Order to make them
+1. Week 1: Shorts #4 (Part 1 + Part 2, same day), #1, #3, #2 (Part 1 + Part 2), and start #5 (Part 1).
+2. Week 2: long video #12 (WiFi) with Shorts #10 and #7 pointing to it; #5 Parts 2 to 4.
+3. Weeks 3 to 4: long #11 and #13; Shorts #6, #8, #9.
+4. After each week: compare subscribers per 1,000 views against today's 2.2.
+
 ## Update after owner feedback: what channels that already work do, and a Part 1 / Part 2 plan
 
 The first version leaned on our own numbers. This section looks at channels that are **already winning** with this kind of content: what they post, how their thumbnails look, and how their Shorts start and end. Then it applies the owner's idea: split only the interesting stories into Part 1 and Part 2. (vidIQ spend for this section: 35 credits.)
@@ -39,17 +80,6 @@ The first version leaned on our own numbers. This section looks at channels that
 5. Both parts in one playlist named for the story; for the numbered running series, one playlist for all parts.
 6. No spoken subscribe line in either part (Tech HQ, How Things Work: none). The part card does that job. *Owner rule change; needs approval.*
 
-**Which of our videos to split (interesting stories only):**
-
-| Story (existing) | Part 1 ends on | Part 2 reveals | Work needed |
-|---|---|---|---|
-| MH370 Short (1:47, approved) | "A satellite kept hearing it for 7 hours… and the pings pointed somewhere nobody expected." | The 7 "handshakes", the arc, why the south Indian Ocean | **Cut only**: existing render and voice |
-| TV Hijack (long, CASE 001) | "Then someone else appears. Someone who was never supposed to be there." | The second hijack two hours later; why he was never caught | Cut from the long video |
-| Knight Capital (70 s) | "One server was never updated. Then the market opened." | $460 million lost in 45 minutes | Cut + new end card |
-| Kodak (67 s) | "A Kodak engineer built the first digital camera in 1975…" | Why Kodak buried it, and went bankrupt | Cut + new end card |
-| GPS (770 views, our best) | — (already complete) | **New Part 2**: "How your phone finds you indoors with no GPS" | New 30-s Short |
-| Face ID (309 views) | — | **New Part 2**: "Why twins can fool Face ID (and what else can)" | New 30-s Short |
-
 **Numbered running series (the Tech HQ mechanic):** one daily format with a number that grows, so the number itself says "follow for more". Two options that match our winners:
 - **"Your phone can do this (Part N)"**: one hidden phone feature or fact, 20 to 30 s.
 - **"Scam Decoded #N"**: one scam India is seeing, how it works, the one-line defence, 25 to 35 s.
@@ -59,12 +89,6 @@ The first version leaned on our own numbers. This section looks at channels that
 - **One fixed series phrase** in huge white or yellow letters on every video, e.g. "HOW IT WORKS" or "SCAM CALL". The title says the topic; the thumbnail says the series.
 - For "all the types of X" topics: a labelled grid of real photos (Bit by Bit style).
 - Max: small or left out. *Owner rule (Max in thumbnails) — owner decision.*
-
-### Revised next steps (replaces the order in "Next 2 weeks")
-1. Cut **MH370 Part 1 + Part 2** and **TV Hijack Part 1 + Part 2** from existing renders (no new voice), publish each pair together. Measure subscribers per 1k views against our current 2.2.
-2. Make **GPS Part 2** and **Face ID Part 2** as 30-second Shorts, and link them from the originals.
-3. Start the numbered series (pick one of the two) at 20 to 30 s, daily for 2 weeks.
-4. First long video in the winners' format: **"How GPS Actually Works"** with a real-object cut-away thumbnail and the fixed phrase.
 
 ## Summary (first version)
 
