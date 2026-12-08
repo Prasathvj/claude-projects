@@ -9,8 +9,8 @@ Background = owner option B (THEME=charcoal GRID=plain): ground #121417, radial 
 
 Language reuse (Tamil): scenes are cut on BEAT starts, so they follow any language with the same number of lines.
 Inside a beat, cues use English word indexes (CUE_EN); other languages fall back to the fraction of the beat given
-next to each cue, or override them in CUE_LANG[lang] = {name: seconds-from-beat-start}. Captions switch to the
-Tamil font automatically; on-screen labels come from LABELS[lang] (fill the 'ta' table before a Tamil render).
+next to each cue, or override them in CUE_LANG[lang][part] = {name: word index (int) or seconds from the beat start (float)}. Captions switch to the
+Tamil font automatically; on-screen labels come from LABELS[lang] (Tamil filled for Part 1).
 
 Part 2: add its scenes to PARTS[2] (same scene API: each scene is (beat_from, beat_to, js_draw_function_name)) and
 its labels/cues below; the shell (background, PART badge, captions, end card, audio mix, render) is shared.
@@ -43,20 +43,26 @@ CUES = {
         'hidden': (4, 3, .2), 'gates': (4, 9, .64), 'alarm': (5, 0, .05), 'card': (5, 8, .62)},
     2: {},
 }
-CUE_LANG = {'en': {}, 'ta': {}}
+# per-language cue overrides: name -> word index inside the cue's beat (int) or seconds from the beat start (float)
+CUE_LANG = {'en': {}, 'ta': {
+    1: {'snip': 4, 'burst': 7, 'reveal': 1, 'vials': 3, 'inklabel': 6, 'pull': 0, 'crack': 7, 'stain': 8, 'cross': 11,
+        'magnet': 4, 'lock': 7, 'free': 9, 'hidden': 3, 'gates': 8, 'alarm': 0, 'card': 6}}}
 LABELS = {
     'en': {'part': f'PART {PART}', 'illus': 'ILLUSTRATION', 'vial': 'GLASS VIAL', 'ink': 'PERMANENT INK', 'force': 'FORCE',
            'ruined': 'RUINED', 'price': 'PRICE', 'magnet': 'MAGNET', 'checkout': 'CHECKOUT', 'lock': 'HIDDEN LOCK',
            'free': 'FREE', 'hidden': 'ONE MORE PART', 'exit': 'EXIT', 'next': 'PART 2', 'nextsub': 'How the door knows'},
-    'ta': {},  # Tamil session: fill with the approved Tamil wording (falls back to English per key)
+    'ta': {'illus': 'விளக்கப்படம்', 'vial': 'கண்ணாடி குப்பி', 'ink': 'அழியாத INK', 'force': 'வலுக்கட்டாயமா', 'ruined': 'வீண்!',
+           'price': 'விலை', 'checkout': 'BILLING', 'lock': 'ரகசிய LOCK', 'free': 'வெளியே', 'hidden': 'இன்னொரு பாகம்',
+           'exit': 'வாசல்', 'nextsub': 'கதவுக்கு எப்படித் தெரியும்?'},  # falls back to English per key
 }
 L = {**LABELS['en'], **LABELS.get(LANG, {})}
 
 
 def cue(name):
     b, wi, frac = CUES[PART][name]
-    if name in CUE_LANG.get(LANG, {}):
-        return BS[b] + CUE_LANG[LANG][name]
+    o = CUE_LANG.get(LANG, {}).get(PART, {})
+    if name in o:
+        return WT[b][o[name]] if isinstance(o[name], int) else BS[b] + o[name]
     if LANG == 'en' and wi < len(WT[b]):
         return WT[b][wi]
     return BS[b] + frac * (BE[b] - BS[b])
@@ -140,11 +146,12 @@ const back = x => { const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c *
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646);
 function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; (parent || $('world')).appendChild(e); return e; }
 function set(e, attrs) { for (const k in attrs) e.setAttribute(k, attrs[k]); }
+const LBL = [];   // label boxes are re-fitted to the measured text width once fonts load (Tamil glyph widths differ)
 function label(parent, x, y, txt, opts = {}) {
   const g = el('g', { transform: `translate(${x},${y})` }, parent);
   const fs = opts.fs || 36, w = txt.length * fs * .66 + 40;
-  el('rect', { x: -w / 2, y: -fs * .95, width: w, height: fs * 1.55, rx: 12, fill: opts.bg || 'rgba(18,20,23,.85)', stroke: opts.stroke || '#F87736', 'stroke-width': 3 }, g);
-  el('text', { x: 0, y: fs * .1, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': fs, fill: opts.fill || '#fff', 'letter-spacing': 1.5 }, g, txt);
+  const r = el('rect', { x: -w / 2, y: -fs * .95, width: w, height: fs * 1.55, rx: 12, fill: opts.bg || 'rgba(18,20,23,.85)', stroke: opts.stroke || '#F87736', 'stroke-width': 3 }, g);
+  LBL.push([r, el('text', { x: 0, y: fs * .1, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': fs, fill: opts.fill || '#fff', 'letter-spacing': 1.5 }, g, txt)]);
   return g;
 }
 const pop = (g, t, t0, base = '') => { const k = lin(t, t0, t0 + .32); g.setAttribute('opacity', k > 0 ? 1 : 0); g.setAttribute('transform', base + ` scale(${k > 0 ? back(k) : .001})`); };
@@ -395,11 +402,13 @@ window.render = t => {
   card.style.opacity = ck; card.style.transform = `translateY(${(1 - eo(ck)) * 80}px) scale(${t > D.CUE.card ? back(ck) * (1 + .02 * Math.sin(t * 5)) : .8})`;
   $('illus').style.opacity = t > D.CUE.card ? 0 : 1;
 };
-document.fonts.ready.then(() => { window.render(0); window.READY = true; });
+document.fonts.ready.then(() => { for (const [r, tx] of LBL) { const w = tx.getComputedTextLength() + 40; set(r, { x: -w / 2, width: w }); } window.render(0); window.READY = true; });
 </script></body></html>'''
 
 SHIRT = 'M-150 -400 Q0 -330 150 -400 L380 -300 L470 -60 L330 -20 L320 400 L-320 400 L-330 -20 L-470 -60 L-380 -300 Z'
 page = D / f'{TID}.html'
+if LANG == 'ta':   # Tamil words are long: slightly smaller captions
+    HTML = HTML.replace('font:900 88px/1.18 Pop', 'font:900 78px/1.3 Pop')
 page.write_text(HTML.replace('__FONTS__', str(FONTS)).replace('__SHIRT__', SHIRT).replace('__DATA__', json.dumps(DATA, ensure_ascii=False)))
 print(TID, 'DUR', DUR, 'cues', CUE)
 

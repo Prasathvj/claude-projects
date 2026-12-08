@@ -1,5 +1,5 @@
 """Re-record single narration lines (one request each) and splice them into an existing take.
-Usage: python3 tools/retake.py <episode-dir> <beat> [<beat> ...]   then re-run align.py + verify_vo.py
+Usage: python3 tools/retake.py <episode-dir | episode.json> <beat> [<beat> ...]   then re-run align.py + verify_vo.py
 Saves whatever was re-recorded even if the daily quota runs out part-way (cached takes cost nothing next time)."""
 import json, os, sys
 import numpy as np
@@ -7,8 +7,11 @@ sys.path.insert(0, 'tools')
 import audio
 
 k, idx = sys.argv[1], sorted(int(x) for x in sys.argv[2:])
-k = k.rstrip('/').split('/')[-1]
-epf = f'episodes/{k}/short.json' if os.path.exists(f'episodes/{k}/short.json') else f'episodes/{k}/long.json'
+if k.endswith('.json'):   # an episode file, e.g. episodes/tag01ta/short1.json (Part 1/Part 2 Shorts)
+    epf = k
+else:
+    k = k.rstrip('/').split('/')[-1]
+    epf = f'episodes/{k}/short.json' if os.path.exists(f'episodes/{k}/short.json') else f'episodes/{k}/long.json'
 ep = json.load(open(epf))
 audio.lock_model(ep)
 tp = f"src/episodes/{ep['id']}.timeline.json"
