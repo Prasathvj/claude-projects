@@ -462,7 +462,7 @@ SC.scenePulses = root => {                          // both gates fire short mag
   const cam = el('g', {}, root);
   const g1 = makeGate(cam, -330, -60), g2 = makeGate(cam, 330, -60);
   const wl = wavesFrom(cam, 4, '#5EEAD4'), wr = wavesFrom(cam, 4, '#5EEAD4');
-  const lab = label(cam, 0, -520, D.L.mpulses, { stroke: '#5EEAD4', fs: 44 });
+  const lab = label(cam, 0, -250, D.L.mpulses, { stroke: '#5EEAD4', fs: 44 });
   const bar = makeBar(cam, 430);
   return t => {
     const t0 = D.BS[1];
@@ -470,7 +470,7 @@ SC.scenePulses = root => {                          // both gates fire short mag
     const on = lin(t, D.CUE.gates2, D.CUE.gates2 + .3), beat = ((t - t0) * 150 % 260) < 80;   // waves only while the bar shows a pulse
     arcs(wl, t, -300, -60, 1, on * (beat ? 1 : .25), 1.6, 300); arcs(wr, t, 300, -60, -1, on * (beat ? 1 : .25), 1.6, 300);
     for (const g of [g1, g2]) g.tg.setAttribute('opacity', on * (beat ? .8 : .15));
-    pop(lab, t, D.CUE.pulses, 'translate(0,-520)');
+    pop(lab, t, D.CUE.pulses, 'translate(0,-250)');
     bar.g.setAttribute('opacity', lin(t, D.CUE.pulses - .3, D.CUE.pulses)); bar.update(t - t0);
   };
 };
@@ -534,7 +534,7 @@ SC.sceneListen = root => {                          // the gate listens in the s
   const lis = label(cam, -130, -250, D.L.listen, { stroke: '#FBBF24', fill: '#FBBF24', fs: 36 });
   const bag = makeBag(cam);
   const ws = wavesFrom(cam, 3, '#F87736');
-  const al = label(cam, 0, -560, D.L.alarm + '!', { stroke: '#EF4444', fill: '#EF4444', fs: 80 });
+  const al = label(cam, 0, -470, D.L.alarm + '!', { stroke: '#EF4444', fill: '#EF4444', fs: 80 });
   const bar = makeBar(cam, 430);
   return t => {
     const t0 = D.BS[4], A = t > D.CUE.alarm2 - .05, blink = A ? (Math.sin((t - D.CUE.alarm2) * 14) > 0 ? 1 : .35) : 0;
@@ -543,7 +543,7 @@ SC.sceneListen = root => {                          // the gate listens in the s
     pop(ear, t, D.CUE.listen, 'translate(-330,-250)'); pop(lis, t, D.CUE.listen + .1, 'translate(-80,-250)');
     arcs(ws, t, -10, 140, -1, t > D.CUE.hear && t < D.CUE.alarm2 + .4 ? 1 : 0, 1.4, 300);
     for (const g of [g1, g2]) { g.glow.setAttribute('opacity', blink); g.bar.setAttribute('fill', A ? '#EF4444' : '#5F6873'); }
-    pop(al, t, D.CUE.alarm2, 'translate(0,-560)');
+    pop(al, t, D.CUE.alarm2, 'translate(0,-470)');
     $('flash').style.opacity = A && t < D.CUE.alarm2 + .08 ? .3 : 0;
     bar.update(t - t0, 1, lin(t, D.CUE.silence - .2, D.CUE.silence + .1));
   };
@@ -565,7 +565,7 @@ SC.sceneRF = root => {                              // other stores: a flat coil
   const note = el('g', {}, cam); icon(note, 'music-note-fill', -70, 0, 80, '#FBBF24'); label(note, 120, 14, D.L.diff, { stroke: '#FBBF24', fs: 34 });
   return t => {
     const t0 = D.BS[5];
-    set(cam, { transform: `translate(540,740) scale(${1.05 + .05 * eio(lin(t, t0, D.BS[6]))})` });
+    set(cam, { transform: `translate(540,620) scale(${1.05 + .05 * eio(lin(t, t0, D.BS[6]))})` });
     const k = eo(lin(t, t0, D.CUE.coil + .3)); set(st, { transform: `rotate(${-8 + 8 * k}) scale(${.8 + .2 * k})` });
     pop(cl, t, D.CUE.coil, 'translate(0,-320)'); pop(mh, t, D.CUE.mhz, 'translate(0,320)');
     let p = ''; const fr = .02 + .05 * (.5 + .5 * Math.sin(t * 2.2));      // sweeping frequency from the left edge
@@ -661,18 +661,18 @@ def load(p):
     r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(p), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(r, dtype=np.float32).reshape(-1, 2).copy()
 C = CUE
-SFX = {1: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
+SFX = {1: lambda: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
           [('snap', C['snip'] - .03, .8), ('impact', C['burst'] - .05, .7), ('hiss', C['burst'], .35), ('scan', C['reveal'], .35),
            ('pop', C['vials'], .4), ('pop', C['vials'] + .12, .35), ('pop', C['inklabel'], .35), ('servo', C['pull'] + .1, .4),
            ('glitch', C['crack'], .55), ('snap', C['crack'], .6), ('thud', C['stain'] - .1, .55), ('stamp', C['cross'], .6),
            ('hum', C['magnet'], .4), ('lock', C['lock'], .55), ('click', C['free'], .6), ('ding', C['free'] + .2, .4),
            ('chirp', C['hidden'], .4), ('ping', C['gates'], .4), ('error', C['alarm'], .55), ('riser', C['card'] - .6, .35), ('impact', C['card'], .45)],
-       2: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
+       2: lambda: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
           [('glitch', .05, .4), ('impact', .85, .4), ('servo', 1.0, .3), ('error', C['door'], .3), ('hum', C['gates2'], .35),
            ('ping', C['pulses'], .35), ('scan', C['strip'], .4), ('chirp', C['fork'], .4), ('tick', C['khz'], .3), ('ding', C['khz'] + .9, .35),
            ('chirp', C['ring'], .35), ('hum', C['keeps'], .35), ('ping', C['listen'], .35), ('chirp', C['hear'], .4), ('error', C['alarm2'], .6),
            ('pop', C['coil'], .4), ('scan', C['mhz'], .35), ('chirp', C['same'], .35), ('ding', C['note'], .35), ('error', C['beep'], .45),
-           ('pop', C['sub'], .4), ('click', C['sub'] + .7, .7), ('ding', C['sub'] + .75, .45)]}[PART]
+           ('pop', C['sub'], .4), ('click', C['sub'] + .7, .7), ('ding', C['sub'] + .75, .45)]}[PART]()
 n = int(DUR * SR); mix = np.zeros((n, 2), np.float32)
 vo = load('public/' + tl['vo'])[:n]; mix[:len(vo)] += vo
 mu = load('public/' + tl['music'])[:n] * .12; mix[:len(mu)] += mu
