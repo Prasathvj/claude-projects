@@ -1,5 +1,5 @@
 # plug01ta Short (Tamil version of plug01, Indian 3-pin plug): upload package for TechDecoded தமிழ்
-Draft for owner approval. Do not upload before approval.
+Video APPROVED by the owner (8 Dec). Title, description and on-screen Tamil headings written by Claude; video approved with them.
 
 - Video: `release/plug01ta/plug01ta_short.mp4` (1080x1920, 30 fps)
 - Cover: `release/plug01ta/plug01ta_cover.jpg` ("வேணும்னே செஞ்சது", white + yellow text)

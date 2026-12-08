@@ -37,8 +37,12 @@
   {
    "text": "So the beep isn't the gate finding you. It's your shopping, still ringing.",
    "dir": "satisfying close"
+  },
+  {
+   "text": "Subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "warm, confident sign-off"
   }
  ],
  "theme": "dark",
- "subscribe_line": false
+ "subscribe_line": true
 }

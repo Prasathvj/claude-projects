@@ -18,6 +18,7 @@
 | Mon 7 Dec | 12:30 PM | swe01 Google 75% (Short) | https://www.youtube.com/watch?v=62A_fnyPom8 |
 | Tue 8 Dec | 12:30 PM | job02 TCS/Infosys (Short) | https://www.youtube.com/watch?v=PRo568PbuLM |
 | Tue 8 Dec | 5:30 PM | ep04 Google code (long) | https://www.youtube.com/watch?v=o9ERVTXX52w |
+| Tue 8 Dec | 9:30 PM | plug01 Plug ground pin (Short) | https://www.youtube.com/watch?v=bhEO2vj6pyw |
 | Fri 11 Dec | 12:30 PM | ai01 ChatGPT tokens (Short) | https://www.youtube.com/watch?v=1lw-amQnTZ4 |
 | Sat 12 Dec | 5:30 PM | ep05 ChatGPT (long) | https://www.youtube.com/watch?v=gPW1d7ic7eY |
 | Mon 14 Dec | 12:30 PM | qnt01 Willow (Short) | https://www.youtube.com/watch?v=kVYQnFPb4EY |
