@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'TA';src:url('fonts/catamaran-tamil-900-normal.woff2')}
+@font-face{font-family:'Anton';src:url('fonts/anton-latin-400-normal.woff2')}
+@font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
+*{margin:0;box-sizing:border-box} body{width:1920px;height:1080px;position:relative;overflow:hidden;background:#000}
+.ph{position:absolute;left:-60px;top:-210px;width:2040px;height:1530px;object-fit:cover;filter:saturate(1.15) contrast(1.12) brightness(.9)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.94) 0%,rgba(5,7,13,.85) 34%,rgba(5,7,13,.25) 58%,rgba(5,7,13,0) 70%),radial-gradient(circle at 76% 36%,rgba(0,0,0,0) 12%,rgba(0,0,0,.45) 60%)}
+.t{position:absolute;white-space:nowrap} #max{position:absolute;left:30px;top:560px;filter:drop-shadow(0 20px 20px rgba(0,0,0,.6))}
+</style><script src="/host/host.js"></script></head><body>
+<img class="ph" src="photo_usb_busstop.jpg">
+<div class="shade"></div>
+<svg style="position:absolute;left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><filter id="gl"><feGaussianBlur stdDeviation="22"/></filter></defs>
+<circle cx="1500" cy="420" r="190" fill="none" stroke="#EF4444" stroke-width="60" opacity=".45" filter="url(#gl)"/>
+<circle cx="1500" cy="420" r="190" fill="none" stroke="#EF4444" stroke-width="16"/>
+<path d="M1560 470 C1620 700 1700 900 1770 1100" fill="none" stroke="#EF4444" stroke-width="26" opacity=".55" filter="url(#gl)"/>
+<g transform="translate(1660 640)"><rect x="-70" y="-60" width="140" height="120" rx="14" fill="#111827" stroke="#EF4444" stroke-width="8"/>
+<rect x="-98" y="-46" width="28" height="10" fill="#9CA3AF"/><rect x="70" y="-46" width="28" height="10" fill="#9CA3AF"/><rect x="-98" y="-22" width="28" height="10" fill="#9CA3AF"/><rect x="70" y="-22" width="28" height="10" fill="#9CA3AF"/><rect x="-98" y="2" width="28" height="10" fill="#9CA3AF"/><rect x="70" y="2" width="28" height="10" fill="#9CA3AF"/><rect x="-98" y="26" width="28" height="10" fill="#9CA3AF"/><rect x="70" y="26" width="28" height="10" fill="#9CA3AF"/><rect x="-98" y="50" width="28" height="10" fill="#9CA3AF"/><rect x="70" y="50" width="28" height="10" fill="#9CA3AF"/>
+<circle r="30" fill="#EF4444"/><text x="0" y="110" text-anchor="middle" font-family="Mont" font-weight="900" font-size="36" fill="#FFFFFF" stroke="#05070D" stroke-width="8" paint-order="stroke">HIDDEN CHIP?</text></g>
+<path d="M1010 300 C 1150 250 1250 270 1310 330" fill="none" stroke="#FBBF24" stroke-width="22" stroke-linecap="round"/>
+<path d="M1255 300 L1318 338 L1270 392" fill="none" stroke="#FBBF24" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><div class="t" style="left:60px;top:40px;font:900 170px/1 'TA';color:#FBBF24;text-shadow:8px 8px 0 #7F1D1D">இதுல</div><div class="t" style="left:60px;top:230px;font:900 140px/1 'TA';color:#FFFFFF;text-shadow:8px 8px 0 #EF4444">சார்ஜ்</div><div class="t" style="left:60px;top:390px;font:900 120px/1 'TA';color:#FFFFFF;text-shadow:8px 8px 0 #EF4444">போடாதீங்க!</div>
+<div id="max"></div><script>document.getElementById('max').innerHTML=HOST.render(Object.assign({char:{skin:'#F0C4A0',hair:'messy',hairCol:'#5A3A26',glasses:'round',hood:'down',top:'#FF6B00',topS:'#D85E25',phones:'none',beard:'stubble'},w:400,h:520},{brows:'high',eyes:'wide',mouth:'shock',arms:'hands-up',extra:['bang']}));</script>
+</body></html>

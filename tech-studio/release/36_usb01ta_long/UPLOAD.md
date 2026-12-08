@@ -41,3 +41,5 @@ SEO note (vidIQ, 5 Dec 2026, India): "juice jacking" and all related phrases (ex
 **Thumbnails:** thumbnail_a.jpg (dark: "இதுல சார்ஜ் போடாதீங்க!") and thumbnail_b.jpg (cream: "FREE CHARGING = பேங்க் காலி?"); use one, A/B test the other with YouTube Test & Compare.
 
 **Thumbnail v5 (8 Dec, after low CTR):** thumbnail_v5.jpg: one focal object (USB port with red eyes inside), 2–3 words, arrow, Max reacting. Old thumbnail scored 26/100 on vidIQ (cluttered, no focal point, no mystery). Use v5 now; Test & Compare against the old one.
+
+**Thumbnail (photo, 8 Dec):** thumbnail_photo.jpg: real public USB charging point (bus stop, Paris) with red highlight, "hidden chip?" overlay and Max. Photo credit for the description: "Thumbnail photo: DeveshT, Public USB charging points at Bus Stops in Paris (Wikimedia Commons, CC0)". Test & Compare: photo vs v5.
