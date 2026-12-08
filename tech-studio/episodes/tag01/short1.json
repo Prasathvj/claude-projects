@@ -33,11 +33,8 @@
   {
    "text": "How does the door know you didn't pay? That's Part 2.",
    "dir": "cliffhanger, rising"
-  },
-  {
-   "text": "Subscribe to TechDecoded with Max for more tech, decoded.",
-   "dir": "warm, brief sign-off",
-   "optional": "owner rule; drop if the owner approves no subscribe line"
   }
- ]
+ ],
+ "theme": "dark",
+ "subscribe_line": false
 }
