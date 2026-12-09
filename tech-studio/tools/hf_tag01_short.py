@@ -50,7 +50,10 @@ CUES = {
 # per-language cue overrides: name -> word index inside the cue's beat (int) or seconds from the beat start (float)
 CUE_LANG = {'en': {}, 'ta': {
     1: {'snip': 4, 'burst': 7, 'reveal': 1, 'vials': 3, 'inklabel': 6, 'pull': 0, 'crack': 7, 'stain': 8, 'cross': 11,
-        'magnet': 4, 'lock': 7, 'free': 9, 'hidden': 3, 'gates': 8, 'alarm': 0, 'card': 6}}}
+        'magnet': 4, 'lock': 7, 'free': 9, 'hidden': 3, 'gates': 8, 'alarm': 0, 'card': 6},
+    2: {'door': 5, 'gates2': 3, 'pulses': 8, 'strip': 3, 'fork': 7, 'khz': 12, 'ring': 3, 'stops': 6, 'keeps': 12,
+        'listen': 4, 'silence': 1, 'hear': 7, 'alarm2': 9, 'coil': 7, 'mhz': 3, 'same': 11, 'note': 13, 'beep': 2,
+        'shopping': 8, 'sub': 6, 'chan': 4}}}
 LABELS = {
     'en': {'part': f'PART {PART}', 'illus': 'ILLUSTRATION', 'vial': 'GLASS VIAL', 'ink': 'PERMANENT INK', 'force': 'FORCE',
            'ruined': 'RUINED', 'price': 'PRICE', 'magnet': 'MAGNET', 'checkout': 'CHECKOUT', 'lock': 'HIDDEN LOCK',
@@ -61,7 +64,9 @@ LABELS = {
            'chan': 'TechDecoded with Max', 'subscribe': 'SUBSCRIBE', 'subscribed': 'SUBSCRIBED'},
     'ta': {'illus': 'விளக்கப்படம்', 'vial': 'கண்ணாடி குப்பி', 'ink': 'அழியாத INK', 'force': 'வலுக்கட்டாயமா', 'ruined': 'வீண்!',
            'price': 'விலை', 'checkout': 'BILLING', 'lock': 'ரகசிய LOCK', 'free': 'வெளியே', 'hidden': 'இன்னொரு பாகம்',
-           'exit': 'வாசல்', 'nextsub': 'கதவுக்கு எப்படித் தெரியும்?', 'chan': 'TechDecoded தமிழ்'},  # falls back to English per key
+           'exit': 'வாசல்', 'nextsub': 'கதவுக்கு எப்படித் தெரியும்?', 'chan': 'TechDecoded தமிழ்',
+           'gap': 'இடைவெளி', 'mpulses': 'MAGNETIC PULSE', 'persec': 'ஒரு second-க்கு', 'still': 'இன்னும் அதிருது',
+           'listen': 'கேட்குது', 'same': 'அதே TRICK', 'diff': 'வேற சுருதி'},  # falls back to English per key
 }
 L = {**LABELS['en'], **LABELS.get(LANG, {})}
 
