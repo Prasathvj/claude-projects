@@ -1,7 +1,7 @@
 # fin03ta Short (Tamil version of fin03): upload package for TechDecoded தமிழ்
 **Status:** rendered 10 Dec 2026, **waiting for owner review**. Not uploaded. Pick the cover frame `release/fin03ta/fin03ta_cover.jpg` ("ரொம்ப தடிமன்") in the YouTube app. Title, description and on-screen Tamil headings written by Claude.
 
-- Video: `release/fin03ta/fin03ta_short.mp4` (__DUR__ s, 1080x1920, 30 fps)
+- Video: `release/fin03ta/fin03ta_short.mp4` (42.2 s, 1080x1920, 30 fps)
 - Cover: `release/fin03ta/fin03ta_cover.jpg` ("ரொம்ப தடிமன்", white + yellow, no orange text, no Max)
 - Build: audio.py (engine eleven) → align_ta.py → check_vo_ta.py PASS (judge gemini-3.5-flash-lite; the other judge models were out of daily quota; all 8 transcripts also read by hand) → `THEME=charcoal GRID=plain python3 tools/hf_fin03_short.py fin03ta`
 - Voice: **ElevenLabs cloned "Orus"** (NMm2NMKOrl143L6FTWMB, eleven_v4, Tamil), one request per line, 626 characters (owner asked for ElevenLabs, 10 Dec). One voice for the whole video. No Max. Spoken like + subscribe line + like/subscribe outro.
