@@ -6,7 +6,7 @@ The Tamil channel is not connected to vidIQ: upload in YouTube Studio, or connec
 SEO note: India is the top market for "security tag" (29% of ~47k monthly searches, vidIQ 9 Dec). No "remove security tag" keywords on purpose.
 
 ## Part 2
-- **Video:** `release/tag01ta_part2/TechDecoded_tag01ta_short2.mp4` (48.0 s, 1080x1920; ends with the Tamil subscribe line)
+- **Video:** `release/tag01ta_part2/TechDecoded_tag01ta_short2.mp4` (49.4 s, 1080x1920; ends with the Tamil like + subscribe line and an animated like + subscribe outro)
 - **Title:** நீங்க பணம் கட்டலைன்னு கதவுக்கு எப்படித் தெரியும்? (Part 2) #shorts
 
 **Description:**
