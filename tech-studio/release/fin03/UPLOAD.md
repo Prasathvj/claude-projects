@@ -1,7 +1,7 @@
 # fin03 Short (English): upload package for TechDecoded with Max
 **Status:** rendered 10 Dec, waiting for the owner's review. **Not uploaded.** After approval: upload, then pin the comment below and pick the cover frame in the YouTube app ("TOO THICK", `release/fin03/fin03_cover.jpg`).
 
-- **Video:** `release/fin03/fin03_short.mp4` (__DUR__ s, 1080x1920, 30 fps)
+- **Video:** `release/fin03/fin03_short.mp4` (29.7 s, 1080x1920, 30 fps)
 - **Cover:** `release/fin03/fin03_cover.jpg` ("TOO THICK"; white + yellow text, no orange text, no Max)
 - **Build:** audio.py → align.py → check_vo.py PASS → `THEME=charcoal GRID=plain python3 tools/hf_fin03_short.py fin03` (the same generator has the `fin03ta` config for the Tamil version)
 - **Voice:** Gemini "Orus", gemini-3.1-flash-tts-preview, line by line, tempo 1.0. No Max. Spoken like + subscribe line + like/subscribe outro (FINANCE SHORTS rule, owner 10 Dec).
