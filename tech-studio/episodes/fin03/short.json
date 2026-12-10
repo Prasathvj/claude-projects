@@ -1,0 +1,43 @@
+{
+ "format": "vertical",
+ "profile": "fast",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "batch": 1,
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": false,
+ "beats": [
+  {
+   "text": "Ever wonder why an ATM almost never gives you two notes stuck together?",
+   "dir": "Cut-away ATM in frame 1; two notes stuck together, red ?"
+  },
+  {
+   "text": "Inside are locked cassettes, each holding one kind of note.",
+   "dir": "Cassettes slide out, each labelled with one note value"
+  },
+  {
+   "text": "Rollers pull notes off the stack, one at a time.",
+   "dir": "Rollers spin; a single note feeds out"
+  },
+  {
+   "text": "Then every note passes a sensor that measures its thickness.",
+   "dir": "Note slides under a sensor; a thickness gauge reads '1 note'"
+  },
+  {
+   "text": "Too thick? That means two notes stuck together.",
+   "dir": "Gauge jumps to '2 notes', turns red"
+  },
+  {
+   "text": "Those go into a separate reject bin, and the machine picks again.",
+   "dir": "The double note drops into a 'REJECT' bin; rollers pick again"
+  },
+  {
+   "text": "So that little pause before your cash comes out? The machine is checking its own work.",
+   "dir": "Cash slot opens; label 'CHECKED'"
+  }
+ ]
+}

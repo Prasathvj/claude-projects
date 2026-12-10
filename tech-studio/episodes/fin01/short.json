@@ -1,0 +1,43 @@
+{
+ "format": "vertical",
+ "profile": "fast",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "batch": 1,
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": false,
+ "beats": [
+  {
+   "text": "You tap your card. In about two seconds, a whole chain of banks talks about you.",
+   "dir": "Card taps terminal in frame 1; a pulse leaves the terminal"
+  },
+  {
+   "text": "The terminal sends a request to the shop's bank.",
+   "dir": "Arrow: terminal to 'Shop's bank'"
+  },
+  {
+   "text": "That bank passes it to the card network, like Visa or Mastercard.",
+   "dir": "Arrow on to a network hub"
+  },
+  {
+   "text": "The network finds your bank. Your bank checks your balance and fraud signals, and says yes or no.",
+   "dir": "Arrow to 'Your bank'; balance and shield icons tick; a green YES"
+  },
+  {
+   "text": "Your card's chip also makes a one-time code, so a copy of this tap is useless next time.",
+   "dir": "Close-up of chip; a code flashes, then shows as 'USED'"
+  },
+  {
+   "text": "Here's the twist: when it says Approved, no money has moved yet.",
+   "dir": "Screen 'APPROVED'; the money stack stays still in your bank"
+  },
+  {
+   "text": "The real money usually settles later, often the next business day. That beep is a promise.",
+   "dir": "Calendar flips to the next day; the money moves; the beep icon is labelled 'PROMISE'"
+  }
+ ]
+}

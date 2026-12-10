@@ -1,0 +1,43 @@
+{
+ "format": "vertical",
+ "profile": "tamil",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "batch": 4,
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": false,
+ "beats": [
+  {
+   "text": "நீங்க card-ஐ tap பண்றீங்க. ரெண்டே second-ல, நிறைய bank-கள் உங்களைப் பத்தி பேசிக்கிது.",
+   "dir": ""
+  },
+  {
+   "text": "Machine முதல்ல கடையோட bank-க்கு ஒரு request அனுப்பும்.",
+   "dir": ""
+  },
+  {
+   "text": "அந்த bank அதை Visa, Mastercard, RuPay மாதிரி card network-க்கு அனுப்பும்.",
+   "dir": ""
+  },
+  {
+   "text": "Network உங்க bank-ஐ கண்டுபிடிக்கும். உங்க bank balance-ஐயும் fraud-ஐயும் check பண்ணி, சரி இல்லன்னா முடியாதுன்னு சொல்லும்.",
+   "dir": ""
+  },
+  {
+   "text": "உங்க card chip ஒவ்வொரு தடவையும் ஒரு புது code உருவாக்கும். அதனால இந்த tap-ஐ copy பண்ணாலும் அடுத்த தடவை வேலை செய்யாது.",
+   "dir": ""
+  },
+  {
+   "text": "இதுல ஒரு twist இருக்கு: Approved-னு வந்தாலும், பணம் இன்னும் நகரவே இல்ல.",
+   "dir": ""
+  },
+  {
+   "text": "உண்மையான பணம் பெரும்பாலும் அடுத்த வேலை நாள்ல தான் போகும். அந்த beep ஒரு வாக்குறுதி தான்.",
+   "dir": ""
+  }
+ ]
+}
