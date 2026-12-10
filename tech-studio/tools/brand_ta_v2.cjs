@@ -9,7 +9,7 @@ const path = require('path');
   const jobs = [];
   for (const k of [1, 2, 3]) jobs.push([`logo${k}`, 800, 800, `logo${k}_800x800.png`, false], [`wm${k}`, 150, 150, `watermark${k}_150x150.png`, true],
                                          [`banner&k=${k}`, 2560, 1440, `banner_logo${k}_2560x1440.png`, false]);
-  for (const k of [4, 5, 6, 7, 8, 9, 10, 11]) jobs.push([`logo${k}`, 800, 800, `logo${k}_800x800.png`, false], [`banner&k=${k}`, 2560, 1440, `banner_logo${k}_2560x1440.png`, false]);
+  for (const k of [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]) jobs.push([`logo${k}`, 800, 800, `logo${k}_800x800.png`, false], [`banner&k=${k}`, 2560, 1440, `banner_logo${k}_2560x1440.png`, false]);
   jobs.push(['banner&k=1&guide=1', 2560, 1440, 'banner_safe_area_guide.png', false]);
   for (const [m, w, h, f, tr] of jobs) {
     const p = await b.newPage({ viewport: { width: w, height: h } });

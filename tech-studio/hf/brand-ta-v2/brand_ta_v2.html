@@ -28,6 +28,8 @@ function defs(){const d=el('defs',{});
   <linearGradient id="vib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
   <linearGradient id="aurh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#818CF8"/><stop offset="1" stop-color="#E879F9"/></linearGradient>
   <radialGradient id="cubebg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#070B1A"/></radialGradient>
+  <radialGradient id="navy" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1B2547"/><stop offset="1" stop-color="#060A18"/></radialGradient>
+  <radialGradient id="teal" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#115E59"/><stop offset="1" stop-color="#03201E"/></radialGradient>
   <clipPath id="tileclip"><rect width="800" height="800" rx="150"/></clipPath>
   <filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
@@ -112,8 +114,69 @@ function mark11(g){ // 3D cube: T and D on the faces
   const R=el('g',{transform:`translate(${c},400) skewY(-30)`},G);el('text',{x:a/2,y:a*.86,'text-anchor':'middle','font-family':'Mont','font-weight':900,'font-size':170,fill:'#22D3EE'},R,'D');
   el('path',{d:`M${c} ${400-2*h} L${c+a} ${400-h} L${c} ${400} L${c-a} ${400-h} Z M${c} 400 V${400+a*1.15}`,stroke:'#fff','stroke-opacity':.35,'stroke-width':4,fill:'none'},G);
   G.setAttribute('transform','translate(0,30)')}
-const OWNBG={8:1,9:1,10:1,11:1};
-const MARKS={1:mark1,2:mark2,3:mark3,4:mark4,5:mark5,6:mark6,7:mark7,8:mark8,9:mark9,10:mark10,11:mark11};
+function bgGlow(g,base,glow,gx=400,gy=420){el('rect',{width:800,height:800,fill:base},g);el('circle',{cx:gx,cy:gy,r:300,fill:glow,opacity:.45,filter:'url(#soft)'},g)}
+function node(G,x,y,r,col){el('circle',{cx:x,cy:y,r:r,fill:'#0B1020',stroke:col,'stroke-width':r*.55},G)}
+function mark12(g){ // circuit gopuram: temple tower as glowing circuit tiers
+  bgGlow(g,'url(#navy)','#F59E0B',400,470);
+  const G=el('g',{},g),tiers=6,yb=650,yt=250;
+  // side traces from the base
+  for(const [d,e] of [['M175 650 H110 V560',[110,560]],['M625 650 H690 V560',[690,560]],['M240 650 V720 H170',[170,720]],['M560 650 V720 H630',[630,720]]]){
+    el('path',{d,stroke:'url(#sun)','stroke-width':12,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},G);node(G,e[0],e[1],14,'#FBBF24')}
+  for(let i=0;i<tiers;i++){const y1=yb-i*(yb-yt)/tiers,y0=y1-(yb-yt)/tiers,w1=470-i*58,w0=w1-46;
+    el('path',{d:`M${400-w1/2} ${y1} L${400-w0/2} ${y0+6} L${400+w0/2} ${y0+6} L${400+w1/2} ${y1} Z`,fill:i%2?'#1A2340':'#141B33',stroke:'url(#sun)','stroke-width':7,'stroke-linejoin':'round'},G);
+    el('rect',{x:400-w1/2-10,y:y1-8,width:w1+20,height:12,rx:6,fill:'url(#sun)'},G);
+    const n=Math.max(1,Math.floor(w0/62));for(let k=0;k<n;k++){const x=400-w0/2+(k+.5)*w0/n;el('rect',{x:x-8,y:y0+18,width:16,height:Math.max(10,(y1-y0)-34),rx:5,fill:'#FDE68A',opacity:.85,filter:'url(#gl)'},G)}}
+  // kalasam on top
+  el('rect',{x:300,y:yt-26,width:200,height:22,rx:8,fill:'url(#sun)'},G);
+  for(const x of [330,400,470]){el('path',{d:`M${x-18} ${yt-26} Q${x-22} ${yt-62} ${x} ${yt-78} Q${x+22} ${yt-62} ${x+18} ${yt-26} Z`,fill:'url(#sun)'},G);el('circle',{cx:x,cy:yt-92,r:11,fill:'#FFF7D6',filter:'url(#gl)'},G)}
+  // entrance: power symbol
+  el('path',{d:'M372 650 V600 Q400 568 428 600 V650 Z',fill:'#0B1020',stroke:'#FBBF24','stroke-width':6},G)}
+function mark13(g){ // peacock feather, barbs are circuit traces
+  bgGlow(g,'url(#navy)','#14B8A6',430,330);
+  const G=el('g',{},g);
+  el('path',{d:'M250 720 Q330 520 455 330',stroke:'#E5E7EB','stroke-width':10,fill:'none','stroke-linecap':'round'},G);
+  for(let i=0;i<9;i++){const u=.12+i*.09,x=250+(455-250)*u+ (1-u)*u*160*0,y=720-(720-330)*u;
+    for(const sd of [-1,1]){const L=70+i*12,ang=Math.atan2(-390,205)+sd*1.05;const x2=x+Math.cos(ang)*L,y2=y+Math.sin(ang)*L;
+      el('path',{d:`M${x} ${y} L${(x+x2)/2} ${(y+y2)/2} L${x2} ${y2-14}`,stroke:i%2?'#22C55E':'#14B8A6','stroke-width':7,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.85},G);
+      el('circle',{cx:x2,cy:y2-14,r:8,fill:i%2?'#86EFAC':'#5EEAD4'},G)}}
+  const E=el('g',{transform:'translate(470,300) rotate(32)'},G);
+  el('ellipse',{rx:150,ry:190,fill:'#B45309',opacity:.95,filter:'url(#gl)'},E);
+  el('ellipse',{rx:128,ry:166,fill:'#16A34A'},E);
+  el('ellipse',{rx:100,ry:132,fill:'#FBBF24'},E);
+  el('ellipse',{rx:82,ry:110,fill:'#0EA5E9'},E);
+  el('ellipse',{cy:12,rx:58,ry:76,fill:'#1E3A8A'},E);
+  el('ellipse',{cy:22,rx:30,ry:40,fill:'#0B1020'},E);
+  el('path',{d:'M-14 10 h28 M0 -4 v28',stroke:'#5EEAD4','stroke-width':6,'stroke-linecap':'round'},E);
+  G.setAttribute('transform','translate(-30,20)')}
+function mark14(g){ // decode eye: kajal-lined eye, aperture iris, scan beam
+  bgGlow(g,'url(#navy)','#6366F1',400,400);
+  const G=el('g',{},g);
+  const eye='M130 410 Q400 170 670 400 Q400 620 130 410 Z';
+  el('clipPath',{id:'eyeclip'},G).appendChild(Object.assign(document.createElementNS(NS,'path'),{})).setAttribute('d',eye);
+  el('path',{d:eye,fill:'#F8FAFC'},G);
+  const I=el('g',{'clip-path':'url(#eyeclip)'},G);
+  el('circle',{cx:400,cy:400,r:150,fill:'url(#aur)'},I);
+  for(let k=0;k<6;k++)el('path',{d:'M400 400 L470 290 L520 340 Z',fill:'#0B1020',opacity:.55,transform:`rotate(${k*60} 400 400)`},I);
+  el('circle',{cx:400,cy:400,r:56,fill:'#0B1020'},I);el('circle',{cx:440,cy:360,r:20,fill:'#fff',opacity:.9},I);
+  el('rect',{x:100,y:452,width:600,height:10,fill:'#22D3EE',opacity:.85,filter:'url(#gl)'},I);
+  el('path',{d:'M120 412 Q400 150 680 398 L742 330 Q700 372 672 382',stroke:'#0B1020','stroke-width':26,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},G);
+  el('path',{d:'M138 416 Q400 628 668 404',stroke:'#0B1020','stroke-width':10,fill:'none','stroke-linecap':'round'},G);
+  el('path',{d:'M120 412 Q400 150 680 398 L742 330',stroke:'url(#aurh)','stroke-width':6,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.8},G);
+  G.setAttribute('transform','translate(400,400) scale(.92) translate(-430,-400)')}
+function mark15(g){ // jasmine (malli) with a chip at its heart
+  bgGlow(g,'url(#teal)','#5EEAD4',400,400);
+  const G=el('g',{},g);
+  for(let k=0;k<8;k++){const a=k*45;
+    el('path',{d:'M400 400 L400 205',stroke:'#FBBF24','stroke-width':6,opacity:.0},G);
+    const tr=el('g',{transform:`rotate(${a+22.5} 400 400)`},G);
+    el('path',{d:'M400 330 V160 H430',stroke:'#5EEAD4','stroke-width':7,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.7},tr);el('circle',{cx:440,cy:160,r:10,fill:'#99F6E4'},tr)}
+  for(let k=0;k<5;k++){el('path',{d:'M400 395 C330 330 330 210 400 175 C470 210 470 330 400 395 Z',fill:'#FFFFFF',stroke:'#E2E8F0','stroke-width':4,transform:`rotate(${k*72} 400 400)`,filter:'url(#sh)'},G);
+    el('path',{d:'M400 380 C385 320 385 250 400 205',stroke:'#E5E7EB','stroke-width':4,fill:'none',transform:`rotate(${k*72} 400 400)`},G)}
+  el('rect',{x:352,y:352,width:96,height:96,rx:16,fill:'#0F172A',stroke:'url(#sun)','stroke-width':7},G);
+  for(const o of [-26,0,26])for(const [x1,y1,x2,y2] of [[352,400+o,336,400+o],[448,400+o,464,400+o],[400+o,352,400+o,336],[400+o,448,400+o,464]])el('line',{x1,y1,x2,y2,stroke:'#FBBF24','stroke-width':6,'stroke-linecap':'round'},G);
+  el('rect',{x:378,y:378,width:44,height:44,rx:8,fill:'url(#sun)',filter:'url(#gl)'},G)}
+const OWNBG={8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1};
+const MARKS={1:mark1,2:mark2,3:mark3,4:mark4,5:mark5,6:mark6,7:mark7,8:mark8,9:mark9,10:mark10,11:mark11,12:mark12,13:mark13,14:mark14,15:mark15};
 
 function logo(k){sv.setAttribute('width',800);sv.setAttribute('height',800);sv.setAttribute('viewBox','0 0 800 800');defs();
   if(!OWNBG[k]){el('rect',{width:800,height:800,fill:'url(#tile)'});
