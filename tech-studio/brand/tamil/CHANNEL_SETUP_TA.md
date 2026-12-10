@@ -1,6 +1,6 @@
 # TechDecoded தமிழ்: channel setup kit (24 Nov 2026)
 
-Sister channel of TechDecoded with Max, for Tamil viewers. PRIORITY: tech. Most videos are Tamil versions of our English
+Sister channel of TechDecoded with Max, for Tamil viewers. BRANDING v2 (owner, 2026-12-10): profile/banner/watermark use the `</த>` code-brackets logo (no Max), dark studio look; build with `FINAL=2 node tools/brand_ta_v2.cjs` (source hf/brand-ta-v2, other options in brand/tamil/v2). PRIORITY: tech. Most videos are Tamil versions of our English
 videos (same story, visuals and Max; Tamil script, voice, captions and headings).  Same host (Max), cream + orange look, Tamil voice (Gemini "Orus").
 Brand files are drawn in code: `hf/brand-ta/brand_ta.html` → `node tools/brand_ta.cjs` → this folder.
 
@@ -12,7 +12,7 @@ Brand files are drawn in code: `hf/brand-ta/brand_ta.html` → `node tools/brand
 | File | Upload where | Spec |
 |---|---|---|
 | `profile_800x800.png` | Customization → Branding → Picture | 800×800, shown as a circle; badge kept inside the circle |
-| `banner_2560x1440.png` | Customization → Branding → Banner image | 2560×1440; Max and text inside the 1546×423 safe area (visible on phones) |
+| `banner_2560x1440.png` | Customization → Branding → Banner image | 2560×1440; logo + text inside the 1546×423 safe area (visible on phones) |
 | `watermark_150x150.png` | Customization → Branding → Video watermark ("Entire video") | 150×150 transparent PNG |
 
 ## 3. Channel description (About)
