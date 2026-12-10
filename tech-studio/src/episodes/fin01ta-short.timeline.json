@@ -3,549 +3,549 @@
  "format": "vertical",
  "captions": "big",
  "fps": 30,
- "duration": 66.202,
+ "duration": 48.56,
  "vo": "fin01ta/fin01ta-short-vo.wav",
  "music": "fin01ta/fin01ta-short-music.wav",
  "beats": [
   {
-   "text": "\u0ba8\u0bc0\u0b99\u0bcd\u0b95 card-\u0b90 tap \u0baa\u0ba3\u0bcd\u0bb1\u0bc0\u0b99\u0bcd\u0b95. \u0bb0\u0bc6\u0ba3\u0bcd\u0b9f\u0bc7 second-\u0bb2, \u0ba8\u0bbf\u0bb1\u0bc8\u0baf bank-\u0b95\u0bb3\u0bcd \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc8\u0baa\u0bcd \u0baa\u0ba4\u0bcd\u0ba4\u0bbf \u0baa\u0bc7\u0b9a\u0bbf\u0b95\u0bcd\u0b95\u0bbf\u0ba4\u0bc1.",
+   "text": "நீங்க card-ஐ tap பண்றீங்க. ரெண்டே second-ல, நிறைய bank-கள் உங்களைப் பத்தி பேசிக்கிது.",
    "dir": "",
    "start": 0.25,
-   "vo": 12.3,
-   "dur": 12.55,
+   "vo": 5.31,
+   "dur": 5.56,
    "words": [
     {
-     "w": "\u0ba8\u0bc0\u0b99\u0bcd\u0b95",
-     "s": 0.0,
-     "e": 1.171
+     "w": "நீங்க",
+     "s": 0.03,
+     "e": 0.29
     },
     {
-     "w": "card-\u0b90",
-     "s": 1.171,
-     "e": 1.978
+     "w": "card-ஐ",
+     "s": 0.4,
+     "e": 0.79
     },
     {
      "w": "tap",
-     "s": 1.978,
-     "e": 2.57
-    },
-    {
-     "w": "\u0baa\u0ba3\u0bcd\u0bb1\u0bc0\u0b99\u0bcd\u0b95.",
-     "s": 2.68,
-     "e": 4.36
-    },
-    {
-     "w": "\u0bb0\u0bc6\u0ba3\u0bcd\u0b9f\u0bc7",
-     "s": 5.07,
-     "e": 5.442
-    },
-    {
-     "w": "second-\u0bb2,",
-     "s": 5.442,
-     "e": 5.89
-    },
-    {
-     "w": "\u0ba8\u0bbf\u0bb1\u0bc8\u0baf",
-     "s": 6.06,
-     "e": 7.218
-    },
-    {
-     "w": "bank-\u0b95\u0bb3\u0bcd",
-     "s": 7.218,
-     "e": 7.82
-    },
-    {
-     "w": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc8\u0baa\u0bcd",
-     "s": 7.99,
-     "e": 9.45
-    },
-    {
-     "w": "\u0baa\u0ba4\u0bcd\u0ba4\u0bbf",
-     "s": 9.51,
-     "e": 10.15
-    },
-    {
-     "w": "\u0baa\u0bc7\u0b9a\u0bbf\u0b95\u0bcd\u0b95\u0bbf\u0ba4\u0bc1.",
-     "s": 10.3,
-     "e": 12.26
-    }
-   ]
-  },
-  {
-   "text": "Machine \u0bae\u0bc1\u0ba4\u0bb2\u0bcd\u0bb2 \u0b95\u0b9f\u0bc8\u0baf\u0bcb\u0b9f bank-\u0b95\u0bcd\u0b95\u0bc1 \u0b92\u0bb0\u0bc1 request \u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
-   "dir": "",
-   "start": 12.8,
-   "vo": 5.94,
-   "dur": 6.19,
-   "words": [
-    {
-     "w": "Machine",
-     "s": 0.0,
-     "e": 0.51
-    },
-    {
-     "w": "\u0bae\u0bc1\u0ba4\u0bb2\u0bcd\u0bb2",
-     "s": 0.62,
-     "e": 1.64
-    },
-    {
-     "w": "\u0b95\u0b9f\u0bc8\u0baf\u0bcb\u0b9f",
-     "s": 2.12,
-     "e": 3.005
-    },
-    {
-     "w": "bank-\u0b95\u0bcd\u0b95\u0bc1",
-     "s": 3.005,
-     "e": 3.67
-    },
-    {
-     "w": "\u0b92\u0bb0\u0bc1",
-     "s": 3.67,
-     "e": 4.07
-    },
-    {
-     "w": "request",
-     "s": 4.19,
-     "e": 4.4
-    },
-    {
-     "w": "\u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
-     "s": 4.57,
-     "e": 5.93
-    }
-   ]
-  },
-  {
-   "text": "\u0b85\u0ba8\u0bcd\u0ba4 bank \u0b85\u0ba4\u0bc8 Visa, Mastercard, RuPay \u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf card network-\u0b95\u0bcd\u0b95\u0bc1 \u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
-   "dir": "",
-   "start": 18.99,
-   "vo": 4.315,
-   "dur": 4.565,
-   "words": [
-    {
-     "w": "\u0b85\u0ba8\u0bcd\u0ba4",
-     "s": 0.0,
-     "e": 0.372
-    },
-    {
-     "w": "bank",
-     "s": 0.372,
-     "e": 0.74
-    },
-    {
-     "w": "\u0b85\u0ba4\u0bc8",
-     "s": 0.8,
-     "e": 0.85
-    },
-    {
-     "w": "Visa,",
-     "s": 0.8,
-     "e": 1.25
-    },
-    {
-     "w": "Mastercard,",
-     "s": 1.48,
-     "e": 2.48
-    },
-    {
-     "w": "RuPay",
-     "s": 2.63,
-     "e": 2.862
-    },
-    {
-     "w": "\u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf",
-     "s": 2.862,
-     "e": 3.256
-    },
-    {
-     "w": "card",
-     "s": 3.256,
-     "e": 3.372
-    },
-    {
-     "w": "network-\u0b95\u0bcd\u0b95\u0bc1",
-     "s": 3.372,
-     "e": 3.778
-    },
-    {
-     "w": "\u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
-     "s": 3.778,
-     "e": 4.3
-    }
-   ]
-  },
-  {
-   "text": "Network \u0b89\u0b99\u0bcd\u0b95 bank-\u0b90 \u0b95\u0ba3\u0bcd\u0b9f\u0bc1\u0baa\u0bbf\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd. \u0b89\u0b99\u0bcd\u0b95 bank balance-\u0b90\u0baf\u0bc1\u0bae\u0bcd fraud-\u0b90\u0baf\u0bc1\u0bae\u0bcd check \u0baa\u0ba3\u0bcd\u0ba3\u0bbf, \u0b9a\u0bb0\u0bbf \u0b87\u0bb2\u0bcd\u0bb2\u0ba9\u0bcd\u0ba9\u0bbe \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bbe\u0ba4\u0bc1\u0ba9\u0bcd\u0ba9\u0bc1 \u0b9a\u0bca\u0bb2\u0bcd\u0bb2\u0bc1\u0bae\u0bcd.",
-   "dir": "",
-   "start": 23.555,
-   "vo": 20.051,
-   "dur": 20.301,
-   "words": [
-    {
-     "w": "Network",
-     "s": 0.0,
-     "e": 0.378
-    },
-    {
-     "w": "\u0b89\u0b99\u0bcd\u0b95",
-     "s": 0.378,
-     "e": 0.81
-    },
-    {
-     "w": "bank-\u0b90",
-     "s": 1.04,
-     "e": 1.228
-    },
-    {
-     "w": "\u0b95\u0ba3\u0bcd\u0b9f\u0bc1\u0baa\u0bbf\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
-     "s": 1.228,
-     "e": 2.55
-    },
-    {
-     "w": "\u0b89\u0b99\u0bcd\u0b95",
-     "s": 6.72,
-     "e": 7.42
-    },
-    {
-     "w": "bank",
-     "s": 7.55,
-     "e": 7.6
-    },
-    {
-     "w": "balance-\u0b90\u0baf\u0bc1\u0bae\u0bcd",
-     "s": 7.55,
-     "e": 8.94
-    },
-    {
-     "w": "fraud-\u0b90\u0baf\u0bc1\u0bae\u0bcd",
-     "s": 9.04,
-     "e": 9.78
-    },
-    {
-     "w": "check",
-     "s": 9.92,
-     "e": 9.97
-    },
-    {
-     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bbf,",
-     "s": 9.92,
-     "e": 10.85
-    },
-    {
-     "w": "\u0b9a\u0bb0\u0bbf",
-     "s": 14.36,
-     "e": 14.8
-    },
-    {
-     "w": "\u0b87\u0bb2\u0bcd\u0bb2\u0ba9\u0bcd\u0ba9\u0bbe",
-     "s": 14.91,
-     "e": 16.665
-    },
-    {
-     "w": "\u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bbe\u0ba4\u0bc1\u0ba9\u0bcd\u0ba9\u0bc1",
-     "s": 16.665,
-     "e": 18.79
-    },
-    {
-     "w": "\u0b9a\u0bca\u0bb2\u0bcd\u0bb2\u0bc1\u0bae\u0bcd.",
-     "s": 18.79,
-     "e": 20.05
-    }
-   ]
-  },
-  {
-   "text": "\u0b89\u0b99\u0bcd\u0b95 card chip \u0b92\u0bb5\u0bcd\u0bb5\u0bca\u0bb0\u0bc1 \u0ba4\u0b9f\u0bb5\u0bc8\u0baf\u0bc1\u0bae\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0bc1\u0ba4\u0bc1 code \u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd. \u0b85\u0ba4\u0ba9\u0bbe\u0bb2 \u0b87\u0ba8\u0bcd\u0ba4 tap-\u0b90 copy \u0baa\u0ba3\u0bcd\u0ba3\u0bbe\u0bb2\u0bc1\u0bae\u0bcd \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0ba4\u0b9f\u0bb5\u0bc8 \u0bb5\u0bc7\u0bb2\u0bc8 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bbe\u0ba4\u0bc1.",
-   "dir": "",
-   "start": 43.855,
-   "vo": 6.453,
-   "dur": 6.703,
-   "words": [
-    {
-     "w": "\u0b89\u0b99\u0bcd\u0b95",
-     "s": 0.0,
-     "e": 0.26
-    },
-    {
-     "w": "card",
-     "s": 0.32,
-     "e": 0.37
-    },
-    {
-     "w": "chip",
-     "s": 0.32,
-     "e": 0.8
-    },
-    {
-     "w": "\u0b92\u0bb5\u0bcd\u0bb5\u0bca\u0bb0\u0bc1",
-     "s": 0.86,
+     "s": 0.93,
      "e": 0.98
     },
     {
-     "w": "\u0ba4\u0b9f\u0bb5\u0bc8\u0baf\u0bc1\u0bae\u0bcd",
-     "s": 1.09,
-     "e": 1.722
+     "w": "பண்றீங்க.",
+     "s": 0.93,
+     "e": 1.58
     },
     {
-     "w": "\u0b92\u0bb0\u0bc1",
-     "s": 1.722,
-     "e": 2.07
+     "w": "ரெண்டே",
+     "s": 1.98,
+     "e": 2.367
     },
     {
-     "w": "\u0baa\u0bc1\u0ba4\u0bc1",
-     "s": 2.14,
-     "e": 2.32
+     "w": "second-ல,",
+     "s": 2.367,
+     "e": 2.833
     },
     {
-     "w": "code",
-     "s": 2.4,
-     "e": 2.45
+     "w": "நிறைய",
+     "s": 2.833,
+     "e": 3.11
     },
     {
-     "w": "\u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
-     "s": 2.4,
-     "e": 3.31
+     "w": "bank-கள்",
+     "s": 3.23,
+     "e": 3.62
     },
     {
-     "w": "\u0b85\u0ba4\u0ba9\u0bbe\u0bb2",
+     "w": "உங்களைப்",
      "s": 3.62,
-     "e": 4.12
+     "e": 4.207
     },
     {
-     "w": "\u0b87\u0ba8\u0bcd\u0ba4",
-     "s": 4.19,
-     "e": 4.24
+     "w": "பத்தி",
+     "s": 4.207,
+     "e": 4.54
     },
     {
-     "w": "tap-\u0b90",
-     "s": 4.19,
-     "e": 4.474
-    },
-    {
-     "w": "copy",
-     "s": 4.474,
-     "e": 4.666
-    },
-    {
-     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bbe\u0bb2\u0bc1\u0bae\u0bcd",
-     "s": 4.666,
-     "e": 5.088
-    },
-    {
-     "w": "\u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4",
-     "s": 5.088,
-     "e": 5.423
-    },
-    {
-     "w": "\u0ba4\u0b9f\u0bb5\u0bc8",
-     "s": 5.423,
-     "e": 5.749
-    },
-    {
-     "w": "\u0bb5\u0bc7\u0bb2\u0bc8",
-     "s": 5.749,
-     "e": 6.018
-    },
-    {
-     "w": "\u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bbe\u0ba4\u0bc1.",
-     "s": 6.018,
-     "e": 6.44
+     "w": "பேசிக்கிது.",
+     "s": 4.54,
+     "e": 5.26
     }
    ]
   },
   {
-   "text": "\u0b87\u0ba4\u0bc1\u0bb2 \u0b92\u0bb0\u0bc1 twist \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1: Approved-\u0ba9\u0bc1 \u0bb5\u0ba8\u0bcd\u0ba4\u0bbe\u0bb2\u0bc1\u0bae\u0bcd, \u0baa\u0ba3\u0bae\u0bcd \u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0ba8\u0b95\u0bb0\u0bb5\u0bc7 \u0b87\u0bb2\u0bcd\u0bb2.",
+   "text": "Machine முதல்ல கடையோட bank-க்கு ஒரு request அனுப்பும்.",
    "dir": "",
-   "start": 50.558,
-   "vo": 4.382,
-   "dur": 4.632,
+   "start": 5.81,
+   "vo": 3.72,
+   "dur": 3.97,
    "words": [
     {
-     "w": "\u0b87\u0ba4\u0bc1\u0bb2",
-     "s": 0.0,
-     "e": 0.31
-    },
-    {
-     "w": "\u0b92\u0bb0\u0bc1",
-     "s": 0.39,
+     "w": "Machine",
+     "s": 0.03,
      "e": 0.57
     },
     {
-     "w": "twist",
-     "s": 0.64,
-     "e": 0.69
+     "w": "முதல்ல",
+     "s": 0.72,
+     "e": 1.091
     },
     {
-     "w": "\u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1:",
-     "s": 0.64,
-     "e": 1.19
+     "w": "கடையோட",
+     "s": 1.091,
+     "e": 1.874
     },
     {
-     "w": "Approved-\u0ba9\u0bc1",
-     "s": 1.43,
-     "e": 2.05
+     "w": "bank-க்கு",
+     "s": 1.874,
+     "e": 2.283
     },
     {
-     "w": "\u0bb5\u0ba8\u0bcd\u0ba4\u0bbe\u0bb2\u0bc1\u0bae\u0bcd,",
-     "s": 2.05,
-     "e": 2.81
+     "w": "ஒரு",
+     "s": 2.283,
+     "e": 2.609
     },
     {
-     "w": "\u0baa\u0ba3\u0bae\u0bcd",
-     "s": 3.01,
-     "e": 3.34
-    },
-    {
-     "w": "\u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd",
-     "s": 3.45,
-     "e": 3.5
-    },
-    {
-     "w": "\u0ba8\u0b95\u0bb0\u0bb5\u0bc7",
-     "s": 3.45,
-     "e": 4.054
-    },
-    {
-     "w": "\u0b87\u0bb2\u0bcd\u0bb2.",
-     "s": 4.054,
-     "e": 4.37
-    }
-   ]
-  },
-  {
-   "text": "\u0b89\u0ba3\u0bcd\u0bae\u0bc8\u0baf\u0bbe\u0ba9 \u0baa\u0ba3\u0bae\u0bcd \u0baa\u0bc6\u0bb0\u0bc1\u0bae\u0bcd\u0baa\u0bbe\u0bb2\u0bc1\u0bae\u0bcd \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0bb2\u0bc8 \u0ba8\u0bbe\u0bb3\u0bcd\u0bb2 \u0ba4\u0bbe\u0ba9\u0bcd \u0baa\u0bcb\u0b95\u0bc1\u0bae\u0bcd. \u0b85\u0ba8\u0bcd\u0ba4 beep \u0b92\u0bb0\u0bc1 \u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bb1\u0bc1\u0ba4\u0bbf \u0ba4\u0bbe\u0ba9\u0bcd.",
-   "dir": "",
-   "start": 55.189,
-   "vo": 4.893,
-   "dur": 5.143,
-   "words": [
-    {
-     "w": "\u0b89\u0ba3\u0bcd\u0bae\u0bc8\u0baf\u0bbe\u0ba9",
-     "s": 0.0,
-     "e": 0.584
-    },
-    {
-     "w": "\u0baa\u0ba3\u0bae\u0bcd",
-     "s": 0.584,
-     "e": 0.84
-    },
-    {
-     "w": "\u0baa\u0bc6\u0bb0\u0bc1\u0bae\u0bcd\u0baa\u0bbe\u0bb2\u0bc1\u0bae\u0bcd",
-     "s": 0.9,
-     "e": 1.46
-    },
-    {
-     "w": "\u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4",
-     "s": 1.52,
-     "e": 1.839
-    },
-    {
-     "w": "\u0bb5\u0bc7\u0bb2\u0bc8",
-     "s": 1.839,
-     "e": 2.147
-    },
-    {
-     "w": "\u0ba8\u0bbe\u0bb3\u0bcd\u0bb2",
-     "s": 2.147,
-     "e": 2.466
-    },
-    {
-     "w": "\u0ba4\u0bbe\u0ba9\u0bcd",
-     "s": 2.466,
-     "e": 2.676
-    },
-    {
-     "w": "\u0baa\u0bcb\u0b95\u0bc1\u0bae\u0bcd.",
-     "s": 2.676,
+     "w": "request",
+     "s": 2.609,
      "e": 3.05
     },
     {
-     "w": "\u0b85\u0ba8\u0bcd\u0ba4",
-     "s": 3.31,
-     "e": 3.619
-    },
-    {
-     "w": "beep",
-     "s": 3.619,
-     "e": 3.742
-    },
-    {
-     "w": "\u0b92\u0bb0\u0bc1",
-     "s": 3.742,
-     "e": 3.95
-    },
-    {
-     "w": "\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bb1\u0bc1\u0ba4\u0bbf",
-     "s": 4.06,
-     "e": 4.594
-    },
-    {
-     "w": "\u0ba4\u0bbe\u0ba9\u0bcd.",
-     "s": 4.594,
-     "e": 4.89
+     "w": "அனுப்பும்.",
+     "s": 3.13,
+     "e": 3.67
     }
    ]
   },
   {
-   "text": "\u0baa\u0bbf\u0b9f\u0bbf\u0b9a\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bbe like \u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95, \u0b87\u0ba4\u0bc1 \u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf \u0b9f\u0bc6\u0b95\u0bcd \u0b95\u0ba4\u0bc8\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1 TechDecoded \u0ba4\u0bae\u0bbf\u0bb4\u0bcd \u0b9a\u0baa\u0bcd\u0bb8\u0bcd\u0b95\u0bcd\u0bb0\u0bc8\u0baa\u0bcd \u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95.",
+   "text": "அந்த bank அதை Visa, Mastercard, RuPay மாதிரி card network-க்கு அனுப்பும்.",
    "dir": "",
-   "start": 60.332,
-   "vo": 4.42,
-   "dur": 5.87,
+   "start": 9.78,
+   "vo": 5.39,
+   "dur": 5.64,
    "words": [
     {
-     "w": "\u0baa\u0bbf\u0b9f\u0bbf\u0b9a\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bbe",
-     "s": 0.0,
-     "e": 0.65
-    },
-    {
-     "w": "like",
-     "s": 0.71,
+     "w": "அந்த",
+     "s": 0.02,
      "e": 0.76
     },
     {
-     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95,",
-     "s": 0.71,
-     "e": 1.0
+     "w": "bank",
+     "s": 0.84,
+     "e": 1.2
     },
     {
-     "w": "\u0b87\u0ba4\u0bc1",
-     "s": 1.21,
-     "e": 1.435
+     "w": "அதை",
+     "s": 1.29,
+     "e": 1.94
     },
     {
-     "w": "\u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf",
-     "s": 1.435,
-     "e": 1.71
-    },
-    {
-     "w": "\u0b9f\u0bc6\u0b95\u0bcd",
-     "s": 1.79,
-     "e": 1.88
-    },
-    {
-     "w": "\u0b95\u0ba4\u0bc8\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1",
-     "s": 2.0,
-     "e": 2.57
-    },
-    {
-     "w": "TechDecoded",
-     "s": 2.77,
+     "w": "Visa,",
+     "s": 2.02,
      "e": 2.89
     },
     {
-     "w": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd",
-     "s": 2.97,
-     "e": 3.38
+     "w": "Mastercard,",
+     "s": 2.98,
+     "e": 3.94
     },
     {
-     "w": "\u0b9a\u0baa\u0bcd\u0bb8\u0bcd\u0b95\u0bcd\u0bb0\u0bc8\u0baa\u0bcd",
-     "s": 3.38,
-     "e": 3.874
+     "w": "RuPay",
+     "s": 4.09,
+     "e": 4.264
     },
     {
-     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95.",
-     "s": 3.874,
-     "e": 4.38
+     "w": "மாதிரி",
+     "s": 4.264,
+     "e": 4.559
+    },
+    {
+     "w": "card",
+     "s": 4.559,
+     "e": 4.646
+    },
+    {
+     "w": "network-க்கு",
+     "s": 4.646,
+     "e": 4.949
+    },
+    {
+     "w": "அனுப்பும்.",
+     "s": 4.949,
+     "e": 5.34
+    }
+   ]
+  },
+  {
+   "text": "Network உங்க bank-ஐ கண்டுபிடிக்கும். உங்க bank balance-ஐயும் fraud-ஐயும் check பண்ணி, சரி இல்லன்னா முடியாதுன்னு சொல்லும்.",
+   "dir": "",
+   "start": 15.42,
+   "vo": 7.09,
+   "dur": 7.34,
+   "words": [
+    {
+     "w": "Network",
+     "s": 0.02,
+     "e": 0.21
+    },
+    {
+     "w": "உங்க",
+     "s": 0.27,
+     "e": 0.63
+    },
+    {
+     "w": "bank-ஐ",
+     "s": 0.72,
+     "e": 0.77
+    },
+    {
+     "w": "கண்டுபிடிக்கும்.",
+     "s": 0.72,
+     "e": 1.89
+    },
+    {
+     "w": "உங்க",
+     "s": 2.32,
+     "e": 2.647
+    },
+    {
+     "w": "bank",
+     "s": 2.647,
+     "e": 2.778
+    },
+    {
+     "w": "balance-ஐயும்",
+     "s": 2.778,
+     "e": 3.61
+    },
+    {
+     "w": "fraud-ஐயும்",
+     "s": 3.67,
+     "e": 3.956
+    },
+    {
+     "w": "check",
+     "s": 3.956,
+     "e": 4.087
+    },
+    {
+     "w": "பண்ணி,",
+     "s": 4.087,
+     "e": 4.48
+    },
+    {
+     "w": "சரி",
+     "s": 4.61,
+     "e": 4.96
+    },
+    {
+     "w": "இல்லன்னா",
+     "s": 5.16,
+     "e": 5.44
+    },
+    {
+     "w": "முடியாதுன்னு",
+     "s": 5.64,
+     "e": 6.502
+    },
+    {
+     "w": "சொல்லும்.",
+     "s": 6.502,
+     "e": 7.04
+    }
+   ]
+  },
+  {
+   "text": "உங்க card chip ஒவ்வொரு தடவையும் ஒரு புது code உருவாக்கும். அதனால இந்த tap-ஐ copy பண்ணாலும் அடுத்த தடவை வேலை செய்யாது.",
+   "dir": "",
+   "start": 22.76,
+   "vo": 7.59,
+   "dur": 7.84,
+   "words": [
+    {
+     "w": "உங்க",
+     "s": 0.02,
+     "e": 0.24
+    },
+    {
+     "w": "card",
+     "s": 0.35,
+     "e": 0.4
+    },
+    {
+     "w": "chip",
+     "s": 0.35,
+     "e": 0.84
+    },
+    {
+     "w": "ஒவ்வொரு",
+     "s": 0.9,
+     "e": 0.95
+    },
+    {
+     "w": "தடவையும்",
+     "s": 1.05,
+     "e": 1.809
+    },
+    {
+     "w": "ஒரு",
+     "s": 1.809,
+     "e": 2.08
+    },
+    {
+     "w": "புது",
+     "s": 2.15,
+     "e": 2.31
+    },
+    {
+     "w": "code",
+     "s": 2.44,
+     "e": 2.73
+    },
+    {
+     "w": "உருவாக்கும்.",
+     "s": 2.79,
+     "e": 3.46
+    },
+    {
+     "w": "அதனால",
+     "s": 3.85,
+     "e": 4.41
+    },
+    {
+     "w": "இந்த",
+     "s": 4.51,
+     "e": 4.72
+    },
+    {
+     "w": "tap-ஐ",
+     "s": 4.84,
+     "e": 5.01
+    },
+    {
+     "w": "copy",
+     "s": 5.08,
+     "e": 5.15
+    },
+    {
+     "w": "பண்ணாலும்",
+     "s": 5.23,
+     "e": 5.77
+    },
+    {
+     "w": "அடுத்த",
+     "s": 5.77,
+     "e": 6.06
+    },
+    {
+     "w": "தடவை",
+     "s": 6.23,
+     "e": 6.636
+    },
+    {
+     "w": "வேலை",
+     "s": 6.636,
+     "e": 6.988
+    },
+    {
+     "w": "செய்யாது.",
+     "s": 6.988,
+     "e": 7.54
+    }
+   ]
+  },
+  {
+   "text": "இதுல ஒரு twist இருக்கு: Approved-னு வந்தாலும், பணம் இன்னும் நகரவே இல்ல.",
+   "dir": "",
+   "start": 30.6,
+   "vo": 4.99,
+   "dur": 5.24,
+   "words": [
+    {
+     "w": "இதுல",
+     "s": 0.03,
+     "e": 0.42
+    },
+    {
+     "w": "ஒரு",
+     "s": 0.42,
+     "e": 0.67
+    },
+    {
+     "w": "twist",
+     "s": 0.78,
+     "e": 0.83
+    },
+    {
+     "w": "இருக்கு:",
+     "s": 0.78,
+     "e": 1.33
+    },
+    {
+     "w": "Approved-னு",
+     "s": 1.89,
+     "e": 2.488
+    },
+    {
+     "w": "வந்தாலும்,",
+     "s": 2.488,
+     "e": 3.22
+    },
+    {
+     "w": "பணம்",
+     "s": 3.49,
+     "e": 3.771
+    },
+    {
+     "w": "இன்னும்",
+     "s": 3.771,
+     "e": 4.108
+    },
+    {
+     "w": "நகரவே",
+     "s": 4.108,
+     "e": 4.603
+    },
+    {
+     "w": "இல்ல.",
+     "s": 4.603,
+     "e": 4.94
+    }
+   ]
+  },
+  {
+   "text": "உண்மையான பணம் பெரும்பாலும் அடுத்த வேலை நாள்ல தான் போகும். அந்த beep ஒரு வாக்குறுதி தான்.",
+   "dir": "",
+   "start": 35.84,
+   "vo": 5.84,
+   "dur": 6.09,
+   "words": [
+    {
+     "w": "உண்மையான",
+     "s": 0.03,
+     "e": 0.681
+    },
+    {
+     "w": "பணம்",
+     "s": 0.681,
+     "e": 1.04
+    },
+    {
+     "w": "பெரும்பாலும்",
+     "s": 1.23,
+     "e": 1.65
+    },
+    {
+     "w": "அடுத்த",
+     "s": 1.65,
+     "e": 1.89
+    },
+    {
+     "w": "வேலை",
+     "s": 2.01,
+     "e": 2.22
+    },
+    {
+     "w": "நாள்ல",
+     "s": 2.32,
+     "e": 2.779
+    },
+    {
+     "w": "தான்",
+     "s": 2.779,
+     "e": 3.013
+    },
+    {
+     "w": "போகும்.",
+     "s": 3.013,
+     "e": 3.43
+    },
+    {
+     "w": "அந்த",
+     "s": 3.93,
+     "e": 4.293
+    },
+    {
+     "w": "beep",
+     "s": 4.293,
+     "e": 4.57
+    },
+    {
+     "w": "ஒரு",
+     "s": 4.65,
+     "e": 4.7
+    },
+    {
+     "w": "வாக்குறுதி",
+     "s": 4.82,
+     "e": 5.23
+    },
+    {
+     "w": "தான்.",
+     "s": 5.3,
+     "e": 5.79
+    }
+   ]
+  },
+  {
+   "text": "பிடிச்சிருந்தா like பண்ணுங்க, இது மாதிரி டெக் கதைகளுக்கு TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "",
+   "start": 41.93,
+   "vo": 5.18,
+   "dur": 6.63,
+   "words": [
+    {
+     "w": "பிடிச்சிருந்தா",
+     "s": 0.03,
+     "e": 0.615
+    },
+    {
+     "w": "like",
+     "s": 0.615,
+     "e": 0.84
+    },
+    {
+     "w": "பண்ணுங்க,",
+     "s": 0.92,
+     "e": 1.21
+    },
+    {
+     "w": "இது",
+     "s": 1.56,
+     "e": 1.813
+    },
+    {
+     "w": "மாதிரி",
+     "s": 1.813,
+     "e": 2.22
+    },
+    {
+     "w": "டெக்",
+     "s": 2.31,
+     "e": 2.36
+    },
+    {
+     "w": "கதைகளுக்கு",
+     "s": 2.31,
+     "e": 3.24
+    },
+    {
+     "w": "TechDecoded",
+     "s": 3.34,
+     "e": 3.687
+    },
+    {
+     "w": "தமிழ்",
+     "s": 3.687,
+     "e": 3.89
+    },
+    {
+     "w": "சப்ஸ்க்ரைப்",
+     "s": 3.99,
+     "e": 4.56
+    },
+    {
+     "w": "பண்ணுங்க.",
+     "s": 4.56,
+     "e": 5.13
     }
    ]
   }
