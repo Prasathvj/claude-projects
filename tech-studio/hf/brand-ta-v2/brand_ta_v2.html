@@ -30,6 +30,8 @@ function defs(){const d=el('defs',{});
   <radialGradient id="cubebg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#070B1A"/></radialGradient>
   <radialGradient id="navy" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1B2547"/><stop offset="1" stop-color="#060A18"/></radialGradient>
   <radialGradient id="teal" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#115E59"/><stop offset="1" stop-color="#03201E"/></radialGradient>
+  <linearGradient id="chipbody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B4559"/><stop offset=".5" stop-color="#232B3B"/><stop offset="1" stop-color="#151B27"/></linearGradient>
+  <linearGradient id="steelg" x1="0" x2="1"><stop offset="0" stop-color="#94A3B8"/><stop offset=".5" stop-color="#F1F5F9"/><stop offset="1" stop-color="#94A3B8"/></linearGradient>
   <clipPath id="tileclip"><rect width="800" height="800" rx="150"/></clipPath>
   <filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
@@ -175,8 +177,57 @@ function mark15(g){ // jasmine (malli) with a chip at its heart
   el('rect',{x:352,y:352,width:96,height:96,rx:16,fill:'#0F172A',stroke:'url(#sun)','stroke-width':7},G);
   for(const o of [-26,0,26])for(const [x1,y1,x2,y2] of [[352,400+o,336,400+o],[448,400+o,464,400+o],[400+o,352,400+o,336],[400+o,448,400+o,464]])el('line',{x1,y1,x2,y2,stroke:'#FBBF24','stroke-width':6,'stroke-linecap':'round'},G);
   el('rect',{x:378,y:378,width:44,height:44,rx:8,fill:'url(#sun)',filter:'url(#gl)'},G)}
-const OWNBG={8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1};
-const MARKS={1:mark1,2:mark2,3:mark3,4:mark4,5:mark5,6:mark6,7:mark7,8:mark8,9:mark9,10:mark10,11:mark11,12:mark12,13:mark13,14:mark14,15:mark15};
+function pins(G,x,y,w,h,n,len,col){for(let k=0;k<n;k++){const t=(k+.5)/n;
+  for(const [x1,y1,x2,y2] of [[x+w*t,y,x+w*t,y-len],[x+w*t,y+h,x+w*t,y+h+len],[x,y+h*t,x-len,y+h*t],[x+w,y+h*t,x+w+len,y+h*t]])
+    el('line',{x1,y1,x2,y2,stroke:col,'stroke-width':14,'stroke-linecap':'round'},G)}}
+function mark16(g){ // glossy CPU with TD on the die
+  bgGlow(g,'url(#navy)','#3B82F6',400,400);
+  const G=el('g',{},g);
+  for(const [d,e] of [['M400 165 V95',[400,85]],['M165 300 H90',[80,300]],['M635 500 H710',[720,500]],['M300 635 V700 H230',[220,700]],['M500 165 V120 H570',[580,120]]]){
+    el('path',{d,stroke:'url(#aurh)','stroke-width':9,fill:'none','stroke-linecap':'round',opacity:.8},G);node(G,e[0],e[1],13,'#22D3EE')}
+  pins(G,215,215,370,370,6,40,'#94A3B8');
+  el('rect',{x:215,y:215,width:370,height:370,rx:46,fill:'url(#chipbody)',stroke:'#64748B','stroke-width':5,filter:'url(#sh)'},G);
+  el('rect',{x:270,y:270,width:260,height:260,rx:30,fill:'#0B1020',stroke:'url(#aurh)','stroke-width':8},G);
+  el('rect',{x:270,y:270,width:260,height:260,rx:30,fill:'url(#aur)',opacity:.25,filter:'url(#soft)'},G);
+  const T=el('g',{},G);el('text',{x:0,y:0,'font-family':'Mont','font-weight':900,'font-size':150,fill:'url(#aurh)','letter-spacing':-6,filter:'url(#gl)'},T,'TD');fit(T,400,402,200,130);
+  el('path',{d:'M232 250 Q240 232 262 228',stroke:'#fff','stroke-width':6,fill:'none',opacity:.5,'stroke-linecap':'round'},G)}
+function mark17(g){ // AI brain: left organic, right circuit
+  bgGlow(g,'url(#navy)','#8B5CF6',400,400);
+  const G=el('g',{},g);
+  const half='M400 175 C330 150 255 175 235 230 C180 240 160 300 185 345 C150 385 165 450 215 470 C215 530 270 575 330 560 C355 600 400 600 400 600 Z';
+  el('path',{d:half,fill:'url(#aur)',opacity:.25},G);
+  el('path',{d:half,stroke:'url(#aurh)','stroke-width':12,fill:'none','stroke-linejoin':'round',filter:'url(#gl)'},G);
+  for(const d of ['M400 250 C340 240 300 270 290 300','M260 330 C300 320 340 345 330 390','M400 420 C350 410 300 430 270 470','M330 500 C350 470 390 480 400 500','M245 400 C270 390 290 405 300 420'])
+    el('path',{d,stroke:'#C4B5FD','stroke-width':9,fill:'none','stroke-linecap':'round'},G);
+  el('line',{x1:400,y1:175,x2:400,y2:600,stroke:'#E9D5FF','stroke-width':6,'stroke-dasharray':'14 10'},G);
+  const tr=[['M400 220 H470 L510 260 H560',[560,260]],['M400 300 H450 L490 340 H600',[600,340]],['M400 380 H530',[530,380]],['M400 450 H460 L500 410 H585',[585,410]],['M400 520 H470 L510 560',[510,560]],['M450 300 V250',[450,250]],['M530 380 V460 H560',[560,460]]];
+  for(const [d,e] of tr){el('path',{d,stroke:'#22D3EE','stroke-width':11,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#gl)'},G);node(G,e[0],e[1],14,'#67E8F9')}
+}
+function mark18(g){ // magnifier revealing circuit and </>
+  bgGlow(g,'url(#navy)','#06B6D4',360,360);
+  const G=el('g',{},g),cx=355,cy=355,r=190;
+  el('defs',{},G).innerHTML=`<clipPath id="lens"><circle cx="${cx}" cy="${cy}" r="${r-14}"/></clipPath>`;
+  el('circle',{cx,cy,r:r-14,fill:'#071426'},G);
+  const L=el('g',{'clip-path':'url(#lens)'},G);
+  for(let i=0;i<9;i++)el('line',{x1:150,y1:200+i*40,x2:560,y2:200+i*40,stroke:'#0E7490','stroke-width':2,opacity:.6},L);
+  for(const [d,e] of [['M180 290 H260 L290 260 H330',[330,260]],['M190 440 H250 L290 480 H350',[350,480]],['M430 230 V270 H500',[500,270]],['M420 480 H470 L500 450 H540',[540,450]]]){
+    el('path',{d,stroke:'#22D3EE','stroke-width':9,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},L);node(L,e[0],e[1],11,'#67E8F9')}
+  const C=el('g',{},L);el('text',{x:0,y:0,'font-family':'Mont','font-weight':900,'font-size':150,fill:WHITE,filter:'url(#gl)'},C,'</>');fit(C,cx,cy,230,140);
+  el('path',{d:`M${cx+r*.72} ${cy+r*.72} L640 640`,stroke:'url(#sun)','stroke-width':58,'stroke-linecap':'round'},G);
+  el('circle',{cx,cy,r,fill:'none',stroke:'url(#sun)','stroke-width':30,filter:'url(#sh)'},G);
+  el('path',{d:`M${cx-120} ${cy-95} A150 150 0 0 1 ${cx-40} ${cy-150}`,stroke:'#fff','stroke-width':12,fill:'none',opacity:.5,'stroke-linecap':'round'},G)}
+function mark19(g){ // unlocked chip padlock
+  bgGlow(g,'url(#navy)','#22C55E',400,440);
+  const G=el('g',{},g);
+  el('path',{d:'M280 360 V270 A120 120 0 0 1 520 270 V230',stroke:'url(#steelg)','stroke-width':52,fill:'none','stroke-linecap':'round',transform:'rotate(-18 520 360)'},G);
+  pins(G,230,360,340,280,5,34,'#94A3B8');
+  el('rect',{x:230,y:360,width:340,height:280,rx:44,fill:'url(#chipbody)',stroke:'#64748B','stroke-width':5,filter:'url(#sh)'},G);
+  el('rect',{x:275,y:400,width:250,height:200,rx:26,fill:'#05140B',stroke:'#22C55E','stroke-width':7},G);
+  el('circle',{cx:400,cy:480,r:32,fill:'#4ADE80',filter:'url(#gl)'},G);el('path',{d:'M384 500 L376 560 H424 L416 500 Z',fill:'#4ADE80',filter:'url(#gl)'},G);
+  for(const [d,e] of [['M275 440 H245',null],['M525 560 H560',null]])0;
+  G.setAttribute('transform','translate(0,-20)')}
+const OWNBG={8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1,16:1,17:1,18:1,19:1};
+const MARKS={1:mark1,2:mark2,3:mark3,4:mark4,5:mark5,6:mark6,7:mark7,8:mark8,9:mark9,10:mark10,11:mark11,12:mark12,13:mark13,14:mark14,15:mark15,16:mark16,17:mark17,18:mark18,19:mark19};
 
 function logo(k){sv.setAttribute('width',800);sv.setAttribute('height',800);sv.setAttribute('viewBox','0 0 800 800');defs();
   if(!OWNBG[k]){el('rect',{width:800,height:800,fill:'url(#tile)'});
