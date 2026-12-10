@@ -45,7 +45,7 @@ CUES = {
         'khz': (2, 14, .72), 'ring': (3, 4, .25), 'stops': (3, 8, .5), 'keeps': (3, 11, .68), 'listen': (4, 2, .2),
         'silence': (4, 5, .45), 'hear': (4, 6, .55), 'alarm2': (4, 9, .85), 'coil': (5, 4, .28), 'mhz': (5, 9, .6),
         'same': (5, 11, .75), 'note': (5, 13, .88), 'beep': (6, 2, .15), 'shopping': (6, 10, .7), 'sub': (7, 0, .05),
-        'chan': (7, 2, .25)},
+        'chan': (7, 2, .25), 'like': (7, 99, .12)},
 }
 # per-language cue overrides: name -> word index inside the cue's beat (int) or seconds from the beat start (float)
 CUE_LANG = {'en': {}, 'ta': {
@@ -53,7 +53,7 @@ CUE_LANG = {'en': {}, 'ta': {
         'magnet': 4, 'lock': 7, 'free': 9, 'hidden': 3, 'gates': 8, 'alarm': 0, 'card': 6},
     2: {'door': 5, 'gates2': 3, 'pulses': 8, 'strip': 3, 'fork': 7, 'khz': 12, 'ring': 3, 'stops': 6, 'keeps': 12,
         'listen': 4, 'silence': 1, 'hear': 7, 'alarm2': 9, 'coil': 7, 'mhz': 3, 'same': 11, 'note': 13, 'beep': 2,
-        'shopping': 8, 'sub': 6, 'chan': 4}}}
+        'shopping': 8, 'sub': 9, 'chan': 7, 'like': 1}}}   # last line: 'பிடிச்சிருந்தா like பண்ணுங்க, ... TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.'
 LABELS = {
     'en': {'part': f'PART {PART}', 'illus': 'ILLUSTRATION', 'vial': 'GLASS VIAL', 'ink': 'PERMANENT INK', 'force': 'FORCE',
            'ruined': 'RUINED', 'price': 'PRICE', 'magnet': 'MAGNET', 'checkout': 'CHECKOUT', 'lock': 'HIDDEN LOCK',
@@ -61,7 +61,7 @@ LABELS = {
            'pulse': 'PULSE', 'gap': 'GAP', 'mpulses': 'MAGNETIC PULSES', 'mstrip': 'METAL STRIP', 'fork': 'TUNING FORK',
            'persec': 'per second', 'khz': '58 kHz', 'still': 'STILL RINGING', 'listen': 'LISTENING', 'alarm': 'ALARM',
            'mhz': '8.2 MHz', 'coil': 'FLAT COIL', 'same': 'SAME TRICK', 'diff': 'DIFFERENT NOTE', 'beep': 'BEEP!',
-           'chan': 'TechDecoded with Max', 'subscribe': 'SUBSCRIBE', 'subscribed': 'SUBSCRIBED'},
+           'chan': 'TechDecoded with Max', 'subscribe': 'SUBSCRIBE', 'subscribed': 'SUBSCRIBED', 'like': 'LIKE', 'liked': 'LIKED'},
     'ta': {'illus': 'விளக்கப்படம்', 'vial': 'கண்ணாடி குப்பி', 'ink': 'அழியாத INK', 'force': 'வலுக்கட்டாயமா', 'ruined': 'வீண்!',
            'price': 'விலை', 'checkout': 'BILLING', 'lock': 'ரகசிய LOCK', 'free': 'வெளியே', 'hidden': 'இன்னொரு பாகம்',
            'exit': 'வாசல்', 'nextsub': 'கதவுக்கு எப்படித் தெரியும்?', 'chan': 'TechDecoded தமிழ்',
@@ -106,8 +106,10 @@ for k, ch in enumerate(chunks):
 
 FONTS = ROOT / 'hf/thumbs/fonts'
 _IC = json.load(open('hf/lib/node_modules/@iconify-json/ph/icons.json'))['icons']
-IC = {k: _IC[k]['body'] for k in ['ear-fill', 'bell-fill', 'music-note-fill', 'cursor-fill', 'check-bold', 'shopping-bag-fill']}
-DATA = {'IC': IC, 'DUR': DUR, 'BS': BS, 'CUE': CUE, 'CH': CH, 'SCENES': SCENES, 'L': L, 'PART': PART, 'LAST': len(B) - 1}
+IC = {k: _IC[k]['body'] for k in ['ear-fill', 'bell-fill', 'music-note-fill', 'cursor-fill', 'check-bold', 'shopping-bag-fill', 'thumbs-up-fill']}
+EPJ = json.load(open(f"episodes/tag01{'' if LANG == 'en' else LANG}/short{PART}.json"))
+LIKE = bool(EPJ.get('like_line'))   # spoken like line -> like button before subscribe (owner 2026-12-10)
+DATA = {'IC': IC, 'DUR': DUR, 'BS': BS, 'CUE': CUE, 'CH': CH, 'SCENES': SCENES, 'L': L, 'PART': PART, 'LAST': len(B) - 1, 'LIKE': LIKE}
 
 HTML = r'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Pop;src:url('file://__FONTS__/poppins-latin-900-normal.woff2');font-weight:900}
@@ -604,7 +606,11 @@ SC.sceneClose = root => {                           // pull back: the beep is yo
 
 SC.sceneSub = root => {                             // spoken subscribe line + animated subscribe button (owner 2026-12-08)
   const cam = el('g', {}, root);
-  const ch = el('text', { x: 0, y: -170, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 64, fill: '#fff', opacity: 0 }, cam, D.L.chan);
+  const lk = el('g', { opacity: 0 }, cam);          // like button (only when the script has a like line)
+  const lkc = el('circle', { cx: 0, cy: 0, r: 110, fill: '#23262C', stroke: '#4B525C', 'stroke-width': 6, filter: 'url(#fSh)' }, lk);
+  const lki = el('g', {}, lk); icon(lki, 'thumbs-up-fill', 0, -6, 120, '#fff');
+  const lkt = el('text', { x: 0, y: 175, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 44, fill: '#9AA3AF' }, lk, D.L.like);
+  const ch = el('text', { x: 0, y: D.LIKE ? 400 : -170, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 64, fill: '#fff', opacity: 0 }, cam, D.L.chan);
   const btn = el('g', {}, cam);
   const pill = el('rect', { x: -400, y: -80, width: 800, height: 160, rx: 80, fill: '#E11D48' }, btn);
   const bt = el('text', { x: 40, y: 28, 'text-anchor': 'middle', 'font-family': 'Pop', 'font-weight': 900, 'font-size': 72, fill: '#fff', 'letter-spacing': 2 }, btn, D.L.subscribe);
@@ -612,13 +618,26 @@ SC.sceneSub = root => {                             // spoken subscribe line + a
   const ok = el('g', { opacity: 0 }, btn); icon(ok, 'check-bold', -310, 0, 70, '#fff');
   const cur = el('g', {}, cam); icon(cur, 'cursor-fill', 30, 40, 110, '#fff');
   return t => {
-    const t0 = D.BS[7], click = D.CUE.sub + .7, on = t > click;
+    const t0 = D.BS[7], click = D.CUE.sub + .7, on = t > click, lc = D.CUE.like + .45, liked = D.LIKE && t > lc;
     set(cam, { transform: 'translate(540,780)' });
+    if (D.LIKE) {                                     // like button above, subscribe pill below it
+      const la = lin(t, t0, t0 + .3);
+      set(lk, { opacity: t > t0 ? 1 : 0, transform: `translate(0,-250) scale(${t > t0 ? back(la) * (t > lc && t < lc + .15 ? .9 : 1) : .001})` });
+      set(lkc, { fill: liked ? '#2563EB' : '#23262C', stroke: liked ? '#93C5FD' : '#4B525C' });
+      lkt.textContent = liked ? D.L.liked : D.L.like; lkt.setAttribute('fill', liked ? '#93C5FD' : '#9AA3AF');
+    }
     ch.setAttribute('opacity', lin(t, D.CUE.chan - .2, D.CUE.chan + .1));
-    const k = lin(t, t0, t0 + .35); set(btn, { transform: `scale(${t > t0 ? back(k) * (t > click && t < click + .15 ? .94 : 1) : .001})` });
+    const k = lin(t, t0, t0 + .35); set(btn, { transform: `translate(0,${D.LIKE ? 170 : 0}) scale(${t > t0 ? back(k) * (t > click && t < click + .15 ? .94 : 1) : .001})` });
     pill.setAttribute('fill', on ? '#4B525C' : '#E11D48'); bt.textContent = on ? D.L.subscribed : D.L.subscribe; set(bt, { x: on ? 0 : 40, 'font-size': on ? 64 : 72 }); ok.setAttribute('opacity', on ? 1 : 0);
     set(bell, { transform: `translate(${on ? 320 : -300},0) rotate(${on ? 18 * Math.sin((t - click) * 20) * Math.exp(-(t - click) * 2) : 0})` });
-    const cp = eio(lin(t, t0 + .2, click - .05)); set(cur, { transform: `translate(${420 - 330 * cp},${360 - 330 * cp}) scale(${t > click - .05 && t < click + .12 ? .85 : 1})` });
+    if (D.LIKE) {                                     // cursor: to the like button, click, then down to subscribe, click
+      const a = eio(lin(t, t0 + .1, lc - .05)), b = eio(lin(t, lc + .25, click - .05));
+      const x = 420 - 390 * a + 90 * b, y = 360 - 590 * a + 410 * b;
+      const press = (t > lc - .05 && t < lc + .12) || (t > click - .05 && t < click + .12);
+      set(cur, { transform: `translate(${x},${y}) scale(${press ? .85 : 1})` });
+    } else {
+      const cp = eio(lin(t, t0 + .2, click - .05)); set(cur, { transform: `translate(${420 - 330 * cp},${360 - 330 * cp}) scale(${t > click - .05 && t < click + .12 ? .85 : 1})` });
+    }
   };
 };
 
@@ -677,7 +696,8 @@ SFX = {1: lambda: [('whoosh', BS[k] - .2, .35) for k in range(1, len(B))] +
            ('ping', C['pulses'], .35), ('scan', C['strip'], .4), ('chirp', C['fork'], .4), ('tick', C['khz'], .3), ('ding', C['khz'] + .9, .35),
            ('chirp', C['ring'], .35), ('hum', C['keeps'], .35), ('ping', C['listen'], .35), ('chirp', C['hear'], .4), ('error', C['alarm2'], .6),
            ('pop', C['coil'], .4), ('scan', C['mhz'], .35), ('chirp', C['same'], .35), ('ding', C['note'], .35), ('error', C['beep'], .45),
-           ('pop', C['sub'], .4), ('click', C['sub'] + .7, .7), ('ding', C['sub'] + .75, .45)]}[PART]()
+           ('pop', C['sub'], .4), ('click', C['sub'] + .7, .7), ('ding', C['sub'] + .75, .45)]
+          + ([('click', C['like'] + .45, .6), ('ding', C['like'] + .5, .35)] if LIKE else [])}[PART]()
 n = int(DUR * SR); mix = np.zeros((n, 2), np.float32)
 vo = load('public/' + tl['vo'])[:n]; mix[:len(vo)] += vo
 mu = load('public/' + tl['music'])[:n] * .12; mix[:len(mu)] += mu
