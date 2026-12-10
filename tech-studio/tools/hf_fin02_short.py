@@ -53,18 +53,18 @@ CONFIGS = {
                    chan='TechDecoded with Max', like='LIKE', liked='LIKED', subscribe='SUBSCRIBE', subscribed='SUBSCRIBED',
                    specimen='SPECIMEN', notMoney='NOT MONEY · ILLUSTRATION', bank='BANK OF NOWHERE', illus='ILLUSTRATION')),
     # Tamil (fin02ta, owner-approved script 2026-12-10, SCRIPTS_fin.md): line 5 = Rs 500 colour-shift security thread
-    # (green -> blue on tilt, RBI "Know your banknotes") instead of the image-editor line. Cues are fractions of each
-    # line until the Tamil timeline exists; replace with word indexes after align_ta.py if a cue lands off.
+    # (green -> blue on tilt, RBI "Know your banknotes") instead of the image-editor line. Voice: ElevenLabs cloned
+    # "Orus" (episodes/fin02ta/short.json). Cues = Tamil word indexes in src/episodes/fin02ta-short.timeline.json (align_ta.py).
     'fin02ta': dict(
         timeline='fin02ta-short', scene5='thread', denom='500', cues={
-            'note': [0, .3], 'copiers': [0, .6], 'refuse': [0, .85],
-            'hiding': [1, .3], 'circles': [1, .55], 'scattered': [1, .7], 'design': [1, .85],
-            'eurion': [2, .05], 'researcher': [2, .35], 'y2002': [2, .3], 'copier': [2, .55], 'refused': [2, .8], 'ten': [2, .65],
-            'look': [3, .2], 'pattern': [3, .35], 'stop': [3, .75],
-            'app': [4, .0], 'note500': [4, .1], 'thread': [4, .35], 'tilt': [4, .55], 'blue': [4, .8],
-            'how': [5, .2], 'banks': [5, .6], 'keep': [5, .8],
-            'pattern2': [6, .3], 'cash': [6, .45], 'lock': [6, .85],
-            'like': [7, .2], 'subscribe': [7, .65], 'chan': [7, .5]},
+            'note': [0, 1, 0], 'copiers': [0, 9, 0], 'refuse': [0, 10, 0],
+            'hiding': [1, 3, 0], 'circles': [1, 6, 0], 'scattered': [1, 6, .3], 'design': [1, 7, 0],
+            'eurion': [2, 2, 0], 'researcher': [2, 6, 0], 'y2002': [2, 4, 0], 'copier': [2, 7, 0], 'refused': [2, 13, 0], 'ten': [2, 9, 0],
+            'look': [3, 0, 0], 'pattern': [3, 2, 0], 'stop': [3, 4, 0],
+            'app': [4, 0, 0], 'note500': [4, 1, 0], 'thread': [4, 7, 0], 'tilt': [4, 9, 0], 'blue': [4, 12, 0],
+            'how': [5, 2, 0], 'banks': [5, 7, 0], 'keep': [5, 8, 0],
+            'pattern2': [6, 5, 0], 'cash': [6, 2, 0], 'lock': [6, 9, 0],
+            'like': [7, 1, 0], 'subscribe': [7, 9, 0], 'chan': [7, 7, 0]},
         capFont="'Cat'", headFont="'Cat'", coverFont='Cat', capWords=2, capChars=99, capSize=80, cover='COPY முடியாது',
         texts=dict(h1=['COPY ', 'முடியாது'], copying='COPYING…', cannot='CANNOT COPY',
                    h2=['மறைஞ்சிருக்கும் ', 'வட்டங்கள்'], circles='சின்ன வட்டங்கள்',

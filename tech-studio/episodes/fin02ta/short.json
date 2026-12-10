@@ -1,48 +1,54 @@
 {
+ "id": "fin02ta-short",
  "format": "vertical",
  "profile": "tamil",
- "gap": 0.25,
+ "gap": 0.15,
  "captions": "big",
+ "engine": "eleven",
  "voice": "Orus",
- "batch": 4,
+ "voice_id": "NMm2NMKOrl143L6FTWMB",
+ "model": "eleven_v4",
+ "language": "ta",
+ "stability": 0.5,
+ "similarity": 0.75,
+ "speed": 1.0,
+ "batch": 1,
  "max_tempo": 1.0,
- "model": "gemini-3.1-flash-tts-preview",
  "host": "off",
  "theme": "dark",
  "subscribe_line": true,
  "beats": [
   {
    "text": "Rupee note-ஐ colour xerox எடுக்க முயற்சி பண்ணுங்க. நிறைய colour copier-கள் முடியாதுன்னு நின்னுடும்.",
-   "dir": ""
+   "visual": "Note on copier glass in frame 1; screen shows a red X"
   },
   {
    "text": "பல நாடுகளோட note-களில், design-க்குள்ள சின்ன சின்ன வட்டங்கள் மறைஞ்சிருக்கு.",
-   "dir": ""
+   "visual": "Zoom into the note; small circles light up orange"
   },
   {
    "text": "அதுக்கு பேர் EURion constellation. 2002-ல ஒரு ஆராய்ச்சியாளர், copier ஒரு ten-euro note-ஐ copy பண்ண மறுத்தப்போ இதைக் கண்டுபிடிச்சார்.",
-   "dir": ""
+   "visual": "The circles join like stars into a constellation; a '2002' tag"
   },
   {
    "text": "Copier அந்த pattern-ஐ பார்த்தவுடனே நின்னுடும்.",
-   "dir": ""
+   "visual": "Scanner bar sweeps, finds the pattern, freezes"
   },
   {
    "text": "நம்ம ₹500 note-லயும் ஒரு பாதுகாப்பு இருக்கு: அந்த security thread-ஐ சாய்ச்சுப் பார்த்தா, பச்சையிலிருந்து நீலமா மாறும்.",
-   "dir": ""
+   "visual": "Rs 500 note tilts; security thread turns green to blue"
   },
   {
    "text": "இது எல்லாம் எப்படி வேலை செய்யுதுன்னு முழு விவரத்தை, bank-கள் ரகசியமா வச்சிருக்கு.",
-   "dir": ""
+   "visual": "Lock icon over a blurred document"
   },
   {
    "text": "அதனால உங்க பணத்துல இருக்கிற அந்த அழகான design? அது ஒரு பூட்டு.",
-   "dir": ""
+   "visual": "Back on the note; the circles form a padlock"
   },
   {
    "text": "பிடிச்சிருந்தா like பண்ணுங்க, இது மாதிரி டெக் கதைகளுக்கு TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
-   "dir": ""
+   "visual": "like + subscribe outro"
   }
- ],
- "id": "fin02ta-short"
+ ]
 }
