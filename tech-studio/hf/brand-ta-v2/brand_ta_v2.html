@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* TechDecoded தமிழ் brand kit v2 (owner 2026-12-10): professional, no Max; matches the Shorts' clean studio dark look.
+   Modes: ?m=logo1 | logo2 | logo3 (800x800) | banner (2560x1440) | wm1..wm3 (150x150 watermark, transparent). */
+@font-face{font-family:'Cat';src:url('fonts/catamaran-tamil-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat8';src:url('fonts/catamaran-tamil-800-normal.woff2');font-weight:800}
+@font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Pop';src:url('fonts/poppins-latin-800-normal.woff2');font-weight:800}
+/* Tamil text with English words: Tamil glyphs from Catamaran, Latin from Poppins */
+@font-face{font-family:'Mix';src:url('fonts/catamaran-tamil-800-normal.woff2');font-weight:800;unicode-range:U+0B80-0BFF}
+@font-face{font-family:'Mix';src:url('fonts/poppins-latin-800-normal.woff2');font-weight:800;unicode-range:U+0000-0B7F,U+0C00-FFFF}
+*{margin:0;padding:0}
+body{background:transparent;overflow:hidden}
+svg{display:block}
+</style></head><body><svg id="sv" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const m=new URLSearchParams(location.search).get('m')||'logo1';
+const WHITE='#FFFFFF', YEL='#FBBF24', MUT='#C4CAD2', DIM='#8A929E';
+const sv=document.getElementById('sv');
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!==undefined)e.textContent=text;(parent||sv).appendChild(e);return e}
+function defs(){const d=el('defs',{});
+  d.innerHTML=`<radialGradient id="spot" cx="50%" cy="46%" r="62%"><stop offset="0" stop-color="#2a2f38"/><stop offset=".55" stop-color="#171a20"/><stop offset="1" stop-color="#07080a"/></radialGradient>
+  <radialGradient id="tile" cx="35%" cy="28%" r="90%"><stop offset="0" stop-color="#323844"/><stop offset=".6" stop-color="#1A1E25"/><stop offset="1" stop-color="#0D0F13"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>`}
+// centre a group on (cx,cy) and scale it to fit w x h (uses the real glyph bbox, Tamil metrics vary)
+function fit(g,cx,cy,w,h){const b=g.getBBox();const s=Math.min(w/b.width,h/b.height);g.setAttribute('transform',`translate(${cx-(b.x+b.width/2)*s},${cy-(b.y+b.height/2)*s}) scale(${s})`);return {s,b}}
+function letter(parent,size=500,fill=WHITE){return el('text',{x:0,y:0,'font-family':'Cat','font-weight':900,'font-size':size,fill},parent,'த')}
+
+// ---- three logo marks, drawn in a 800x800 box (YouTube crops it to a circle: keep everything inside r=360)
+function mark1(g){ // த monogram + yellow "decode" corner brackets
+  const L=el('g',{},g);letter(L);fit(L,400,408,560,560);
+  for(const [x,y,sx,sy] of [[215,215,1,1],[585,585,-1,-1]])
+    el('path',{d:`M${x} ${y+120*sy} L${x} ${y} L${x+120*sx} ${y}`,stroke:YEL,'stroke-width':34,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},g)}
+function mark2(g){ // </த> code brackets
+  const L=el('g',{},g);
+  const t=el('text',{x:0,y:0,'font-family':'Mont','font-weight':900,'font-size':300,fill:YEL},L);
+  el('tspan',{},t,'<');const ts=el('tspan',{'font-family':'Cat',fill:WHITE,dx:10},t,'த');el('tspan',{fill:YEL,dx:6},t,'/>');
+  fit(L,400,404,600,420)}
+function mark3(g){ // த with circuit traces (chip look)
+  const T=el('g',{},g);
+  const traces=[[[400,190],[400,120]],[[250,300],[180,230],[180,160]],[[550,300],[620,230],[620,160]],[[230,500],[150,500]],[[570,500],[650,500]],[[330,640],[330,700]],[[470,640],[470,690],[540,690]]];
+  for(const p of traces){el('polyline',{points:p.map(q=>q.join(',')).join(' '),stroke:YEL,'stroke-width':16,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},T);
+    const e=p[p.length-1];el('circle',{cx:e[0],cy:e[1],r:20,fill:'#0D0F13',stroke:YEL,'stroke-width':12},T)}
+  el('rect',{x:215,y:200,width:370,height:430,rx:60,fill:'url(#tile)',stroke:'#4A505A','stroke-width':8},g);
+  const L=el('g',{},g);letter(L);fit(L,400,416,420,420)}
+const MARKS={1:mark1,2:mark2,3:mark3};
+
+function logo(k){sv.setAttribute('width',800);sv.setAttribute('height',800);sv.setAttribute('viewBox','0 0 800 800');defs();
+  el('rect',{width:800,height:800,fill:'url(#tile)'});
+  el('circle',{cx:400,cy:400,r:300,fill:'#3a414d',opacity:.35,filter:'url(#soft)'});
+  MARKS[k](el('g',{}))}
+function watermark(k){sv.setAttribute('width',150);sv.setAttribute('height',150);sv.setAttribute('viewBox','0 0 800 800');defs();
+  el('circle',{cx:400,cy:400,r:390,fill:'#14171C',opacity:.85});MARKS[k](el('g',{}))}
+
+// ---- banner 2560x1440; TV shows all, desktop the middle 2560x423 band, phones only the 1546x423 safe area
+function lineArt(g){const S={stroke:WHITE,'stroke-width':6,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.16};
+  const A={...S,stroke:YEL,opacity:.4};
+  // left: payment card + chip, contactless waves
+  el('rect',{x:120,y:560,width:330,height:208,rx:22,...S,transform:'rotate(-10 285 664)'},g);
+  el('rect',{x:160,y:612,width:64,height:50,rx:9,...A,transform:'rotate(-10 285 664)'},g);
+  for(let i=0;i<3;i++)el('path',{d:`M${395+i*18} ${600-i*14} a ${18+i*14} ${18+i*14} 0 0 1 0 ${36+i*28}`,...S,transform:'rotate(-10 285 664)'},g);
+  // left: plug
+  el('path',{d:'M140 860 h150 v-30 q0 -40 -40 -40 h-70 q-40 0 -40 40 z',...S},g);
+  for(const x of [175,255])el('line',{x1:x,y1:860,x2:x,y2:900,...S},g);el('line',{x1:215,y1:860,x2:215,y2:912,...A},g);
+  // right: card terminal
+  el('rect',{x:2140,y:540,width:190,height:320,rx:30,...S},g);el('rect',{x:2165,y:565,width:140,height:100,rx:12,...A},g);
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)el('rect',{x:2172+c*46,y:700+r*46,width:32,height:28,rx:7,...S},g);
+  // right: phone + signal
+  el('rect',{x:2380,y:610,width:120,height:220,rx:22,...S},g);el('line',{x1:2420,y1:805,x2:2460,y2:805,...S},g);
+  for(let i=1;i<=3;i++)el('path',{d:`M${2440-i*26} ${585-i*6} q ${i*26} ${-i*24} ${i*52} 0`,...A},g)}
+function banner(){sv.setAttribute('width',2560);sv.setAttribute('height',1440);sv.setAttribute('viewBox','0 0 2560 1440');defs();
+  el('rect',{width:2560,height:1440,fill:'url(#spot)'});
+  el('ellipse',{cx:1280,cy:720,rx:900,ry:330,fill:'#3a414d',opacity:.35,filter:'url(#soft)'});
+  lineArt(el('g',{}));
+  // mark tile (logo option, set with &k=)
+  const k=+(new URLSearchParams(location.search).get('k')||1);
+  const LK=el('g',{});
+  const tile=el('g',{transform:'translate(0,570) scale(.375)',filter:'url(#sh)'},LK);
+  el('rect',{x:0,y:0,width:800,height:800,rx:150,fill:'url(#tile)',stroke:'#4A505A','stroke-width':10},tile);MARKS[k](el('g',{},tile));
+  // wordmark
+  const W=el('text',{x:350,y:700,'font-family':'Mont','font-weight':900,'font-size':108,fill:WHITE,'letter-spacing':-1},LK);
+  el('tspan',{},W,'TechDecoded');el('tspan',{'font-family':'Cat',fill:YEL,dx:26,'font-size':114},W,'தமிழ்');
+  el('text',{x:354,y:790,'font-family':'Mix','font-weight':800,'font-size':50,fill:MUT},LK,'டெக் உலகத்தோட மறைஞ்ச கதைகள், தமிழ்ல.');
+  // topic pills
+  let x=354;for(const t of ['Tech கதைகள்','AI','Gadgets','Money tech']){
+    const g=el('g',{},LK);const tx=el('text',{x:x+34,y:893,'font-family':'Mix','font-weight':800,'font-size':38,fill:WHITE},g,t);
+    const w=tx.getBBox().width+68;el('rect',{x,y:840,width:w,height:72,rx:36,fill:'#1C2027',stroke:'#3A404A','stroke-width':3},g).parentNode.insertBefore(g.lastChild,tx);
+    x+=w+22}
+  const bb=LK.getBBox(),ks=Math.min(1,1440/bb.width,380/bb.height);LK.setAttribute('transform',`translate(${1280-(bb.x+bb.width/2)*ks},${720-(bb.y+bb.height/2)*ks}) scale(${ks})`);
+  el('rect',{width:2560,height:1440,fill:'url(#vig)'});
+  if(new URLSearchParams(location.search).get('guide'))for(const [w,h,c] of [[1546,423,'#22C55E'],[2560,423,'#38BDF8']])
+    el('rect',{x:(2560-w)/2,y:(1440-h)/2,width:w,height:h,fill:'none',stroke:c,'stroke-width':4,'stroke-dasharray':'18 12'})}
+
+Promise.all(['900 50px Cat','800 50px Cat8','900 50px Mont','800 50px Pop','800 50px Mix','900 50px Cat'].map(f=>document.fonts.load(f,'த Tech'))).then(()=>{
+  if(m.startsWith('logo'))logo(+m.slice(4));else if(m.startsWith('wm'))watermark(+m.slice(2));else banner();
+  window.READY=true});
+</script></body></html>
