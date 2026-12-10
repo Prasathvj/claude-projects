@@ -24,6 +24,11 @@ function defs(){const d=el('defs',{});
   <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
   <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset=".45" stop-color="#FBBF24"/><stop offset="1" stop-color="#F97316"/></linearGradient>
   <linearGradient id="aur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#6366F1"/><stop offset="1" stop-color="#C026D3"/></linearGradient>
+  <linearGradient id="neonbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B0B33"/><stop offset="1" stop-color="#06030F"/></linearGradient>
+  <linearGradient id="vib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+  <linearGradient id="aurh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#818CF8"/><stop offset="1" stop-color="#E879F9"/></linearGradient>
+  <radialGradient id="cubebg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#1E3A8A"/><stop offset="1" stop-color="#070B1A"/></radialGradient>
+  <clipPath id="tileclip"><rect width="800" height="800" rx="150"/></clipPath>
   <filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
   <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>`}
@@ -70,11 +75,49 @@ function mark7(g){ // play button inside code brackets
   el('path',{d:'M335 285 L335 515 Q335 545 362 530 L540 425 Q565 400 540 385 L362 270 Q335 255 335 285 Z',fill:'url(#sun)',filter:'url(#gl)'},G);
   for(const [d] of [['M235 265 L135 400 L235 535'],['M640 265 L740 400 L640 535']])el('path',{d,stroke:WHITE,'stroke-width':58,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},G);
   G.setAttribute('transform','translate(400,400) scale(.86) translate(-430,-400)')}
-const MARKS={1:mark1,2:mark2,3:mark3,4:mark4,5:mark5,6:mark6,7:mark7};
+// ---- options 8-11 draw their own full background (OWNBG)
+function neonPath(G,d,col,w=30){el('path',{d,stroke:col,'stroke-width':w*2.4,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.35,filter:'url(#soft)'},G);
+  el('path',{d,stroke:col,'stroke-width':w,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',filter:'url(#gl)'},G);
+  el('path',{d,stroke:'#fff','stroke-width':w*.35,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},G)}
+function mark8(g){ // neon sign
+  el('rect',{width:800,height:800,fill:'url(#neonbg)'},g);
+  const G=el('g',{},g);
+  neonPath(G,'M190 265 H390 M290 265 V520','#FF3DAE');
+  neonPath(G,'M450 265 H520 A127 127 0 0 1 520 520 H450 Z','#22E1FF');
+  const t=el('text',{x:400,y:640,'text-anchor':'middle','font-family':'Cat','font-weight':900,'font-size':96,fill:'#FFE27A',filter:'url(#gl)'},G,'தமிழ்');}
+function mark9(g){ // vibrant gradient + bold white TD
+  el('rect',{width:800,height:800,fill:'url(#vib)'},g);
+  el('circle',{cx:620,cy:170,r:260,fill:'#fff',opacity:.10},g);el('circle',{cx:150,cy:700,r:220,fill:'#000',opacity:.12},g);
+  const G=el('g',{},g);const t=el('text',{x:0,y:0,'font-family':'Mont','font-weight':900,'font-size':300,fill:WHITE,'letter-spacing':-14},G,'TD');
+  fit(G,400,360,520,300);
+  const P=el('g',{},g);el('rect',{x:270,y:520,width:260,height:92,rx:46,fill:'#0F1217',opacity:.85},P);
+  el('text',{x:400,y:586,'text-anchor':'middle','font-family':'Cat','font-weight':900,'font-size':62,fill:WHITE},P,'தமிழ்')}
+function mark10(g){ // stacked wordmark badge (glass card)
+  el('rect',{width:800,height:800,fill:'url(#tile)'},g);
+  el('circle',{cx:250,cy:230,r:230,fill:'#6366F1',opacity:.35,filter:'url(#soft)'},g);el('circle',{cx:580,cy:600,r:230,fill:'#F59E0B',opacity:.28,filter:'url(#soft)'},g);
+  const G=el('g',{},g);
+  el('text',{x:400,y:340,'text-anchor':'middle','font-family':'Mont','font-weight':900,'font-size':118,fill:WHITE,'letter-spacing':6},G,'TECH');
+  el('text',{x:400,y:470,'text-anchor':'middle','font-family':'Mont','font-weight':900,'font-size':112,fill:'url(#aurh)'},G,'DECODED');
+  el('rect',{x:300,y:510,width:200,height:6,rx:3,fill:WHITE,opacity:.5},G);
+  el('text',{x:400,y:610,'text-anchor':'middle','font-family':'Cat','font-weight':900,'font-size':92,fill:YEL},G,'தமிழ்');
+  fit(G,400,410,560,520)}
+function mark11(g){ // 3D cube: T and D on the faces
+  el('rect',{width:800,height:800,fill:'url(#cubebg)'},g);
+  const G=el('g',{},g),c=400,a=205,h=118;
+  el('ellipse',{cx:400,cy:660,rx:230,ry:40,fill:'#000',opacity:.45,filter:'url(#soft)'},G);
+  el('path',{d:`M${c} ${400-2*h} L${c+a} ${400-h} L${c} ${400} L${c-a} ${400-h} Z`,fill:'url(#sun)'},G);
+  el('path',{d:`M${c-a} ${400-h} L${c} 400 L${c} ${400+a*1.15} L${c-a} ${400-h+a*1.15} Z`,fill:'#2B3445'},G);
+  el('path',{d:`M${c} 400 L${c+a} ${400-h} L${c+a} ${400-h+a*1.15} L${c} ${400+a*1.15} Z`,fill:'#3C4860'},G);
+  const L=el('g',{transform:`translate(${c-a},${400-h}) skewY(30)`},G);el('text',{x:a/2,y:a*.86,'text-anchor':'middle','font-family':'Mont','font-weight':900,'font-size':170,fill:WHITE},L,'T');
+  const R=el('g',{transform:`translate(${c},400) skewY(-30)`},G);el('text',{x:a/2,y:a*.86,'text-anchor':'middle','font-family':'Mont','font-weight':900,'font-size':170,fill:'#22D3EE'},R,'D');
+  el('path',{d:`M${c} ${400-2*h} L${c+a} ${400-h} L${c} ${400} L${c-a} ${400-h} Z M${c} 400 V${400+a*1.15}`,stroke:'#fff','stroke-opacity':.35,'stroke-width':4,fill:'none'},G);
+  G.setAttribute('transform','translate(0,30)')}
+const OWNBG={8:1,9:1,10:1,11:1};
+const MARKS={1:mark1,2:mark2,3:mark3,4:mark4,5:mark5,6:mark6,7:mark7,8:mark8,9:mark9,10:mark10,11:mark11};
 
 function logo(k){sv.setAttribute('width',800);sv.setAttribute('height',800);sv.setAttribute('viewBox','0 0 800 800');defs();
-  el('rect',{width:800,height:800,fill:'url(#tile)'});
-  el('circle',{cx:400,cy:400,r:300,fill:'#3a414d',opacity:.35,filter:'url(#soft)'});
+  if(!OWNBG[k]){el('rect',{width:800,height:800,fill:'url(#tile)'});
+  el('circle',{cx:400,cy:400,r:300,fill:'#3a414d',opacity:.35,filter:'url(#soft)'});}
   MARKS[k](el('g',{}))}
 function watermark(k){sv.setAttribute('width',150);sv.setAttribute('height',150);sv.setAttribute('viewBox','0 0 800 800');defs();
   el('circle',{cx:400,cy:400,r:390,fill:'#14171C',opacity:.85});MARKS[k](el('g',{}))}
@@ -103,7 +146,7 @@ function banner(){sv.setAttribute('width',2560);sv.setAttribute('height',1440);s
   const k=+(new URLSearchParams(location.search).get('k')||1);
   const LK=el('g',{});
   const tile=el('g',{transform:'translate(0,570) scale(.375)',filter:'url(#sh)'},LK);
-  el('rect',{x:0,y:0,width:800,height:800,rx:150,fill:'url(#tile)',stroke:'#4A505A','stroke-width':10},tile);MARKS[k](el('g',{},tile));
+  el('rect',{x:0,y:0,width:800,height:800,rx:150,fill:'url(#tile)',stroke:'#4A505A','stroke-width':10},tile);MARKS[k](el('g',{'clip-path':'url(#tileclip)'},tile));
   // wordmark
   const W=el('text',{x:350,y:700,'font-family':'Mont','font-weight':900,'font-size':108,fill:WHITE,'letter-spacing':-1},LK);
   el('tspan',{},W,'TechDecoded');el('tspan',{'font-family':'Cat',fill:YEL,dx:26,'font-size':114},W,'தமிழ்');
