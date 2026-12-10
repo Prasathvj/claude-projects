@@ -22,6 +22,9 @@ function defs(){const d=el('defs',{});
   d.innerHTML=`<radialGradient id="spot" cx="50%" cy="46%" r="62%"><stop offset="0" stop-color="#2a2f38"/><stop offset=".55" stop-color="#171a20"/><stop offset="1" stop-color="#07080a"/></radialGradient>
   <radialGradient id="tile" cx="35%" cy="28%" r="90%"><stop offset="0" stop-color="#323844"/><stop offset=".6" stop-color="#1A1E25"/><stop offset="1" stop-color="#0D0F13"/></radialGradient>
   <radialGradient id="vig" cx="50%" cy="48%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset=".45" stop-color="#FBBF24"/><stop offset="1" stop-color="#F97316"/></linearGradient>
+  <linearGradient id="aur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#6366F1"/><stop offset="1" stop-color="#C026D3"/></linearGradient>
+  <filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="22" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
   <filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>`}
 // centre a group on (cx,cy) and scale it to fit w x h (uses the real glyph bbox, Tamil metrics vary)
@@ -45,7 +48,29 @@ function mark3(g){ // த with circuit traces (chip look)
     const e=p[p.length-1];el('circle',{cx:e[0],cy:e[1],r:20,fill:'#0D0F13',stroke:YEL,'stroke-width':12},T)}
   el('rect',{x:215,y:200,width:370,height:430,rx:60,fill:'url(#tile)',stroke:'#4A505A','stroke-width':8},g);
   const L=el('g',{},g);letter(L);fit(L,400,416,420,420)}
-const MARKS={1:mark1,2:mark2,3:mark3};
+function mark4(g){ // TD monogram: white T interlocked with a gradient D
+  const G=el('g',{},g);
+  el('path',{d:'M455 290 h55 a110 110 0 0 1 0 220 h-55 z',stroke:'url(#sun)','stroke-width':92,fill:'none','stroke-linejoin':'round',filter:'url(#gl)',opacity:.55},G);
+  el('path',{d:'M455 290 h55 a110 110 0 0 1 0 220 h-55 z',stroke:'url(#sun)','stroke-width':92,fill:'none','stroke-linejoin':'round'},G);
+  el('path',{d:'M215 244 H500 M345 244 V556',stroke:'#1A1E25','stroke-width':128,'stroke-linecap':'round',fill:'none'},G);
+  el('path',{d:'M215 244 H500 M345 244 V556',stroke:WHITE,'stroke-width':92,'stroke-linecap':'round',fill:'none'},G);
+  G.setAttribute('transform','translate(-12,0)')}
+function mark5(g){ // kolam circuit: pulli-kolam lotus on a 3x3 dot grid (Tamil identity without letters)
+  const G=el('g',{},g);const petal='M400 400 C330 400 200 365 200 255 C200 185 285 170 330 205 C375 245 400 330 400 400 Z';
+  for(const r of [0,90,180,270])el('path',{d:petal,transform:`rotate(${r} 400 400)`,stroke:'url(#aur)','stroke-width':30,fill:'none','stroke-linejoin':'round',filter:'url(#gl)'},G);
+  for(const x of [250,400,550])for(const y of [250,400,550])el('circle',{cx:x,cy:y,r:x==400&&y==400?30:24,fill:WHITE},G)}
+function mark6(g){ // pixel-decode D: a solid D whose right edge resolves into pixels
+  const G=el('g',{},g);
+  el('path',{d:'M230 205 H390 A195 195 0 0 1 390 595 H230 Z M320 295 H390 A105 105 0 0 1 390 505 H320 Z','fill-rule':'evenodd',fill:'url(#aur)',filter:'url(#gl)'},G);
+  const px=[[600,230,44],[612,300,40],[655,268,30],[622,370,44],[680,350,30],[612,440,40],[668,430,26],[600,515,44],[650,515,30],[700,470,20],[705,300,18],[640,590,22]];
+  for(const [x,y,s] of px)el('rect',{x:x,y:y,width:s,height:s,rx:s*.18,fill:x>660?WHITE:'url(#aur)',opacity:x>660?.9:1},G)
+  G.setAttribute('transform','translate(-40,0)')}
+function mark7(g){ // play button inside code brackets
+  const G=el('g',{},g);
+  el('path',{d:'M335 285 L335 515 Q335 545 362 530 L540 425 Q565 400 540 385 L362 270 Q335 255 335 285 Z',fill:'url(#sun)',filter:'url(#gl)'},G);
+  for(const [d] of [['M235 265 L135 400 L235 535'],['M640 265 L740 400 L640 535']])el('path',{d,stroke:WHITE,'stroke-width':58,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},G);
+  G.setAttribute('transform','translate(400,400) scale(.86) translate(-430,-400)')}
+const MARKS={1:mark1,2:mark2,3:mark3,4:mark4,5:mark5,6:mark6,7:mark7};
 
 function logo(k){sv.setAttribute('width',800);sv.setAttribute('height',800);sv.setAttribute('viewBox','0 0 800 800');defs();
   el('rect',{width:800,height:800,fill:'url(#tile)'});
