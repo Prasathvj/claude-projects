@@ -9,7 +9,7 @@
  "batch": 1,
  "host": "off",
  "theme": "dark",
- "subscribe_line": false,
+ "subscribe_line": true,
  "beats": [
   {
    "text": "Ever wonder why an ATM almost never gives you two notes stuck together?",
@@ -38,6 +38,11 @@
   {
    "text": "So that little pause before your cash comes out? The machine is checking its own work.",
    "dir": "Cash slot opens; label 'CHECKED'"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "warm, confident sign-off"
   }
- ]
+ ],
+ "id": "fin03-short"
 }

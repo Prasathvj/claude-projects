@@ -9,7 +9,7 @@
  "model": "gemini-3.1-flash-tts-preview",
  "host": "off",
  "theme": "dark",
- "subscribe_line": false,
+ "subscribe_line": true,
  "beats": [
   {
    "text": "Rupee note-ஐ colour xerox எடுக்க முயற்சி பண்ணுங்க. நிறைய colour copier-கள் முடியாதுன்னு நின்னுடும்.",
@@ -38,6 +38,11 @@
   {
    "text": "அதனால உங்க பணத்துல இருக்கிற அந்த அழகான design? அது ஒரு பூட்டு.",
    "dir": ""
+  },
+  {
+   "text": "பிடிச்சிருந்தா like பண்ணுங்க, இது மாதிரி டெக் கதைகளுக்கு TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": ""
   }
- ]
+ ],
+ "id": "fin02ta-short"
 }

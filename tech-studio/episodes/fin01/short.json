@@ -9,7 +9,7 @@
  "batch": 1,
  "host": "off",
  "theme": "dark",
- "subscribe_line": false,
+ "subscribe_line": true,
  "beats": [
   {
    "text": "You tap your card. In about two seconds, a whole chain of banks talks about you.",
@@ -38,6 +38,11 @@
   {
    "text": "The real money usually settles later, often the next business day. That beep is a promise.",
    "dir": "Calendar flips to the next day; the money moves; the beep icon is labelled 'PROMISE'"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "warm, confident sign-off"
   }
- ]
+ ],
+ "id": "fin01-short"
 }

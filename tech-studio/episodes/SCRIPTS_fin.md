@@ -1,6 +1,6 @@
 # Finance Shorts: fin01 (card tap), fin02 (copier vs money), fin03 (ATM)
 
-**Status (10 Dec):** drafts for owner approval. Same format as plug01/tag01: Orus, no Max, clean studio dark (option B), no subscribe line unless the owner asks, 25-35 s, action in frame 1. English is global; Tamil uses Indian examples.
+**Status (10 Dec):** APPROVED by the owner (English + Tamil), with a spoken like + subscribe line at the end. Same format as plug01/tag01: Orus, no Max, clean studio dark (option B), spoken like + subscribe line + subscribe/like outro (owner, 10 Dec), 25-35 s, action in frame 1. English is global; Tamil uses Indian examples.
 
 ## Proof these topics already work (vidIQ outliers, 10 Dec)
 
@@ -101,6 +101,6 @@ About 79 words.
 - "Almost never" (ATM) and "usually / often the next business day" (settlement) are deliberate: there are exceptions.
 
 ## Decisions for the owner
-1. Approve the 3 English and 3 Tamil scripts (or mark changes).
-2. Subscribe line: off, as with plug01 (you added it back for tag01 Part 2). Keep it off?
-3. Then I start one session per video, English first, Tamil after it reuses the visuals.
+1. Scripts approved (owner, 10 Dec).
+2. Like + subscribe line ON (owner, 10 Dec). EN: "Like and subscribe to TechDecoded with Max for more tech, decoded." TA: "பிடிச்சிருந்தா like பண்ணுங்க, இது மாதிரி டெக் கதைகளுக்கு TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க."
+3. One session per video: English first, Tamil after it reuses the visuals.

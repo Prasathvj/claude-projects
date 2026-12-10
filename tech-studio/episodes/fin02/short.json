@@ -9,7 +9,7 @@
  "batch": 1,
  "host": "off",
  "theme": "dark",
- "subscribe_line": false,
+ "subscribe_line": true,
  "beats": [
   {
    "text": "Try to photocopy a banknote, and many colour copiers simply refuse.",
@@ -38,6 +38,11 @@
   {
    "text": "So that pretty pattern on your cash? It's a lock.",
    "dir": "Back on the note; the circles form a padlock"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "warm, confident sign-off"
   }
- ]
+ ],
+ "id": "fin02-short"
 }

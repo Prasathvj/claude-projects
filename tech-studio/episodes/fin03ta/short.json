@@ -9,7 +9,7 @@
  "model": "gemini-3.1-flash-tts-preview",
  "host": "off",
  "theme": "dark",
- "subscribe_line": false,
+ "subscribe_line": true,
  "beats": [
   {
    "text": "ATM ஏன் ஒட்டிக்கிட்ட ரெண்டு note-களை கிட்டத்தட்ட எப்பவுமே தராதுன்னு யோசிச்சிருக்கீங்களா?",
@@ -38,6 +38,11 @@
   {
    "text": "அதனால பணம் வர்றதுக்கு முன்னாடி வர்ற அந்த சின்ன இடைவெளி? Machine தன்னோட வேலையை check பண்ணுது.",
    "dir": ""
+  },
+  {
+   "text": "பிடிச்சிருந்தா like பண்ணுங்க, இது மாதிரி டெக் கதைகளுக்கு TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": ""
   }
- ]
+ ],
+ "id": "fin03ta-short"
 }

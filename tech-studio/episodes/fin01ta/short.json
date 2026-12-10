@@ -9,7 +9,7 @@
  "model": "gemini-3.1-flash-tts-preview",
  "host": "off",
  "theme": "dark",
- "subscribe_line": false,
+ "subscribe_line": true,
  "beats": [
   {
    "text": "நீங்க card-ஐ tap பண்றீங்க. ரெண்டே second-ல, நிறைய bank-கள் உங்களைப் பத்தி பேசிக்கிது.",
@@ -38,6 +38,11 @@
   {
    "text": "உண்மையான பணம் பெரும்பாலும் அடுத்த வேலை நாள்ல தான் போகும். அந்த beep ஒரு வாக்குறுதி தான்.",
    "dir": ""
+  },
+  {
+   "text": "பிடிச்சிருந்தா like பண்ணுங்க, இது மாதிரி டெக் கதைகளுக்கு TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": ""
   }
- ]
+ ],
+ "id": "fin01ta-short"
 }
