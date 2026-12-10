@@ -1,0 +1,533 @@
+{
+ "id": "fin03-short",
+ "format": "vertical",
+ "captions": "big",
+ "fps": 30,
+ "duration": 30.065,
+ "vo": "fin03/fin03-short-vo.wav",
+ "music": "fin03/fin03-short-music.wav",
+ "beats": [
+  {
+   "text": "Ever wonder why an ATM almost never gives you two notes stuck together?",
+   "dir": "Cut-away ATM in frame 1; two notes stuck together, red ?",
+   "start": 0.25,
+   "vo": 3.555,
+   "dur": 3.705,
+   "words": [
+    {
+     "w": "Ever",
+     "s": 0.0,
+     "e": 0.17
+    },
+    {
+     "w": "wonder",
+     "s": 0.17,
+     "e": 0.4
+    },
+    {
+     "w": "why",
+     "s": 0.4,
+     "e": 0.57
+    },
+    {
+     "w": "an",
+     "s": 0.57,
+     "e": 0.67
+    },
+    {
+     "w": "ATM",
+     "s": 0.67,
+     "e": 1.28
+    },
+    {
+     "w": "almost",
+     "s": 1.28,
+     "e": 1.61
+    },
+    {
+     "w": "never",
+     "s": 1.61,
+     "e": 2.04
+    },
+    {
+     "w": "gives",
+     "s": 2.04,
+     "e": 2.27
+    },
+    {
+     "w": "you",
+     "s": 2.27,
+     "e": 2.37
+    },
+    {
+     "w": "two",
+     "s": 2.37,
+     "e": 2.58
+    },
+    {
+     "w": "notes",
+     "s": 2.58,
+     "e": 2.93
+    },
+    {
+     "w": "stuck",
+     "s": 2.93,
+     "e": 3.17
+    },
+    {
+     "w": "together?",
+     "s": 3.17,
+     "e": 3.48
+    }
+   ]
+  },
+  {
+   "text": "Inside are locked cassettes, each holding one kind of note.",
+   "dir": "Cassettes slide out, each labelled with one note value",
+   "start": 3.955,
+   "vo": 3.563,
+   "dur": 3.713,
+   "words": [
+    {
+     "w": "Inside",
+     "s": 0.01,
+     "e": 0.58
+    },
+    {
+     "w": "are",
+     "s": 0.58,
+     "e": 0.72
+    },
+    {
+     "w": "locked",
+     "s": 0.72,
+     "e": 1.16
+    },
+    {
+     "w": "cassettes,",
+     "s": 1.16,
+     "e": 1.69
+    },
+    {
+     "w": "each",
+     "s": 1.8,
+     "e": 2.01
+    },
+    {
+     "w": "holding",
+     "s": 2.01,
+     "e": 2.48
+    },
+    {
+     "w": "one",
+     "s": 2.48,
+     "e": 2.67
+    },
+    {
+     "w": "kind",
+     "s": 2.67,
+     "e": 2.9
+    },
+    {
+     "w": "of",
+     "s": 2.9,
+     "e": 2.98
+    },
+    {
+     "w": "note.",
+     "s": 2.98,
+     "e": 3.26
+    }
+   ]
+  },
+  {
+   "text": "Rollers pull notes off the stack, one at a time.",
+   "dir": "Rollers spin; a single note feeds out",
+   "start": 7.667,
+   "vo": 2.502,
+   "dur": 2.652,
+   "words": [
+    {
+     "w": "Rollers",
+     "s": 0.02,
+     "e": 0.39
+    },
+    {
+     "w": "pull",
+     "s": 0.39,
+     "e": 0.68
+    },
+    {
+     "w": "notes",
+     "s": 0.68,
+     "e": 0.92
+    },
+    {
+     "w": "off",
+     "s": 0.92,
+     "e": 1.08
+    },
+    {
+     "w": "the",
+     "s": 1.08,
+     "e": 1.17
+    },
+    {
+     "w": "stack,",
+     "s": 1.17,
+     "e": 1.7
+    },
+    {
+     "w": "one",
+     "s": 1.7,
+     "e": 1.98
+    },
+    {
+     "w": "at",
+     "s": 1.98,
+     "e": 2.07
+    },
+    {
+     "w": "a",
+     "s": 2.07,
+     "e": 2.13
+    },
+    {
+     "w": "time.",
+     "s": 2.13,
+     "e": 2.47
+    }
+   ]
+  },
+  {
+   "text": "Then every note passes a sensor that measures its thickness.",
+   "dir": "Note slides under a sensor; a thickness gauge reads '1 note'",
+   "start": 10.32,
+   "vo": 3.35,
+   "dur": 3.5,
+   "words": [
+    {
+     "w": "Then",
+     "s": 0.0,
+     "e": 0.33
+    },
+    {
+     "w": "every",
+     "s": 0.33,
+     "e": 0.77
+    },
+    {
+     "w": "note",
+     "s": 0.77,
+     "e": 1.02
+    },
+    {
+     "w": "passes",
+     "s": 1.02,
+     "e": 1.42
+    },
+    {
+     "w": "a",
+     "s": 1.42,
+     "e": 1.47
+    },
+    {
+     "w": "sensor",
+     "s": 1.47,
+     "e": 1.96
+    },
+    {
+     "w": "that",
+     "s": 1.96,
+     "e": 2.1
+    },
+    {
+     "w": "measures",
+     "s": 2.1,
+     "e": 2.55
+    },
+    {
+     "w": "its",
+     "s": 2.55,
+     "e": 2.69
+    },
+    {
+     "w": "thickness.",
+     "s": 2.69,
+     "e": 3.32
+    }
+   ]
+  },
+  {
+   "text": "Too thick? That means two notes stuck together.",
+   "dir": "Gauge jumps to '2 notes', turns red",
+   "start": 13.82,
+   "vo": 2.677,
+   "dur": 2.827,
+   "words": [
+    {
+     "w": "Too",
+     "s": 0.0,
+     "e": 0.18
+    },
+    {
+     "w": "thick?",
+     "s": 0.18,
+     "e": 0.67
+    },
+    {
+     "w": "That",
+     "s": 0.84,
+     "e": 0.98
+    },
+    {
+     "w": "means",
+     "s": 0.98,
+     "e": 1.21
+    },
+    {
+     "w": "two",
+     "s": 1.21,
+     "e": 1.53
+    },
+    {
+     "w": "notes",
+     "s": 1.53,
+     "e": 1.83
+    },
+    {
+     "w": "stuck",
+     "s": 1.83,
+     "e": 2.05
+    },
+    {
+     "w": "together.",
+     "s": 2.05,
+     "e": 2.66
+    }
+   ]
+  },
+  {
+   "text": "Those go into a separate reject bin, and the machine picks again.",
+   "dir": "The double note drops into a 'REJECT' bin; rollers pick again",
+   "start": 16.647,
+   "vo": 3.307,
+   "dur": 3.457,
+   "words": [
+    {
+     "w": "Those",
+     "s": 0.0,
+     "e": 0.29
+    },
+    {
+     "w": "go",
+     "s": 0.29,
+     "e": 0.46
+    },
+    {
+     "w": "into",
+     "s": 0.46,
+     "e": 0.66
+    },
+    {
+     "w": "a",
+     "s": 0.66,
+     "e": 0.71
+    },
+    {
+     "w": "separate",
+     "s": 0.71,
+     "e": 1.2
+    },
+    {
+     "w": "reject",
+     "s": 1.2,
+     "e": 1.78
+    },
+    {
+     "w": "bin,",
+     "s": 1.78,
+     "e": 1.89
+    },
+    {
+     "w": "and",
+     "s": 1.89,
+     "e": 2.03
+    },
+    {
+     "w": "the",
+     "s": 2.03,
+     "e": 2.3
+    },
+    {
+     "w": "machine",
+     "s": 2.3,
+     "e": 2.7
+    },
+    {
+     "w": "picks",
+     "s": 2.7,
+     "e": 3.01
+    },
+    {
+     "w": "again.",
+     "s": 3.01,
+     "e": 3.28
+    }
+   ]
+  },
+  {
+   "text": "So that little pause before your cash comes out? The machine is checking its own work.",
+   "dir": "Cash slot opens; label 'CHECKED'",
+   "start": 20.104,
+   "vo": 4.53,
+   "dur": 4.68,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.01,
+     "e": 0.19
+    },
+    {
+     "w": "that",
+     "s": 0.19,
+     "e": 0.38
+    },
+    {
+     "w": "little",
+     "s": 0.38,
+     "e": 0.61
+    },
+    {
+     "w": "pause",
+     "s": 0.61,
+     "e": 1.25
+    },
+    {
+     "w": "before",
+     "s": 1.25,
+     "e": 1.51
+    },
+    {
+     "w": "your",
+     "s": 1.51,
+     "e": 1.6
+    },
+    {
+     "w": "cash",
+     "s": 1.6,
+     "e": 1.95
+    },
+    {
+     "w": "comes",
+     "s": 1.95,
+     "e": 2.19
+    },
+    {
+     "w": "out?",
+     "s": 2.19,
+     "e": 2.44
+    },
+    {
+     "w": "The",
+     "s": 2.62,
+     "e": 2.71
+    },
+    {
+     "w": "machine",
+     "s": 2.71,
+     "e": 3.1
+    },
+    {
+     "w": "is",
+     "s": 3.1,
+     "e": 3.26
+    },
+    {
+     "w": "checking",
+     "s": 3.26,
+     "e": 3.7
+    },
+    {
+     "w": "its",
+     "s": 3.7,
+     "e": 3.83
+    },
+    {
+     "w": "own",
+     "s": 3.83,
+     "e": 4.13
+    },
+    {
+     "w": "work.",
+     "s": 4.13,
+     "e": 4.5
+    }
+   ]
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "warm, confident sign-off",
+   "start": 24.784,
+   "vo": 3.932,
+   "dur": 5.282,
+   "words": [
+    {
+     "w": "Like",
+     "s": 0.01,
+     "e": 0.29
+    },
+    {
+     "w": "and",
+     "s": 0.29,
+     "e": 0.39
+    },
+    {
+     "w": "subscribe",
+     "s": 0.39,
+     "e": 0.89
+    },
+    {
+     "w": "to",
+     "s": 0.89,
+     "e": 1.14
+    },
+    {
+     "w": "TechDecoded",
+     "s": 1.14,
+     "e": 1.74
+    },
+    {
+     "w": "with",
+     "s": 1.74,
+     "e": 1.88
+    },
+    {
+     "w": "Max",
+     "s": 1.88,
+     "e": 2.27
+    },
+    {
+     "w": "for",
+     "s": 2.27,
+     "e": 2.42
+    },
+    {
+     "w": "more",
+     "s": 2.42,
+     "e": 2.69
+    },
+    {
+     "w": "tech,",
+     "s": 2.69,
+     "e": 3.25
+    },
+    {
+     "w": "decoded.",
+     "s": 3.25,
+     "e": 3.9
+    }
+   ]
+  }
+ ]
+}

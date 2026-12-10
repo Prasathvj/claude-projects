@@ -1,0 +1,244 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Pop';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/catamaran-tamil-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900;unicode-range:U+0000-0B7F,U+0C00-FFFF}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07080a}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 46%,#2a2f38 0%,#171a20 52%,#07080a 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.62) 100%);pointer-events:none}
+#stage{position:absolute;inset:0;transform-origin:540px 900px}
+svg{position:absolute;left:0;top:0}
+#head{position:absolute;left:50%;width:max-content;margin-left:0;translate:-50% 0;white-space:nowrap;transform-origin:50% 50%;top:215px;text-align:center;font:900 80px 'Mont';color:#fff;letter-spacing:1px;text-shadow:0 0 14px rgba(0,0,0,.95),0 6px 24px rgba(0,0,0,.8)}
+#head b{color:#FBBF24}
+#cap{position:absolute;left:40px;right:40px;top:1500px;text-align:center;font:900 92px 'Pop';color:#fff;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.75)}
+#cap span{display:inline-block;padding:0 14px;border-radius:16px;margin:0 2px}
+#cap span.on{background:#F87736;color:#fff;text-shadow:none}
+#tag{position:absolute;left:56px;top:1760px;font:900 24px 'Pop';letter-spacing:3px;color:rgba(196,202,210,.45)}
+</style></head><body><div id="bg"></div><div id="stage"><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="vig"></div><div id="head"></div><div id="cap"></div><div id="tag"></div>
+<script>
+const CFG={"timeline": "fin03-short", "vals": ["10", "20", "50"], "cues": {"atm": [0, 4, 0], "never": [0, 6, 0], "two": [0, 9, 0], "locked": [1, 2, 0], "cass": [1, 3, 0], "each": [1, 4, 0], "kind": [1, 7, 0], "rollers": [2, 0, 0], "pull": [2, 1, 0], "one": [2, 6, 0], "passes": [3, 3, 0], "sensor": [3, 5, 0], "measures": [3, 7, 0], "thickness": [3, 9, 0], "thick": [4, 1, 0], "two2": [4, 4, 0], "stuck2": [4, 6, 0], "reject": [5, 5, 0], "bin": [5, 6, 0], "picks": [5, 10, 0], "pause": [6, 3, 0], "comes": [6, 7, 0], "checking": [6, 12, 0], "work": [6, 15, 0], "like": [7, 0, 0], "sub": [7, 2, 0], "chan": [7, 4, 0]}, "capFont": "'Pop'", "headFont": "'Mont'", "coverFont": "Mont", "cover": "TOO THICK", "texts": {"h1": ["2 STUCK ", "NOTES?"], "h2": ["LOCKED ", "CASSETTES"], "h3": ["ONE ", "AT A TIME"], "h4": ["THICKNESS ", "SENSOR"], "h5": ["TOO ", "THICK!"], "h6": ["REJECT ", "BIN"], "h7": ["THE PAUSE = ", "A CHECK"], "atm": "ATM", "wait": "PLEASE WAIT", "checkingScr": "CHECKING...", "take": "TAKE YOUR CASH", "oneValue": "ONE VALUE EACH", "roller": "PICK ROLLER", "sensor": "SENSOR", "n0": "0", "n1": "1 NOTE", "n2": "2 NOTES", "stuck": "STUCK", "reject": "REJECT", "again": "PICK AGAIN", "checked": "CHECKED", "like": "LIKE", "chan": "TechDecoded with Max", "subscribe": "SUBSCRIBE", "subscribed": "SUBSCRIBED", "illus": "ILLUSTRATION"}}, CUE={"atm": 0.92, "never": 1.86, "two": 2.62, "locked": 4.675, "cass": 5.115, "each": 5.755, "kind": 6.625, "rollers": 7.687, "pull": 8.057, "one": 9.367, "passes": 11.34, "sensor": 11.79, "measures": 12.42, "thickness": 13.01, "thick": 14.0, "two2": 15.03, "stuck2": 15.65, "reject": 17.847, "bin": 18.427, "picks": 19.347, "pause": 20.714, "comes": 22.054, "checking": 23.364, "work": 24.234, "like": 24.794, "sub": 25.174, "chan": 25.924}, BS=[0.25, 3.955, 7.667, 10.32, 13.82, 16.647, 20.104, 24.784], END=[3.805, 7.518, 10.169, 13.67, 16.497, 19.954, 24.634, 28.716], CH=[{"t0": 0.21, "t1": 0.79, "w": [{"w": "Ever", "s": 0.25, "e": 0.42}, {"w": "wonder", "s": 0.42, "e": 0.65}, {"w": "why", "s": 0.65, "e": 0.82}]}, {"t0": 0.78, "t1": 1.83, "w": [{"w": "an", "s": 0.82, "e": 0.92}, {"w": "ATM", "s": 0.92, "e": 1.53}, {"w": "almost", "s": 1.53, "e": 1.86}]}, {"t0": 1.82, "t1": 2.59, "w": [{"w": "never", "s": 1.86, "e": 2.29}, {"w": "gives", "s": 2.29, "e": 2.52}, {"w": "you", "s": 2.52, "e": 2.62}]}, {"t0": 2.58, "t1": 3.39, "w": [{"w": "two", "s": 2.62, "e": 2.83}, {"w": "notes", "s": 2.83, "e": 3.18}, {"w": "stuck", "s": 3.18, "e": 3.42}]}, {"t0": 3.38, "t1": 3.935, "w": [{"w": "together?", "s": 3.42, "e": 3.73}]}, {"t0": 3.925, "t1": 5.085, "w": [{"w": "Inside", "s": 3.965, "e": 4.535}, {"w": "are", "s": 4.535, "e": 4.675}, {"w": "locked", "s": 4.675, "e": 5.115}]}, {"t0": 5.075, "t1": 5.725, "w": [{"w": "cassettes,", "s": 5.115, "e": 5.645}]}, {"t0": 5.715, "t1": 6.595, "w": [{"w": "each", "s": 5.755, "e": 5.965}, {"w": "holding", "s": 5.965, "e": 6.435}, {"w": "one", "s": 6.435, "e": 6.625}]}, {"t0": 6.585, "t1": 7.657, "w": [{"w": "kind", "s": 6.625, "e": 6.855}, {"w": "of", "s": 6.855, "e": 6.935}, {"w": "note.", "s": 6.935, "e": 7.215}]}, {"t0": 7.647, "t1": 8.557, "w": [{"w": "Rollers", "s": 7.687, "e": 8.057}, {"w": "pull", "s": 8.057, "e": 8.347}, {"w": "notes", "s": 8.347, "e": 8.587}]}, {"t0": 8.547, "t1": 9.337, "w": [{"w": "off", "s": 8.587, "e": 8.747}, {"w": "the", "s": 8.747, "e": 8.837}, {"w": "stack,", "s": 8.837, "e": 9.367}]}, {"t0": 9.327, "t1": 9.767, "w": [{"w": "one", "s": 9.367, "e": 9.647}, {"w": "at", "s": 9.647, "e": 9.737}, {"w": "a", "s": 9.737, "e": 9.797}]}, {"t0": 9.757, "t1": 10.29, "w": [{"w": "time.", "s": 9.797, "e": 10.137}]}, {"t0": 10.28, "t1": 11.31, "w": [{"w": "Then", "s": 10.32, "e": 10.65}, {"w": "every", "s": 10.65, "e": 11.09}, {"w": "note", "s": 11.09, "e": 11.34}]}, {"t0": 11.3, "t1": 12.25, "w": [{"w": "passes", "s": 11.34, "e": 11.74}, {"w": "a", "s": 11.74, "e": 11.79}, {"w": "sensor", "s": 11.79, "e": 12.28}]}, {"t0": 12.24, "t1": 12.98, "w": [{"w": "that", "s": 12.28, "e": 12.42}, {"w": "measures", "s": 12.42, "e": 12.87}, {"w": "its", "s": 12.87, "e": 13.01}]}, {"t0": 12.97, "t1": 13.79, "w": [{"w": "thickness.", "s": 13.01, "e": 13.64}]}, {"t0": 13.78, "t1": 14.63, "w": [{"w": "Too", "s": 13.82, "e": 14.0}, {"w": "thick?", "s": 14.0, "e": 14.49}]}, {"t0": 14.62, "t1": 15.32, "w": [{"w": "That", "s": 14.66, "e": 14.8}, {"w": "means", "s": 14.8, "e": 15.03}, {"w": "two", "s": 15.03, "e": 15.35}]}, {"t0": 15.31, "t1": 16.617, "w": [{"w": "notes", "s": 15.35, "e": 15.65}, {"w": "stuck", "s": 15.65, "e": 15.87}, {"w": "together.", "s": 15.87, "e": 16.48}]}, {"t0": 16.607, "t1": 17.277, "w": [{"w": "Those", "s": 16.647, "e": 16.937}, {"w": "go", "s": 16.937, "e": 17.107}, {"w": "into", "s": 17.107, "e": 17.307}]}, {"t0": 17.267, "t1": 18.397, "w": [{"w": "a", "s": 17.307, "e": 17.357}, {"w": "separate", "s": 17.357, "e": 17.847}, {"w": "reject", "s": 17.847, "e": 18.427}]}, {"t0": 18.387, "t1": 18.507, "w": [{"w": "bin,", "s": 18.427, "e": 18.537}]}, {"t0": 18.497, "t1": 19.317, "w": [{"w": "and", "s": 18.537, "e": 18.677}, {"w": "the", "s": 18.677, "e": 18.947}, {"w": "machine", "s": 18.947, "e": 19.347}]}, {"t0": 19.307, "t1": 20.084, "w": [{"w": "picks", "s": 19.347, "e": 19.657}, {"w": "again.", "s": 19.657, "e": 19.927}]}, {"t0": 20.074, "t1": 20.684, "w": [{"w": "So", "s": 20.114, "e": 20.294}, {"w": "that", "s": 20.294, "e": 20.484}, {"w": "little", "s": 20.484, "e": 20.714}]}, {"t0": 20.674, "t1": 21.674, "w": [{"w": "pause", "s": 20.714, "e": 21.354}, {"w": "before", "s": 21.354, "e": 21.614}, {"w": "your", "s": 21.614, "e": 21.704}]}, {"t0": 21.664, "t1": 22.694, "w": [{"w": "cash", "s": 21.704, "e": 22.054}, {"w": "comes", "s": 22.054, "e": 22.294}, {"w": "out?", "s": 22.294, "e": 22.544}]}, {"t0": 22.684, "t1": 23.334, "w": [{"w": "The", "s": 22.724, "e": 22.814}, {"w": "machine", "s": 22.814, "e": 23.204}, {"w": "is", "s": 23.204, "e": 23.364}]}, {"t0": 23.324, "t1": 24.204, "w": [{"w": "checking", "s": 23.364, "e": 23.804}, {"w": "its", "s": 23.804, "e": 23.934}, {"w": "own", "s": 23.934, "e": 24.234}]}, {"t0": 24.194, "t1": 24.764, "w": [{"w": "work.", "s": 24.234, "e": 24.604}]}, {"t0": 24.754, "t1": 25.644, "w": [{"w": "Like", "s": 24.794, "e": 25.074}, {"w": "and", "s": 25.074, "e": 25.174}, {"w": "subscribe", "s": 25.174, "e": 25.674}]}, {"t0": 25.634, "t1": 26.634, "w": [{"w": "to", "s": 25.674, "e": 25.924}, {"w": "TechDecoded", "s": 25.924, "e": 26.524}, {"w": "with", "s": 26.524, "e": 26.664}]}, {"t0": 26.624, "t1": 27.444, "w": [{"w": "Max", "s": 26.664, "e": 27.054}, {"w": "for", "s": 27.054, "e": 27.204}, {"w": "more", "s": 27.204, "e": 27.474}]}, {"t0": 27.434, "t1": 28.004, "w": [{"w": "tech,", "s": 27.474, "e": 28.034}]}, {"t0": 27.994, "t1": 29.684, "w": [{"w": "decoded.", "s": 28.034, "e": 28.684}]}], IC={"lock-simple-fill": "<path fill=\"currentColor\" d=\"M208 80h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Z\"/>", "check-circle-fill": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m45.66 85.66l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32\"/>", "x-circle-fill": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m37.66 130.34a8 8 0 0 1-11.32 11.32L128 139.31l-26.34 26.35a8 8 0 0 1-11.32-11.32L116.69 128l-26.35-26.34a8 8 0 0 1 11.32-11.32L128 116.69l26.34-26.35a8 8 0 0 1 11.32 11.32L139.31 128Z\"/>", "seal-check-fill": "<path fill=\"currentColor\" d=\"M225.86 102.82c-3.77-3.94-7.67-8-9.14-11.57c-1.36-3.27-1.44-8.69-1.52-13.94c-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52c-3.56-1.47-7.63-5.37-11.57-9.14C146.28 23.51 138.44 16 128 16s-18.27 7.51-25.18 14.14c-3.94 3.77-8 7.67-11.57 9.14c-3.25 1.36-8.69 1.44-13.94 1.52c-9.76.15-20.82.31-28.51 8s-7.8 18.75-8 28.51c-.08 5.25-.16 10.67-1.52 13.94c-1.47 3.56-5.37 7.63-9.14 11.57C23.51 109.72 16 117.56 16 128s7.51 18.27 14.14 25.18c3.77 3.94 7.67 8 9.14 11.57c1.36 3.27 1.44 8.69 1.52 13.94c.15 9.76.31 20.82 8 28.51s18.75 7.85 28.51 8c5.25.08 10.67.16 13.94 1.52c3.56 1.47 7.63 5.37 11.57 9.14c6.9 6.63 14.74 14.14 25.18 14.14s18.27-7.51 25.18-14.14c3.94-3.77 8-7.67 11.57-9.14c3.27-1.36 8.69-1.44 13.94-1.52c9.76-.15 20.82-.31 28.51-8s7.85-18.75 8-28.51c.08-5.25.16-10.67 1.52-13.94c1.47-3.56 5.37-7.63 9.14-11.57c6.63-6.9 14.14-14.74 14.14-25.18s-7.51-18.27-14.14-25.18m-52.2 6.84l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32\"/>", "thumbs-up-fill": "<path fill=\"currentColor\" d=\"M234 80.12A24 24 0 0 0 216 72h-56V56a40 40 0 0 0-40-40a8 8 0 0 0-7.16 4.42L75.06 96H32a16 16 0 0 0-16 16v88a16 16 0 0 0 16 16h172a24 24 0 0 0 23.82-21l12-96A24 24 0 0 0 234 80.12M32 112h40v88H32Z\"/>", "bell-fill": "<path fill=\"currentColor\" d=\"M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216\"/>", "cursor-fill": "<path fill=\"currentColor\" d=\"m220.49 207.8l-12.69 12.69a12 12 0 0 1-17 0l-56.57-56.57L115 214.08l-.13.33a15.84 15.84 0 0 1-14.61 9.59h-.78a15.82 15.82 0 0 1-14.41-11L32.8 52.92A15.95 15.95 0 0 1 52.92 32.8L213 85.07a16 16 0 0 1 1.41 29.8l-.33.13l-50.16 19.27l56.57 56.56a12 12 0 0 1 0 16.97\"/>", "check-bold": "<path fill=\"currentColor\" d=\"m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z\"/>"}, DUR=29.72, TX=CFG.texts, V=CFG.vals;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=u=>1-Math.pow(1-cl(u),3), eio=u=>{u=cl(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+const back=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const P=(t,t0,d=.3)=>cl((t-t0)/d);
+// piecewise keyframes [[t,v],...] with ease-in-out (equal times = a jump)
+function KF(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0]){const dt=k[i][0]-k[i-1][0];return dt<=0?k[i][1]:lerp(k[i-1][1],k[i][1],eio((t-k[i-1][0])/dt))}return k[k.length-1][1]}
+const icon=(n,x,y,sz,fill,extra='')=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/256})" fill="${fill}" ${extra}>${IC[n].replace(/currentColor/g,fill)}</g>`;
+const GRN='#22C55E', ORG='#F87736', RED='#EF4444', YEL='#FBBF24', MUT='#9AA3AF', CARD='#23262C', EDGE='#33373F';
+const DEFS=`<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A616C"/><stop offset=".5" stop-color="#3B4049"/><stop offset="1" stop-color="#262A31"/></linearGradient>
+<linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16467A"/><stop offset="1" stop-color="#0A2341"/></linearGradient>
+<linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#6F767F"/><stop offset=".45" stop-color="#ECEFF2"/><stop offset="1" stop-color="#8F969E"/></linearGradient>
+<linearGradient id="cas" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A3F47"/><stop offset=".5" stop-color="#4E545E"/><stop offset="1" stop-color="#33383F"/></linearGradient>
+<radialGradient id="rub"><stop offset="0" stop-color="#3A3D44"/><stop offset=".8" stop-color="#1B1D21"/><stop offset="1" stop-color="#0E0F12"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>`;
+const MC=document.createElement('canvas').getContext('2d');
+const chip=(x,y,txt,bg,fg,sz=40,a=1,sc=1)=>{if(a<=0)return '';MC.font=`900 ${sz}px Cat`;const w=MC.measureText(txt).width+48;return `<g transform="translate(${x},${y}) scale(${sc})" opacity="${a}"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="${sz*.4}" fill="${bg}"/><text x="0" y="${sz*.36}" text-anchor="middle" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fg}">${txt}</text></g>`};
+const txt=(x,y,t,sz,fill,a=1,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fill}" opacity="${a}">${t}</text>`;
+const cam=(cx,cy,s,fx,fy,inner)=>`<g transform="translate(${cx},${cy}) scale(${s}) translate(${-fx},${-fy})">${inner}</g>`;
+
+// ---------------------------------------------------------------- notes (generic, no real banknote design)
+const NF='#CFE3C4', NS='#5E7F57';
+// face view, centre (x,y), width w; o.red = stuck-note outline, o.rot = degrees
+function note(x,y,w,val,o={}){const h=w*.46;let s=`<g transform="translate(${x},${y}) rotate(${o.rot||0})" opacity="${o.a??1}">`;
+  s+=`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h*.08}" fill="${NF}" stroke="${NS}" stroke-width="${Math.max(2,w/80)}"/>`;
+  s+=`<rect x="${-w/2+w*.05}" y="${-h/2+h*.1}" width="${w*.9}" height="${h*.8}" rx="${h*.06}" fill="none" stroke="#8FB386" stroke-width="${Math.max(1.5,w/140)}"/>`;
+  s+=`<ellipse cx="${-w*.2}" cy="0" rx="${h*.27}" ry="${h*.3}" fill="#A9C99C"/>`;
+  if(val)s+=`<text x="${w*.25}" y="${h*.16}" text-anchor="middle" font-family="Pop" font-weight="900" font-size="${h*.46}" fill="#3F5E3A">${val}</text>`;
+  if(o.red)s+=`<rect x="${-w/2-8}" y="${-h/2-8}" width="${w+16}" height="${h+16}" rx="${h*.12}" fill="none" stroke="${RED}" stroke-width="7" opacity="${o.red}"/>`;
+  return s+'</g>'}
+// two notes stuck together (face view): back note offset
+const dbl=(x,y,w,val,red=1,sep=0,rot=0)=>`<g transform="translate(${x},${y}) rotate(${rot})">`+note(10+sep,-10-sep,w,val)+note(0,0,w,val,{red})+'</g>';
+// side view: note strip(s) sitting on y (bottom), left end x
+const LH=13;
+function strip(x,y,len,layers,red=0){let s='';for(let i=0;i<layers;i++)s+=`<rect x="${x+i*6}" y="${y-(i+1)*LH}" width="${len}" height="${LH-1}" rx="3" fill="${NF}" stroke="${NS}" stroke-width="2"/>`;
+  if(red>0)s+=`<rect x="${x-8}" y="${y-layers*LH-8}" width="${len+layers*6+16}" height="${layers*LH+16}" rx="8" fill="none" stroke="${RED}" stroke-width="6" opacity="${red}"/>`;
+  return s}
+function roller(x,y,r,ang,col='url(#rub)'){let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="#000" stroke-opacity=".5" stroke-width="3"/>`;
+  for(let k=0;k<4;k++){const a=ang+k*Math.PI/2;s+=`<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*r*.72}" y2="${y+Math.sin(a)*r*.72}" stroke="#5A606A" stroke-width="${r*.12}" stroke-linecap="round"/>`}
+  return s+`<circle cx="${x}" cy="${y}" r="${r*.2}" fill="url(#steel)"/>`}
+
+// ---------------------------------------------------------------- the ATM (front view, lower half cut away)
+// o: {scr: 'wait'|'check'|'take', spin: t, slot: 0..1 open, cut: true = interior visible, inner: svg drawn inside}
+function atm(o){let s=`<g filter="url(#sh)"><rect x="190" y="330" width="700" height="1110" rx="46" fill="url(#body)" stroke="#6B717B" stroke-width="3"/></g>`;
+  s+=`<rect x="230" y="362" width="620" height="64" rx="16" fill="#1F2329"/>`+txt(540,410,TX.atm,46,'#C4CAD2');
+  s+=`<rect x="276" y="448" width="528" height="256" rx="24" fill="#15181D"/><rect x="298" y="468" width="484" height="216" rx="12" fill="url(#scr)"/>`;
+  const sc=o.scr||'wait';
+  if(sc==='check'){for(let k=0;k<8;k++){const a=k*Math.PI/4+(o.spin||0)*6;s+=`<circle cx="${540+Math.cos(a)*36}" cy="${545+Math.sin(a)*36}" r="9" fill="#fff" opacity="${.25+.75*((k/8+(o.spin||0)*.95)%1)}"/>`}
+    s+=txt(540,640,TX.checkingScr,40,'#BFDBFE')}
+  else s+=txt(540,590,sc==='take'?TX.take:TX.wait,sc==='take'?46:48,sc==='take'?'#86EFAC':'#BFDBFE');
+  // keypad + card slot
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)s+=`<rect x="${300+c*62}" y="${790+r*44}" width="50" height="34" rx="8" fill="#2A2E35" stroke="#4B525C" stroke-width="2"/>`;
+  s+=`<rect x="640" y="790" width="160" height="22" rx="11" fill="#0A0B0D" stroke="#6B7280" stroke-width="3"/>`;
+  // cash slot
+  const sl=o.slot||0;
+  s+=`<rect x="360" y="732" width="360" height="40" rx="14" fill="#0A0B0D" stroke="${sl>0?GRN:'#6B7280'}" stroke-width="5"/>`;
+  if(sl>0)s+=`<rect x="360" y="732" width="360" height="40" rx="14" fill="none" stroke="${GRN}" stroke-width="14" opacity="${sl*.5}" filter="url(#glow2)"/>`;
+  if(o.cut){s+=`<rect x="226" y="940" width="628" height="470" rx="26" fill="#101215" stroke="${EDGE}" stroke-width="4" stroke-dasharray="16 10"/>`;
+    s+=`<path d="M226 940 ${Array.from({length:16},(_,k)=>`L${226+(k+1)*39.25} ${k%2?940:924}`).join(' ')}" stroke="#6B717B" stroke-width="4" fill="none"/>`;
+    s+=o.inner||''}
+  return s}
+// interior parts (world coords inside the cut-away). n = picked note state
+function interior(t,o={}){let s='';
+  // cassettes
+  [330,540,750].forEach((x,k)=>{s+=`<rect x="${x-92}" y="1245" width="184" height="150" rx="14" fill="url(#cas)" stroke="#6B7280" stroke-width="3"/>`;
+    for(let i=0;i<6;i++)s+=`<rect x="${x-70}" y="${1262+i*9}" width="140" height="6" rx="2" fill="${NF}" opacity=".85"/>`;
+    s+=txt(x,1362,V[k],40,'#E5E7EB')+icon('lock-simple-fill',x+66,1270,30,YEL)});
+  // pick rollers above the middle cassette, belt up the centre
+  s+=`<path d="M528 1230 L528 960 M552 1230 L552 960" stroke="#6B7280" stroke-width="6"/>`;
+  s+=roller(500,1222,20,t*9)+roller(580,1222,20,-t*9);
+  // thickness sensor
+  s+=`<rect x="590" y="1080" width="120" height="46" rx="10" fill="#1E293B" stroke="${o.sensorCol||'#60A5FA'}" stroke-width="3"/>`+roller(510,1103,20,t*7,'#2A2E35')+roller(570,1103,20,-t*7,'#2A2E35');
+  s+=`<line x1="590" y1="1103" x2="566" y2="1103" stroke="${o.sensorCol||'#60A5FA'}" stroke-width="4"/>`;
+  // diverter + reject bin
+  s+=`<path d="M528 1000 L430 1000" stroke="#6B7280" stroke-width="6"/><rect x="262" y="990" width="170" height="130" rx="12" fill="#26292F" stroke="${RED}" stroke-width="3"/>`+txt(347,1070,TX.reject,26,RED);
+  return s}
+
+// ---------------------------------------------------------------- scenes
+const T=CUE;
+function s1(t){ // cut-away ATM: two stuck notes ride up the belt and stop at the sensor; red ?
+  const y=KF(t,[[0,1200],[Math.max(.9,T.atm),1103]]),jig=t>T.atm?Math.sin(t*30)*3*cl(1-(t-T.atm)/1.5):0;
+  const red=.55+.45*Math.sin(t*12),z=lerp(.98,1.07,eio(t/BS[1]));
+  let inner=interior(t,{sensorCol:t>T.atm?RED:'#60A5FA'})+dbl(540+jig,y,120,'',t>T.atm?red:0);
+  if(t>T.atm)inner+=`<rect x="590" y="1080" width="120" height="46" rx="10" fill="${RED}" opacity="${red*.5}" filter="url(#glow2)"/>`;
+  let o=cam(540,880,z,540,880,atm({scr:'wait',cut:true,inner}));
+  const q=P(t,T.never,.3);
+  if(q>0)o+=`<g transform="translate(830,1040) scale(${back(q)})" opacity="${q}"><circle r="92" fill="${RED}" opacity=".3" filter="url(#glow)"/><circle r="78" fill="${RED}"/>${txt(0,40,'?',120,'#fff')}</g>`;
+  return {svg:o,head:t>=T.two-.1?TX.h1:null,hp:P(t,T.two-.1,.3)}}
+function s2(t){ // three locked cassettes slide out, one note value each
+  let o='';const xs=[220,540,860];
+  xs.forEach((x,k)=>{const a=P(t,BS[1]+k*.12,.45),y=1010+(1-back(a))*700;if(a<=0)return;
+    o+=`<g filter="url(#sh)"><rect x="${x-135}" y="${y-200}" width="270" height="400" rx="20" fill="url(#cas)" stroke="#7A818B" stroke-width="4"/></g>`;
+    o+=`<rect x="${x-105}" y="${y-170}" width="210" height="230" rx="10" fill="#101215" stroke="#2A2E35" stroke-width="3"/>`;
+    for(let i=0;i<14;i++)o+=`<rect x="${x-92}" y="${y-158+i*15.5}" width="184" height="11" rx="3" fill="${NF}" stroke="${NS}" stroke-width="1.5"/>`;
+    o+=`<rect x="${x-70}" y="${y+120}" width="140" height="30" rx="15" fill="#22262C" stroke="#7A818B" stroke-width="3"/>`;
+    const l=P(t,T.locked+k*.08,.25);o+=icon('lock-simple-fill',x+105,y-190,lerp(0,80,back(l)),YEL,`opacity="${l}"`);
+    const vt=lerp(T.each,T.kind,k/2),v=P(t,vt,.3);
+    if(v>0){o+=note(x,y-330+(1-back(v))*80,230,V[k],{a:v});o+=chip(x,y+90,V[k],ORG,'#fff',38,v,back(v))}});
+  o+=chip(540,1330,TX.oneValue,'#1E293B','#fff',44,P(t,T.kind,.25),back(P(t,T.kind,.35)));
+  return {svg:o,head:t>=T.locked-.1?TX.h2:null,hp:P(t,T.locked-.1,.3)}}
+function s3(t){ // the pick roller peels notes off the stack, one at a time
+  const top=1000,x0=240,len=440,gap=.72;
+  let o=`<rect x="200" y="${top-40}" width="540" height="400" rx="18" fill="none" stroke="#7A818B" stroke-width="6"/><rect x="200" y="${top-40}" width="540" height="400" rx="18" fill="rgba(58,63,71,.35)"/>`;
+  // spring-loaded plate pushes the stack up
+  o+=`<path d="M300 1350 ${Array.from({length:6},(_,k)=>`L${k%2?330:270} ${1340-k*16}`).join(' ')} L300 1240" stroke="#9AA3AF" stroke-width="6" fill="none"/>`;
+  o+=`<path d="M640 1350 ${Array.from({length:6},(_,k)=>`L${k%2?670:610} ${1340-k*16}`).join(' ')} L640 1240" stroke="#9AA3AF" stroke-width="6" fill="none"/>`;
+  o+=`<rect x="226" y="1226" width="490" height="16" rx="6" fill="#6B7280"/>`;
+  for(let i=0;i<17;i++)o+=strip(x0,1226-i*LH,len,1);
+  // moving notes: exit right along the belt, numbered
+  const n=Math.max(0,Math.floor((t-T.pull)/gap)+1);
+  for(let i=0;i<n&&i<6;i++){const u=t-(T.pull+i*gap),x=x0+u*620;if(x>1200)continue;
+    o+=strip(x,1226-17*LH,len,1);
+    if(i<3)o+=chip(Math.min(x+len/2,980),1226-17*LH-60,String(i+1),GRN,'#06260F',40,P(u,0,.15),back(P(u,0,.3)))}
+  // exit belt + pick roller on the top note
+  o+=`<path d="M740 ${1226-17*LH} L1080 ${1226-17*LH}" stroke="#6B7280" stroke-width="6"/>`;
+  const spin=t>T.pull?(t-T.pull)*10:0;
+  o+=roller(620,1226-17*LH-72,70,spin)+roller(830,1226-17*LH-48,46,spin*1.4)+roller(830,1226-17*LH+48,46,-spin*1.4,'#2A2E35');
+  const r=P(t,T.rollers,.25);o+=chip(560,top-240,TX.roller,'#1E293B','#fff',42,r,back(r))+`<line x1="590" y1="${top-205}" x2="612" y2="${top-160}" stroke="#fff" stroke-width="5" opacity="${r}"/>`;
+  return {svg:o,head:TX.h3,hp:P(t,BS[2]+.02,.25)}}
+// sensor station (side view): belt at y=BY, rollers at x=540; gauge above. notes: [{x,layers,red}] ; returns svg + measured layers
+const BY=1060;
+function station(t,notes,o={}){let s='';
+  // guide plate + belt
+  s+=`<rect x="0" y="${BY}" width="1080" height="12" fill="#4B525C"/>`;
+  // measured thickness under the roller (soft)
+  let lift=0;for(const n of notes){const len=300,cx=n.x+len/2,ov=cl((len/2+40-Math.abs(cx-540))/50);lift=Math.max(lift,n.layers*LH*ov)}
+  for(const n of notes)s+=strip(n.x,BY,300,n.layers,n.red||0);
+  const spin=t*8;
+  s+=roller(540,BY+12+58,58,-spin,'#2A2E35')+roller(540,BY-58-lift,58,spin);
+  // sensor arm -> gauge
+  s+=`<rect x="508" y="${BY-58-lift-150}" width="64" height="90" rx="10" fill="#1E293B" stroke="#60A5FA" stroke-width="3"/><line x1="540" y1="${BY-58-lift-60}" x2="540" y2="${BY-58-lift}" stroke="#9AA3AF" stroke-width="10"/>`;
+  s+=`<line x1="540" y1="${BY-58-lift-150}" x2="540" y2="780" stroke="#60A5FA" stroke-width="4" stroke-dasharray="10 10"/>`;
+  // gauge (semicircle, centre 540,740)
+  const gx=540,gy=740,R=250,arc=(a0,a1,col,w=34)=>{const p=a=>[gx+Math.cos(Math.PI*(1-a))*R,gy-Math.sin(Math.PI*(1-a))*R],[x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1}" stroke="${col}" stroke-width="${w}" fill="none"/>`};
+  s+=`<path d="M${gx-R-50} ${gy+20} A${R+50} ${R+50} 0 0 1 ${gx+R+50} ${gy+20} Z" fill="${CARD}" stroke="${EDGE}" stroke-width="3"/>`;
+  s+=arc(.02,.2,'#4B525C')+arc(.24,.56,GRN)+arc(.62,.98,RED);
+  const v=cl(.1+lift/(2*LH)*.7,0,.98),al=gx+Math.cos(Math.PI*(1-v))*(R-40),ay=gy-Math.sin(Math.PI*(1-v))*(R-40);
+  const lab=(a,r)=>[gx+Math.cos(Math.PI*(1-a))*r,gy-Math.sin(Math.PI*(1-a))*r+14];{const [a1,b1]=lab(.11,R-80),[a2,b2]=lab(.36,R+80),[a3,b3]=lab(.84,R+80);s+=txt(a1,b1,TX.n0,36,MUT)+chip(a2,b2-14,TX.n1,GRN,'#06260F',36)+chip(a3,b3-14,TX.n2,RED,'#fff',36)}
+  s+=`<line x1="${gx}" y1="${gy}" x2="${al}" y2="${ay}" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="${gx}" cy="${gy}" r="20" fill="#fff"/>`;
+  const one=lift>LH*.6&&lift<LH*1.5,two=lift>=LH*1.5;
+  if(one)s+=icon('check-circle-fill',gx+175,gy-45,80,GRN);
+  if(two){const pl=.6+.4*Math.sin(t*14);s+=icon('x-circle-fill',gx+175,gy-45,80,RED)+`<path d="${'M'+(gx-R-50)+' '+(gy+20)+' A'+(R+50)+' '+(R+50)+' 0 0 1 '+(gx+R+50)+' '+(gy+20)+' Z'}" fill="none" stroke="${RED}" stroke-width="12" opacity="${pl}" filter="url(#glow2)"/>`}
+  const sl=P(t,o.sensorAt??1e9,.25);s+=chip(780,BY-250,TX.sensor,'#1E3A8A','#fff',40,sl,back(sl));
+  return s}
+function s4(t){ // a single note passes the sensor: gauge reads 1 NOTE
+  const x=KF(t,[[BS[3],-420],[T.measures,390],[T.thickness+.6,470],[END[3]+.4,1300]]);
+  return {svg:station(t,[{x,layers:1}],{sensorAt:T.sensor}),head:TX.h4,hp:P(t,BS[3]+.02,.25)}}
+function s5(t){ // two stuck notes: too thick, gauge jumps red
+  const x=KF(t,[[BS[4],-420],[T.thick,390]])+(t>T.thick?Math.sin(t*40)*2:0),red=t>T.thick?.6+.4*Math.sin(t*12):0;
+  let o=station(t,[{x,layers:2,red}]);
+  if(t>T.thick)o+=`<rect x="0" y="0" width="1080" height="1920" fill="${RED}" opacity="${.12*(1-P(t,T.thick+.2,.6))+.04}"/>`;
+  o+=chip(250,BY-140,TX.n2,RED,'#fff',44,P(t,T.two2-.1,.2),back(P(t,T.two2-.1,.35)));
+  o+=chip(250,BY+130,TX.stuck,'#7F1D1D','#fff',40,P(t,T.stuck2-.1,.2),back(P(t,T.stuck2-.1,.35)));
+  return {svg:o,head:t>=T.thick-.1?TX.h5:null,hp:P(t,T.thick-.1,.3)}}
+function s6(t){ // diverter sends the double note to the REJECT bin; the machine picks again
+  const fall=P(t,T.reject,.7),x=KF(t,[[BS[5],390],[T.reject-.05,700],[T.bin+.2,760]]);
+  const y=BY+eio(fall)*230,rot=eio(fall)*20;
+  const bi=P(t,BS[5],.35);
+  let o='';
+  // reject bin (right, below the belt)
+  o+=`<g transform="translate(0,${(1-back(bi))*400})"><path d="M720 1180 L720 1420 L1020 1420 L1020 1180" fill="#26292F" stroke="${RED}" stroke-width="6"/>`+txt(870,1400,TX.reject,48,RED)+'</g>';
+  const fl=P(t,T.reject-.4,.25)*(1-P(t,T.picks-.4,.25));
+  // single note picked again
+  const x2=KF(t,[[T.picks-.5,-420],[T.picks+.5,390],[T.picks+.9,430],[END[5]+.6,1300]]);
+  o+=station(t,[{x:x2,layers:1}]);
+  o+=`<line x1="700" y1="${BY+6}" x2="${700+Math.cos(fl*.7)*160}" y2="${BY+6+Math.sin(fl*.7)*160}" stroke="#E5E7EB" stroke-width="12" stroke-linecap="round"/><circle cx="700" cy="${BY+6}" r="12" fill="url(#steel)"/>`;
+  o+=`<g transform="translate(${x+150},${y-LH}) rotate(${rot}) translate(${-x-150},${-y+LH})">${strip(x,y,300,2,.8)}</g>`;
+  const ag=P(t,T.picks-.1,.25);o+=chip(230,BY-150,TX.again,GRN,'#06260F',42,ag,back(ag));
+  return {svg:o,head:TX.h6,hp:P(t,BS[5]+.02,.25)}}
+function s7(t){ // the pause: screen checks, cash slot opens, CHECKED
+  const open=P(t,T.comes-.15,.3),cash=P(t,T.comes,.7);
+  const scr=t<T.comes?'check':'take';
+  let inner=atm({scr,spin:t,slot:open,cut:false});
+  // a neat stack of notes slides out of the slot
+  if(cash>0){const y=752+eo(cash)*120;inner+=`<g>${note(540,y+16,250,V[1])}${note(540,y+8,250,V[1])}${note(540,y,250,V[1])}</g><rect x="350" y="722" width="380" height="30" fill="#3B4049"/><rect x="360" y="732" width="360" height="20" rx="8" fill="#0A0B0D"/>`}
+  const z=lerp(1.35,1.5,eio(P(t,BS[6],4)));
+  let o=cam(540,820,z,540,640,inner);
+  const st=P(t,T.checking,.25);
+  if(st>0)o+=`<g transform="translate(540,1340) rotate(-6) scale(${lerp(1.6,1,eo(st))})" opacity="${st}"><rect x="-260" y="-70" width="520" height="140" rx="24" fill="none" stroke="${GRN}" stroke-width="10"/>${icon('seal-check-fill',-180,0,90,GRN)}${txt(50,26,TX.checked,72,GRN)}</g>`;
+  return {svg:o,head:TX.h7,hp:P(t,BS[6]+.02,.25)}}
+function s8(t){ // like + subscribe outro
+  const t0=BS[7],lc=T.like+.55,sc=T.sub+.6,lOn=t>lc,sOn=t>sc;
+  let o='';
+  const la=P(t,t0,.35);
+  o+=`<g transform="translate(540,560) scale(${la>0?back(la)*(t>lc&&t<lc+.15?.92:1):.001})"><rect x="-210" y="-80" width="420" height="160" rx="80" fill="${lOn?'#2563EB':'#2B2F36'}" stroke="${lOn?'#93C5FD':'#4B525C'}" stroke-width="4"/>`;
+  const tb=lOn?1+.25*Math.sin(cl((t-lc)/.3)*Math.PI):1;
+  o+=`<g transform="translate(-100,-4) scale(${tb}) rotate(${lOn?-12*Math.sin(cl((t-lc)/.3)*Math.PI):0})">${icon('thumbs-up-fill',0,0,92,'#fff')}</g>`+txt(60,26,TX.like,70,'#fff')+'</g>';
+  const sa=P(t,Math.min(T.sub,t0+.5)-.15,.35);
+  o+=`<g transform="translate(540,820) scale(${sa>0?back(sa)*(t>sc&&t<sc+.15?.94:1):.001})"><rect x="-400" y="-80" width="800" height="160" rx="80" fill="${sOn?'#4B525C':'#E11D48'}"/>`;
+  o+=`<text x="${sOn?0:40}" y="26" text-anchor="middle" font-family="Pop" font-weight="900" font-size="${sOn?64:72}" fill="#fff" letter-spacing="2">${sOn?TX.subscribed:TX.subscribe}</text>`;
+  o+=`<g transform="translate(${sOn?320:-300},0) rotate(${sOn?18*Math.sin((t-sc)*20)*Math.exp(-(t-sc)*2):0})">${icon('bell-fill',0,0,84,'#fff')}</g>`;
+  if(sOn)o+=icon('check-bold',-310,0,70,'#fff');
+  o+='</g>';
+  o+=txt(540,1060,TX.chan,66,'#fff',P(t,T.chan-.2,.3));
+  // cursor: in from bottom-right -> like -> subscribe
+  const c1=eio(P(t,t0+.1,lc-.05-(t0+.1))),c2=eio(P(t,lc+.25,sc-.05-(lc+.25)));
+  const cx=lerp(lerp(980,610,c1),660,c2),cy=lerp(lerp(1380,600,c1),860,c2),pr=(t>lc-.05&&t<lc+.12)||(t>sc-.05&&t<sc+.12);
+  o+=`<g transform="translate(${cx},${cy}) scale(${pr?.85:1})">${icon('cursor-fill',30,40,110,'#fff')}</g>`;
+  return {svg:o,head:null,hp:0}}
+const SC=[s1,s2,s3,s4,s5,s6,s7,s8];
+
+function capHTML(t){const c=CH.find(c=>t>=c.t0&&t<c.t1);if(!c)return '';
+  let a=-1;c.w.forEach((w,i)=>{if(t>=w.s-.02)a=i});return c.w.map((w,i)=>`<span class="${i==a?'on':''}">${w.w}</span>`).join(' ')}
+const sv=document.getElementById('sv'),st=document.getElementById('stage'),hd=document.getElementById('head'),cp=document.getElementById('cap');
+document.getElementById('tag').textContent=TX.illus;
+window.render=function(t){let k=0;for(let i=0;i<BS.length;i++)if(t>=BS[i]-.12||i==0)k=i;
+  const r=SC[k](t),t0=k?BS[k]-.12:0,u=P(t,t0,.28);
+  sv.innerHTML=DEFS+r.svg;
+  const z=k?lerp(1.12,1,eo(u)):1, bl=k?(1-u)*10:0, dx=k?(1-eo(u))*-90:0;
+  st.style.transform=`translateX(${dx}px) scale(${z})`;st.style.filter=bl>.3?`blur(${bl}px)`:'none';
+  if(r.head){hd.innerHTML=r.head[0]+'<b>'+r.head[1]+'</b>';hd.style.top='215px';hd.style.lineHeight='1.15';if(hd.scrollWidth>1150&&r.head[0]){hd.innerHTML=r.head[0]+'<br><b>'+r.head[1]+'</b>';hd.style.top='175px'}hd.style.opacity=r.hp;const fs=Math.min(1,980/Math.max(1,hd.scrollWidth));hd.style.transform=`scale(${fs*lerp(.8,1,back(r.hp))})`}else hd.style.opacity=0;
+  document.getElementById('tag').style.opacity=k==7?0:1;
+  cp.innerHTML=window.COVER?'':capHTML(t)};
+window.cover=function(){window.COVER=1;render(CUE.thick+.7);hd.style.display='none';cp.innerHTML='';
+  const w=CFG.cover.split(' ');
+  sv.innerHTML+=`<g><text x="540" y="1580" text-anchor="middle" font-family="${CFG.coverFont}" font-weight="900" font-size="${CFG.coverFont=='Mont'?170:130}" fill="#fff" stroke="#07080a" stroke-width="10" paint-order="stroke">${w[0]}</text>
+  <text x="540" y="1760" text-anchor="middle" font-family="${CFG.coverFont}" font-weight="900" font-size="${CFG.coverFont=='Mont'?170:130}" fill="${YEL}" stroke="#07080a" stroke-width="10" paint-order="stroke">${w.slice(1).join(' ')}</text></g>`;
+  document.getElementById('tag').style.display='none'};
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>
