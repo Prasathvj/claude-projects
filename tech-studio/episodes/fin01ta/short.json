@@ -6,7 +6,7 @@
  "voice": "Orus",
  "batch": 4,
  "max_tempo": 1.0,
- "model": "gemini-3.1-flash-tts-preview",
+ "model": "gemini-3.8-flash-tts",
  "host": "off",
  "theme": "dark",
  "subscribe_line": true,

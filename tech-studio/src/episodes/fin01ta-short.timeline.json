@@ -1,0 +1,553 @@
+{
+ "id": "fin01ta-short",
+ "format": "vertical",
+ "captions": "big",
+ "fps": 30,
+ "duration": 66.202,
+ "vo": "fin01ta/fin01ta-short-vo.wav",
+ "music": "fin01ta/fin01ta-short-music.wav",
+ "beats": [
+  {
+   "text": "\u0ba8\u0bc0\u0b99\u0bcd\u0b95 card-\u0b90 tap \u0baa\u0ba3\u0bcd\u0bb1\u0bc0\u0b99\u0bcd\u0b95. \u0bb0\u0bc6\u0ba3\u0bcd\u0b9f\u0bc7 second-\u0bb2, \u0ba8\u0bbf\u0bb1\u0bc8\u0baf bank-\u0b95\u0bb3\u0bcd \u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc8\u0baa\u0bcd \u0baa\u0ba4\u0bcd\u0ba4\u0bbf \u0baa\u0bc7\u0b9a\u0bbf\u0b95\u0bcd\u0b95\u0bbf\u0ba4\u0bc1.",
+   "dir": "",
+   "start": 0.25,
+   "vo": 12.3,
+   "dur": 12.55,
+   "words": [
+    {
+     "w": "\u0ba8\u0bc0\u0b99\u0bcd\u0b95",
+     "s": 0.0,
+     "e": 1.171
+    },
+    {
+     "w": "card-\u0b90",
+     "s": 1.171,
+     "e": 1.978
+    },
+    {
+     "w": "tap",
+     "s": 1.978,
+     "e": 2.57
+    },
+    {
+     "w": "\u0baa\u0ba3\u0bcd\u0bb1\u0bc0\u0b99\u0bcd\u0b95.",
+     "s": 2.68,
+     "e": 4.36
+    },
+    {
+     "w": "\u0bb0\u0bc6\u0ba3\u0bcd\u0b9f\u0bc7",
+     "s": 5.07,
+     "e": 5.442
+    },
+    {
+     "w": "second-\u0bb2,",
+     "s": 5.442,
+     "e": 5.89
+    },
+    {
+     "w": "\u0ba8\u0bbf\u0bb1\u0bc8\u0baf",
+     "s": 6.06,
+     "e": 7.218
+    },
+    {
+     "w": "bank-\u0b95\u0bb3\u0bcd",
+     "s": 7.218,
+     "e": 7.82
+    },
+    {
+     "w": "\u0b89\u0b99\u0bcd\u0b95\u0bb3\u0bc8\u0baa\u0bcd",
+     "s": 7.99,
+     "e": 9.45
+    },
+    {
+     "w": "\u0baa\u0ba4\u0bcd\u0ba4\u0bbf",
+     "s": 9.51,
+     "e": 10.15
+    },
+    {
+     "w": "\u0baa\u0bc7\u0b9a\u0bbf\u0b95\u0bcd\u0b95\u0bbf\u0ba4\u0bc1.",
+     "s": 10.3,
+     "e": 12.26
+    }
+   ]
+  },
+  {
+   "text": "Machine \u0bae\u0bc1\u0ba4\u0bb2\u0bcd\u0bb2 \u0b95\u0b9f\u0bc8\u0baf\u0bcb\u0b9f bank-\u0b95\u0bcd\u0b95\u0bc1 \u0b92\u0bb0\u0bc1 request \u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
+   "dir": "",
+   "start": 12.8,
+   "vo": 5.94,
+   "dur": 6.19,
+   "words": [
+    {
+     "w": "Machine",
+     "s": 0.0,
+     "e": 0.51
+    },
+    {
+     "w": "\u0bae\u0bc1\u0ba4\u0bb2\u0bcd\u0bb2",
+     "s": 0.62,
+     "e": 1.64
+    },
+    {
+     "w": "\u0b95\u0b9f\u0bc8\u0baf\u0bcb\u0b9f",
+     "s": 2.12,
+     "e": 3.005
+    },
+    {
+     "w": "bank-\u0b95\u0bcd\u0b95\u0bc1",
+     "s": 3.005,
+     "e": 3.67
+    },
+    {
+     "w": "\u0b92\u0bb0\u0bc1",
+     "s": 3.67,
+     "e": 4.07
+    },
+    {
+     "w": "request",
+     "s": 4.19,
+     "e": 4.4
+    },
+    {
+     "w": "\u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
+     "s": 4.57,
+     "e": 5.93
+    }
+   ]
+  },
+  {
+   "text": "\u0b85\u0ba8\u0bcd\u0ba4 bank \u0b85\u0ba4\u0bc8 Visa, Mastercard, RuPay \u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf card network-\u0b95\u0bcd\u0b95\u0bc1 \u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
+   "dir": "",
+   "start": 18.99,
+   "vo": 4.315,
+   "dur": 4.565,
+   "words": [
+    {
+     "w": "\u0b85\u0ba8\u0bcd\u0ba4",
+     "s": 0.0,
+     "e": 0.372
+    },
+    {
+     "w": "bank",
+     "s": 0.372,
+     "e": 0.74
+    },
+    {
+     "w": "\u0b85\u0ba4\u0bc8",
+     "s": 0.8,
+     "e": 0.85
+    },
+    {
+     "w": "Visa,",
+     "s": 0.8,
+     "e": 1.25
+    },
+    {
+     "w": "Mastercard,",
+     "s": 1.48,
+     "e": 2.48
+    },
+    {
+     "w": "RuPay",
+     "s": 2.63,
+     "e": 2.862
+    },
+    {
+     "w": "\u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf",
+     "s": 2.862,
+     "e": 3.256
+    },
+    {
+     "w": "card",
+     "s": 3.256,
+     "e": 3.372
+    },
+    {
+     "w": "network-\u0b95\u0bcd\u0b95\u0bc1",
+     "s": 3.372,
+     "e": 3.778
+    },
+    {
+     "w": "\u0b85\u0ba9\u0bc1\u0baa\u0bcd\u0baa\u0bc1\u0bae\u0bcd.",
+     "s": 3.778,
+     "e": 4.3
+    }
+   ]
+  },
+  {
+   "text": "Network \u0b89\u0b99\u0bcd\u0b95 bank-\u0b90 \u0b95\u0ba3\u0bcd\u0b9f\u0bc1\u0baa\u0bbf\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd. \u0b89\u0b99\u0bcd\u0b95 bank balance-\u0b90\u0baf\u0bc1\u0bae\u0bcd fraud-\u0b90\u0baf\u0bc1\u0bae\u0bcd check \u0baa\u0ba3\u0bcd\u0ba3\u0bbf, \u0b9a\u0bb0\u0bbf \u0b87\u0bb2\u0bcd\u0bb2\u0ba9\u0bcd\u0ba9\u0bbe \u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bbe\u0ba4\u0bc1\u0ba9\u0bcd\u0ba9\u0bc1 \u0b9a\u0bca\u0bb2\u0bcd\u0bb2\u0bc1\u0bae\u0bcd.",
+   "dir": "",
+   "start": 23.555,
+   "vo": 20.051,
+   "dur": 20.301,
+   "words": [
+    {
+     "w": "Network",
+     "s": 0.0,
+     "e": 0.378
+    },
+    {
+     "w": "\u0b89\u0b99\u0bcd\u0b95",
+     "s": 0.378,
+     "e": 0.81
+    },
+    {
+     "w": "bank-\u0b90",
+     "s": 1.04,
+     "e": 1.228
+    },
+    {
+     "w": "\u0b95\u0ba3\u0bcd\u0b9f\u0bc1\u0baa\u0bbf\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
+     "s": 1.228,
+     "e": 2.55
+    },
+    {
+     "w": "\u0b89\u0b99\u0bcd\u0b95",
+     "s": 6.72,
+     "e": 7.42
+    },
+    {
+     "w": "bank",
+     "s": 7.55,
+     "e": 7.6
+    },
+    {
+     "w": "balance-\u0b90\u0baf\u0bc1\u0bae\u0bcd",
+     "s": 7.55,
+     "e": 8.94
+    },
+    {
+     "w": "fraud-\u0b90\u0baf\u0bc1\u0bae\u0bcd",
+     "s": 9.04,
+     "e": 9.78
+    },
+    {
+     "w": "check",
+     "s": 9.92,
+     "e": 9.97
+    },
+    {
+     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bbf,",
+     "s": 9.92,
+     "e": 10.85
+    },
+    {
+     "w": "\u0b9a\u0bb0\u0bbf",
+     "s": 14.36,
+     "e": 14.8
+    },
+    {
+     "w": "\u0b87\u0bb2\u0bcd\u0bb2\u0ba9\u0bcd\u0ba9\u0bbe",
+     "s": 14.91,
+     "e": 16.665
+    },
+    {
+     "w": "\u0bae\u0bc1\u0b9f\u0bbf\u0baf\u0bbe\u0ba4\u0bc1\u0ba9\u0bcd\u0ba9\u0bc1",
+     "s": 16.665,
+     "e": 18.79
+    },
+    {
+     "w": "\u0b9a\u0bca\u0bb2\u0bcd\u0bb2\u0bc1\u0bae\u0bcd.",
+     "s": 18.79,
+     "e": 20.05
+    }
+   ]
+  },
+  {
+   "text": "\u0b89\u0b99\u0bcd\u0b95 card chip \u0b92\u0bb5\u0bcd\u0bb5\u0bca\u0bb0\u0bc1 \u0ba4\u0b9f\u0bb5\u0bc8\u0baf\u0bc1\u0bae\u0bcd \u0b92\u0bb0\u0bc1 \u0baa\u0bc1\u0ba4\u0bc1 code \u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd. \u0b85\u0ba4\u0ba9\u0bbe\u0bb2 \u0b87\u0ba8\u0bcd\u0ba4 tap-\u0b90 copy \u0baa\u0ba3\u0bcd\u0ba3\u0bbe\u0bb2\u0bc1\u0bae\u0bcd \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0ba4\u0b9f\u0bb5\u0bc8 \u0bb5\u0bc7\u0bb2\u0bc8 \u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bbe\u0ba4\u0bc1.",
+   "dir": "",
+   "start": 43.855,
+   "vo": 6.453,
+   "dur": 6.703,
+   "words": [
+    {
+     "w": "\u0b89\u0b99\u0bcd\u0b95",
+     "s": 0.0,
+     "e": 0.26
+    },
+    {
+     "w": "card",
+     "s": 0.32,
+     "e": 0.37
+    },
+    {
+     "w": "chip",
+     "s": 0.32,
+     "e": 0.8
+    },
+    {
+     "w": "\u0b92\u0bb5\u0bcd\u0bb5\u0bca\u0bb0\u0bc1",
+     "s": 0.86,
+     "e": 0.98
+    },
+    {
+     "w": "\u0ba4\u0b9f\u0bb5\u0bc8\u0baf\u0bc1\u0bae\u0bcd",
+     "s": 1.09,
+     "e": 1.722
+    },
+    {
+     "w": "\u0b92\u0bb0\u0bc1",
+     "s": 1.722,
+     "e": 2.07
+    },
+    {
+     "w": "\u0baa\u0bc1\u0ba4\u0bc1",
+     "s": 2.14,
+     "e": 2.32
+    },
+    {
+     "w": "code",
+     "s": 2.4,
+     "e": 2.45
+    },
+    {
+     "w": "\u0b89\u0bb0\u0bc1\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd.",
+     "s": 2.4,
+     "e": 3.31
+    },
+    {
+     "w": "\u0b85\u0ba4\u0ba9\u0bbe\u0bb2",
+     "s": 3.62,
+     "e": 4.12
+    },
+    {
+     "w": "\u0b87\u0ba8\u0bcd\u0ba4",
+     "s": 4.19,
+     "e": 4.24
+    },
+    {
+     "w": "tap-\u0b90",
+     "s": 4.19,
+     "e": 4.474
+    },
+    {
+     "w": "copy",
+     "s": 4.474,
+     "e": 4.666
+    },
+    {
+     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bbe\u0bb2\u0bc1\u0bae\u0bcd",
+     "s": 4.666,
+     "e": 5.088
+    },
+    {
+     "w": "\u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4",
+     "s": 5.088,
+     "e": 5.423
+    },
+    {
+     "w": "\u0ba4\u0b9f\u0bb5\u0bc8",
+     "s": 5.423,
+     "e": 5.749
+    },
+    {
+     "w": "\u0bb5\u0bc7\u0bb2\u0bc8",
+     "s": 5.749,
+     "e": 6.018
+    },
+    {
+     "w": "\u0b9a\u0bc6\u0baf\u0bcd\u0baf\u0bbe\u0ba4\u0bc1.",
+     "s": 6.018,
+     "e": 6.44
+    }
+   ]
+  },
+  {
+   "text": "\u0b87\u0ba4\u0bc1\u0bb2 \u0b92\u0bb0\u0bc1 twist \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1: Approved-\u0ba9\u0bc1 \u0bb5\u0ba8\u0bcd\u0ba4\u0bbe\u0bb2\u0bc1\u0bae\u0bcd, \u0baa\u0ba3\u0bae\u0bcd \u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0ba8\u0b95\u0bb0\u0bb5\u0bc7 \u0b87\u0bb2\u0bcd\u0bb2.",
+   "dir": "",
+   "start": 50.558,
+   "vo": 4.382,
+   "dur": 4.632,
+   "words": [
+    {
+     "w": "\u0b87\u0ba4\u0bc1\u0bb2",
+     "s": 0.0,
+     "e": 0.31
+    },
+    {
+     "w": "\u0b92\u0bb0\u0bc1",
+     "s": 0.39,
+     "e": 0.57
+    },
+    {
+     "w": "twist",
+     "s": 0.64,
+     "e": 0.69
+    },
+    {
+     "w": "\u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bc1:",
+     "s": 0.64,
+     "e": 1.19
+    },
+    {
+     "w": "Approved-\u0ba9\u0bc1",
+     "s": 1.43,
+     "e": 2.05
+    },
+    {
+     "w": "\u0bb5\u0ba8\u0bcd\u0ba4\u0bbe\u0bb2\u0bc1\u0bae\u0bcd,",
+     "s": 2.05,
+     "e": 2.81
+    },
+    {
+     "w": "\u0baa\u0ba3\u0bae\u0bcd",
+     "s": 3.01,
+     "e": 3.34
+    },
+    {
+     "w": "\u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd",
+     "s": 3.45,
+     "e": 3.5
+    },
+    {
+     "w": "\u0ba8\u0b95\u0bb0\u0bb5\u0bc7",
+     "s": 3.45,
+     "e": 4.054
+    },
+    {
+     "w": "\u0b87\u0bb2\u0bcd\u0bb2.",
+     "s": 4.054,
+     "e": 4.37
+    }
+   ]
+  },
+  {
+   "text": "\u0b89\u0ba3\u0bcd\u0bae\u0bc8\u0baf\u0bbe\u0ba9 \u0baa\u0ba3\u0bae\u0bcd \u0baa\u0bc6\u0bb0\u0bc1\u0bae\u0bcd\u0baa\u0bbe\u0bb2\u0bc1\u0bae\u0bcd \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bb5\u0bc7\u0bb2\u0bc8 \u0ba8\u0bbe\u0bb3\u0bcd\u0bb2 \u0ba4\u0bbe\u0ba9\u0bcd \u0baa\u0bcb\u0b95\u0bc1\u0bae\u0bcd. \u0b85\u0ba8\u0bcd\u0ba4 beep \u0b92\u0bb0\u0bc1 \u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bb1\u0bc1\u0ba4\u0bbf \u0ba4\u0bbe\u0ba9\u0bcd.",
+   "dir": "",
+   "start": 55.189,
+   "vo": 4.893,
+   "dur": 5.143,
+   "words": [
+    {
+     "w": "\u0b89\u0ba3\u0bcd\u0bae\u0bc8\u0baf\u0bbe\u0ba9",
+     "s": 0.0,
+     "e": 0.584
+    },
+    {
+     "w": "\u0baa\u0ba3\u0bae\u0bcd",
+     "s": 0.584,
+     "e": 0.84
+    },
+    {
+     "w": "\u0baa\u0bc6\u0bb0\u0bc1\u0bae\u0bcd\u0baa\u0bbe\u0bb2\u0bc1\u0bae\u0bcd",
+     "s": 0.9,
+     "e": 1.46
+    },
+    {
+     "w": "\u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4",
+     "s": 1.52,
+     "e": 1.839
+    },
+    {
+     "w": "\u0bb5\u0bc7\u0bb2\u0bc8",
+     "s": 1.839,
+     "e": 2.147
+    },
+    {
+     "w": "\u0ba8\u0bbe\u0bb3\u0bcd\u0bb2",
+     "s": 2.147,
+     "e": 2.466
+    },
+    {
+     "w": "\u0ba4\u0bbe\u0ba9\u0bcd",
+     "s": 2.466,
+     "e": 2.676
+    },
+    {
+     "w": "\u0baa\u0bcb\u0b95\u0bc1\u0bae\u0bcd.",
+     "s": 2.676,
+     "e": 3.05
+    },
+    {
+     "w": "\u0b85\u0ba8\u0bcd\u0ba4",
+     "s": 3.31,
+     "e": 3.619
+    },
+    {
+     "w": "beep",
+     "s": 3.619,
+     "e": 3.742
+    },
+    {
+     "w": "\u0b92\u0bb0\u0bc1",
+     "s": 3.742,
+     "e": 3.95
+    },
+    {
+     "w": "\u0bb5\u0bbe\u0b95\u0bcd\u0b95\u0bc1\u0bb1\u0bc1\u0ba4\u0bbf",
+     "s": 4.06,
+     "e": 4.594
+    },
+    {
+     "w": "\u0ba4\u0bbe\u0ba9\u0bcd.",
+     "s": 4.594,
+     "e": 4.89
+    }
+   ]
+  },
+  {
+   "text": "\u0baa\u0bbf\u0b9f\u0bbf\u0b9a\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bbe like \u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95, \u0b87\u0ba4\u0bc1 \u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf \u0b9f\u0bc6\u0b95\u0bcd \u0b95\u0ba4\u0bc8\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1 TechDecoded \u0ba4\u0bae\u0bbf\u0bb4\u0bcd \u0b9a\u0baa\u0bcd\u0bb8\u0bcd\u0b95\u0bcd\u0bb0\u0bc8\u0baa\u0bcd \u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95.",
+   "dir": "",
+   "start": 60.332,
+   "vo": 4.42,
+   "dur": 5.87,
+   "words": [
+    {
+     "w": "\u0baa\u0bbf\u0b9f\u0bbf\u0b9a\u0bcd\u0b9a\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bbe",
+     "s": 0.0,
+     "e": 0.65
+    },
+    {
+     "w": "like",
+     "s": 0.71,
+     "e": 0.76
+    },
+    {
+     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95,",
+     "s": 0.71,
+     "e": 1.0
+    },
+    {
+     "w": "\u0b87\u0ba4\u0bc1",
+     "s": 1.21,
+     "e": 1.435
+    },
+    {
+     "w": "\u0bae\u0bbe\u0ba4\u0bbf\u0bb0\u0bbf",
+     "s": 1.435,
+     "e": 1.71
+    },
+    {
+     "w": "\u0b9f\u0bc6\u0b95\u0bcd",
+     "s": 1.79,
+     "e": 1.88
+    },
+    {
+     "w": "\u0b95\u0ba4\u0bc8\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1",
+     "s": 2.0,
+     "e": 2.57
+    },
+    {
+     "w": "TechDecoded",
+     "s": 2.77,
+     "e": 2.89
+    },
+    {
+     "w": "\u0ba4\u0bae\u0bbf\u0bb4\u0bcd",
+     "s": 2.97,
+     "e": 3.38
+    },
+    {
+     "w": "\u0b9a\u0baa\u0bcd\u0bb8\u0bcd\u0b95\u0bcd\u0bb0\u0bc8\u0baa\u0bcd",
+     "s": 3.38,
+     "e": 3.874
+    },
+    {
+     "w": "\u0baa\u0ba3\u0bcd\u0ba3\u0bc1\u0b99\u0bcd\u0b95.",
+     "s": 3.874,
+     "e": 4.38
+    }
+   ]
+  }
+ ]
+}
