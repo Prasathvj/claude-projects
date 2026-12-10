@@ -5,7 +5,7 @@
  "captions": "big",
  "voice": "Orus",
  "max_tempo": 1.0,
- "model": "gemini-3.1-flash-tts-preview",
+ "model": "gemini-3.8-flash-tts",
  "batch": 1,
  "host": "off",
  "theme": "dark",
@@ -13,35 +13,43 @@
  "beats": [
   {
    "text": "Try to photocopy a banknote, and many colour copiers simply refuse.",
-   "dir": "Note on copier glass in frame 1; screen shows a red X"
+   "dir": "gripping hook, intriguing",
+   "visual": "Note on copier glass in frame 1; screen shows a red X"
   },
   {
    "text": "One reason is hiding in plain sight: tiny circles scattered across the design.",
-   "dir": "Zoom into the note; small circles light up orange"
+   "dir": "curious, a little conspiratorial",
+   "visual": "Zoom into the note; small circles light up orange"
   },
   {
    "text": "It's called the EURion constellation. A researcher spotted it in 2002, when a copier refused a ten-euro note.",
-   "dir": "The circles join like stars into a constellation; a '2002' tag"
+   "dir": "clear storytelling, slight emphasis on 2002",
+   "visual": "The circles join like stars into a constellation; a '2002' tag"
   },
   {
    "text": "Copiers look for that pattern, and stop.",
-   "dir": "Scanner bar sweeps, finds the pattern, freezes"
+   "dir": "short and firm",
+   "visual": "Scanner bar sweeps, finds the pattern, freezes"
   },
   {
    "text": "Image editors like Photoshop also refuse to print banknotes, using a separate secret check made for central banks.",
-   "dir": "App window; print dialog shows a block message (generic, not the real UI)"
+   "dir": "steady, clear",
+   "visual": "App window; print dialog shows a block message (generic, not the real UI)"
   },
   {
    "text": "Exactly how these checks work? The central banks keep that secret.",
-   "dir": "Lock icon over a blurred document"
+   "dir": "quiet, secretive",
+   "visual": "Lock icon over a blurred document"
   },
   {
    "text": "So that pretty pattern on your cash? It's a lock.",
-   "dir": "Back on the note; the circles form a padlock"
+   "dir": "satisfying reveal, land 'It's a lock.'",
+   "visual": "Back on the note; the circles form a padlock"
   },
   {
    "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
-   "dir": "warm, confident sign-off"
+   "dir": "warm, confident sign-off",
+   "visual": "warm, confident sign-off"
   }
  ],
  "id": "fin02-short"

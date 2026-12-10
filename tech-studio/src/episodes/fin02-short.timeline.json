@@ -1,0 +1,586 @@
+{
+ "id": "fin02-short",
+ "format": "vertical",
+ "captions": "big",
+ "fps": 30,
+ "duration": 33.86,
+ "vo": "fin02/fin02-short-vo.wav",
+ "music": "fin02/fin02-short-music.wav",
+ "beats": [
+  {
+   "text": "Try to photocopy a banknote, and many colour copiers simply refuse.",
+   "dir": "gripping hook, intriguing",
+   "visual": "Note on copier glass in frame 1; screen shows a red X",
+   "start": 0.25,
+   "vo": 3.882,
+   "dur": 4.032,
+   "words": [
+    {
+     "w": "Try",
+     "s": 0.01,
+     "e": 0.18
+    },
+    {
+     "w": "to",
+     "s": 0.18,
+     "e": 0.25
+    },
+    {
+     "w": "photocopy",
+     "s": 0.25,
+     "e": 0.82
+    },
+    {
+     "w": "a",
+     "s": 0.82,
+     "e": 0.87
+    },
+    {
+     "w": "banknote,",
+     "s": 0.87,
+     "e": 1.42
+    },
+    {
+     "w": "and",
+     "s": 1.42,
+     "e": 1.61
+    },
+    {
+     "w": "many",
+     "s": 1.61,
+     "e": 1.83
+    },
+    {
+     "w": "colour",
+     "s": 1.83,
+     "e": 2.06
+    },
+    {
+     "w": "copiers",
+     "s": 2.06,
+     "e": 2.59
+    },
+    {
+     "w": "simply",
+     "s": 2.59,
+     "e": 2.92
+    },
+    {
+     "w": "refuse.",
+     "s": 2.92,
+     "e": 3.56
+    }
+   ]
+  },
+  {
+   "text": "One reason is hiding in plain sight: tiny circles scattered across the design.",
+   "dir": "curious, a little conspiratorial",
+   "visual": "Zoom into the note; small circles light up orange",
+   "start": 4.282,
+   "vo": 3.88,
+   "dur": 4.03,
+   "words": [
+    {
+     "w": "One",
+     "s": 0.01,
+     "e": 0.24
+    },
+    {
+     "w": "reason",
+     "s": 0.24,
+     "e": 0.55
+    },
+    {
+     "w": "is",
+     "s": 0.55,
+     "e": 0.68
+    },
+    {
+     "w": "hiding",
+     "s": 0.68,
+     "e": 0.99
+    },
+    {
+     "w": "in",
+     "s": 0.99,
+     "e": 1.1
+    },
+    {
+     "w": "plain",
+     "s": 1.1,
+     "e": 1.52
+    },
+    {
+     "w": "sight:",
+     "s": 1.52,
+     "e": 1.85
+    },
+    {
+     "w": "tiny",
+     "s": 1.85,
+     "e": 2.26
+    },
+    {
+     "w": "circles",
+     "s": 2.26,
+     "e": 2.68
+    },
+    {
+     "w": "scattered",
+     "s": 2.68,
+     "e": 3.16
+    },
+    {
+     "w": "across",
+     "s": 3.16,
+     "e": 3.47
+    },
+    {
+     "w": "the",
+     "s": 3.47,
+     "e": 3.54
+    },
+    {
+     "w": "design.",
+     "s": 3.54,
+     "e": 3.85
+    }
+   ]
+  },
+  {
+   "text": "It's called the EURion constellation. A researcher spotted it in 2002, when a copier refused a ten-euro note.",
+   "dir": "clear storytelling, slight emphasis on 2002",
+   "visual": "The circles join like stars into a constellation; a '2002' tag",
+   "start": 8.312,
+   "vo": 6.12,
+   "dur": 6.27,
+   "words": [
+    {
+     "w": "It's",
+     "s": 0.0,
+     "e": 0.13
+    },
+    {
+     "w": "called",
+     "s": 0.13,
+     "e": 0.45
+    },
+    {
+     "w": "the",
+     "s": 0.45,
+     "e": 1.09
+    },
+    {
+     "w": "EURion",
+     "s": 1.09,
+     "e": 1.14
+    },
+    {
+     "w": "constellation.",
+     "s": 1.14,
+     "e": 1.81
+    },
+    {
+     "w": "A",
+     "s": 2.1,
+     "e": 2.15
+    },
+    {
+     "w": "researcher",
+     "s": 2.15,
+     "e": 2.61
+    },
+    {
+     "w": "spotted",
+     "s": 2.61,
+     "e": 3.01
+    },
+    {
+     "w": "it",
+     "s": 3.01,
+     "e": 3.07
+    },
+    {
+     "w": "in",
+     "s": 3.07,
+     "e": 3.18
+    },
+    {
+     "w": "2002,",
+     "s": 3.18,
+     "e": 3.96
+    },
+    {
+     "w": "when",
+     "s": 3.96,
+     "e": 4.23
+    },
+    {
+     "w": "a",
+     "s": 4.23,
+     "e": 4.28
+    },
+    {
+     "w": "copier",
+     "s": 4.28,
+     "e": 4.7
+    },
+    {
+     "w": "refused",
+     "s": 4.7,
+     "e": 5.31
+    },
+    {
+     "w": "a",
+     "s": 5.31,
+     "e": 5.4
+    },
+    {
+     "w": "ten-euro",
+     "s": 5.4,
+     "e": 5.45
+    },
+    {
+     "w": "note.",
+     "s": 5.45,
+     "e": 5.99
+    }
+   ]
+  },
+  {
+   "text": "Copiers look for that pattern, and stop.",
+   "dir": "short and firm",
+   "visual": "Scanner bar sweeps, finds the pattern, freezes",
+   "start": 14.582,
+   "vo": 2.202,
+   "dur": 2.352,
+   "words": [
+    {
+     "w": "Copiers",
+     "s": 0.0,
+     "e": 0.46
+    },
+    {
+     "w": "look",
+     "s": 0.46,
+     "e": 0.69
+    },
+    {
+     "w": "for",
+     "s": 0.69,
+     "e": 0.79
+    },
+    {
+     "w": "that",
+     "s": 0.79,
+     "e": 0.97
+    },
+    {
+     "w": "pattern,",
+     "s": 0.97,
+     "e": 1.37
+    },
+    {
+     "w": "and",
+     "s": 1.37,
+     "e": 1.6
+    },
+    {
+     "w": "stop.",
+     "s": 1.6,
+     "e": 2.01
+    }
+   ]
+  },
+  {
+   "text": "Image editors like Photoshop also refuse to print banknotes, using a separate secret check made for central banks.",
+   "dir": "steady, clear",
+   "visual": "App window; print dialog shows a block message (generic, not the real UI)",
+   "start": 16.933,
+   "vo": 5.782,
+   "dur": 5.932,
+   "words": [
+    {
+     "w": "Image",
+     "s": 0.01,
+     "e": 0.33
+    },
+    {
+     "w": "editors",
+     "s": 0.33,
+     "e": 0.63
+    },
+    {
+     "w": "like",
+     "s": 0.63,
+     "e": 0.8
+    },
+    {
+     "w": "Photoshop",
+     "s": 0.8,
+     "e": 1.41
+    },
+    {
+     "w": "also",
+     "s": 1.41,
+     "e": 1.74
+    },
+    {
+     "w": "refuse",
+     "s": 1.74,
+     "e": 2.12
+    },
+    {
+     "w": "to",
+     "s": 2.12,
+     "e": 2.2
+    },
+    {
+     "w": "print",
+     "s": 2.2,
+     "e": 2.42
+    },
+    {
+     "w": "banknotes,",
+     "s": 2.42,
+     "e": 2.96
+    },
+    {
+     "w": "using",
+     "s": 3.03,
+     "e": 3.3
+    },
+    {
+     "w": "a",
+     "s": 3.3,
+     "e": 3.35
+    },
+    {
+     "w": "separate",
+     "s": 3.35,
+     "e": 3.79
+    },
+    {
+     "w": "secret",
+     "s": 3.79,
+     "e": 4.25
+    },
+    {
+     "w": "check",
+     "s": 4.25,
+     "e": 4.57
+    },
+    {
+     "w": "made",
+     "s": 4.57,
+     "e": 4.76
+    },
+    {
+     "w": "for",
+     "s": 4.76,
+     "e": 4.87
+    },
+    {
+     "w": "central",
+     "s": 4.87,
+     "e": 5.19
+    },
+    {
+     "w": "banks.",
+     "s": 5.19,
+     "e": 5.59
+    }
+   ]
+  },
+  {
+   "text": "Exactly how these checks work? The central banks keep that secret.",
+   "dir": "quiet, secretive",
+   "visual": "Lock icon over a blurred document",
+   "start": 22.865,
+   "vo": 3.082,
+   "dur": 3.232,
+   "words": [
+    {
+     "w": "Exactly",
+     "s": 0.0,
+     "e": 0.49
+    },
+    {
+     "w": "how",
+     "s": 0.49,
+     "e": 0.62
+    },
+    {
+     "w": "these",
+     "s": 0.62,
+     "e": 0.8
+    },
+    {
+     "w": "checks",
+     "s": 0.8,
+     "e": 1.05
+    },
+    {
+     "w": "work?",
+     "s": 1.05,
+     "e": 1.35
+    },
+    {
+     "w": "The",
+     "s": 1.35,
+     "e": 1.58
+    },
+    {
+     "w": "central",
+     "s": 1.58,
+     "e": 1.89
+    },
+    {
+     "w": "banks",
+     "s": 1.89,
+     "e": 2.15
+    },
+    {
+     "w": "keep",
+     "s": 2.15,
+     "e": 2.33
+    },
+    {
+     "w": "that",
+     "s": 2.33,
+     "e": 2.51
+    },
+    {
+     "w": "secret.",
+     "s": 2.51,
+     "e": 2.86
+    }
+   ]
+  },
+  {
+   "text": "So that pretty pattern on your cash? It's a lock.",
+   "dir": "satisfying reveal, land 'It's a lock.'",
+   "visual": "Back on the note; the circles form a padlock",
+   "start": 26.097,
+   "vo": 2.552,
+   "dur": 2.702,
+   "words": [
+    {
+     "w": "So",
+     "s": 0.0,
+     "e": 0.11
+    },
+    {
+     "w": "that",
+     "s": 0.11,
+     "e": 0.26
+    },
+    {
+     "w": "pretty",
+     "s": 0.26,
+     "e": 0.5
+    },
+    {
+     "w": "pattern",
+     "s": 0.5,
+     "e": 0.85
+    },
+    {
+     "w": "on",
+     "s": 0.85,
+     "e": 0.95
+    },
+    {
+     "w": "your",
+     "s": 0.95,
+     "e": 1.06
+    },
+    {
+     "w": "cash?",
+     "s": 1.06,
+     "e": 1.45
+    },
+    {
+     "w": "It's",
+     "s": 1.62,
+     "e": 1.79
+    },
+    {
+     "w": "a",
+     "s": 1.79,
+     "e": 1.84
+    },
+    {
+     "w": "lock.",
+     "s": 1.84,
+     "e": 2.36
+    }
+   ]
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "warm, confident sign-off",
+   "visual": "warm, confident sign-off",
+   "start": 28.798,
+   "vo": 3.712,
+   "dur": 5.062,
+   "words": [
+    {
+     "w": "Like",
+     "s": 0.01,
+     "e": 0.25
+    },
+    {
+     "w": "and",
+     "s": 0.25,
+     "e": 0.35
+    },
+    {
+     "w": "subscribe",
+     "s": 0.35,
+     "e": 0.96
+    },
+    {
+     "w": "to",
+     "s": 0.96,
+     "e": 1.12
+    },
+    {
+     "w": "TechDecoded",
+     "s": 1.12,
+     "e": 1.55
+    },
+    {
+     "w": "with",
+     "s": 1.55,
+     "e": 1.7
+    },
+    {
+     "w": "Max",
+     "s": 1.7,
+     "e": 2.1
+    },
+    {
+     "w": "for",
+     "s": 2.1,
+     "e": 2.23
+    },
+    {
+     "w": "more",
+     "s": 2.23,
+     "e": 2.45
+    },
+    {
+     "w": "tech,",
+     "s": 2.45,
+     "e": 2.8
+    },
+    {
+     "w": "decoded.",
+     "s": 2.98,
+     "e": 3.48
+    }
+   ]
+  }
+ ]
+}
