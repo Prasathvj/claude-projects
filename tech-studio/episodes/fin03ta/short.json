@@ -4,9 +4,9 @@
  "gap": 0.25,
  "captions": "big",
  "voice": "Orus",
- "batch": 4,
+ "batch": 1,
  "max_tempo": 1.0,
- "model": "gemini-3.1-flash-tts-preview",
+ "model": "eleven_v4",
  "host": "off",
  "theme": "dark",
  "subscribe_line": true,
@@ -44,5 +44,11 @@
    "dir": ""
   }
  ],
- "id": "fin03ta-short"
+ "id": "fin03ta-short",
+ "engine": "eleven",
+ "voice_id": "NMm2NMKOrl143L6FTWMB",
+ "language": "ta",
+ "stability": 0.5,
+ "similarity": 0.75,
+ "speed": 1.0
 }

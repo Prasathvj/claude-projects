@@ -21,6 +21,8 @@
 | Tue 8 Dec | 9:30 PM | plug01 Plug ground pin (Short) | https://www.youtube.com/watch?v=bhEO2vj6pyw |
 | Fri 11 Dec | 12:30 PM | ai01 ChatGPT tokens (Short) | https://www.youtube.com/watch?v=1lw-amQnTZ4 |
 | Sat 12 Dec | 5:30 PM | ep05 ChatGPT (long) | https://www.youtube.com/watch?v=gPW1d7ic7eY |
+| Sun 13 Dec | 9:00 PM | tag01 Part 2 store gate (Short) | https://www.youtube.com/watch?v=9jVCXsIa9K8 |
+| Sun 13 Dec | 9:30 PM | tag01 Part 1 ink tag (Short) | https://www.youtube.com/watch?v=KILCvSjZYP8 |
 | Mon 14 Dec | 12:30 PM | qnt01 Willow (Short) | https://www.youtube.com/watch?v=kVYQnFPb4EY |
 | Tue 15 Dec | 5:30 PM | ep06 Quantum (long) | https://www.youtube.com/watch?v=0iPHKawhHgM |
 | Fri 18 Dec | 12:30 PM | lst01 Phone listening (Short) | https://www.youtube.com/watch?v=5Cp3dhXkiU8 |

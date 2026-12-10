@@ -1,9 +1,11 @@
 # tag01 Part 1 + Part 2 (English Shorts): upload packages for TechDecoded with Max
-Not uploaded yet. Videos waiting for owner approval. Publish BOTH parts the same day (proven-remake rule).
+Approved and scheduled by the owner (10 Dec). Publish BOTH parts the same day (proven-remake rule).
 
 **Order on publish day:** upload/schedule Part 2 first (its link must exist), then Part 1. In Part 1 set **Related video = Part 2** and pin the Part 1 comment below with Part 2's link.
 
 SEO (vidIQ keyword research, 9 Dec): "security tag" ~47k searches/month (+120%, top markets IN 29%, US 21%), "security tags" ~26k, "how security tags work" ~12.8k. All "remove security tag" keywords are left out on purpose: the scripts explain why the tags work and give no way to defeat them.
+
+**Status:** SCHEDULED via vidIQ: public **Sun 13 Dec 2026, 9:00 PM IST** → https://www.youtube.com/watch?v=9jVCXsIa9K8 (description updated with the Part 1 link). To do in YouTube Studio: pin the comment.
 
 ## Part 2
 - **Video:** `release/tag01_part2/TechDecoded_tag01_short2.mp4` (36.2 s, 1080x1920; ends with the owner-requested subscribe line)
@@ -14,7 +16,7 @@ SEO (vidIQ keyword research, 9 Dec): "security tag" ~47k searches/month (+120%, 
 ```
 Those two gates at the shop door keep sending short magnetic pulses. Inside many tags is a thin metal strip tuned to about 58,000 vibrations a second (58 kHz). Each pulse makes it ring, and it keeps ringing after the pulse stops. The gate listens in that silence: hear the ring, sound the alarm. Other stores use a flat coil tuned to about 8.2 MHz. Same trick, different note.
 
-Part 1: the tag that bursts ink if you cut it 👉 [PART 1 LINK]
+Part 1: the tag that bursts ink if you cut it 👉 https://www.youtube.com/shorts/KILCvSjZYP8
 
 Sources:
 - Wikipedia, Electronic article surveillance: https://en.wikipedia.org/wiki/Electronic_article_surveillance
