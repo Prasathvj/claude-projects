@@ -1,0 +1,206 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Pop';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/catamaran-tamil-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900;unicode-range:U+0000-0B7F,U+0C00-FFFF}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07080a}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 46%,#2a2f38 0%,#171a20 52%,#07080a 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.62) 100%);pointer-events:none}
+#stage{position:absolute;inset:0;transform-origin:540px 900px}
+svg{position:absolute;left:0;top:0}
+#head{position:absolute;left:50%;width:max-content;margin-left:0;translate:-50% 0;white-space:nowrap;transform-origin:50% 50%;top:215px;text-align:center;font:900 80px 'Cat';color:#fff;letter-spacing:1px;text-shadow:0 0 14px rgba(0,0,0,.95),0 6px 24px rgba(0,0,0,.8)}
+#head b{color:#FBBF24}
+#cap{position:absolute;left:40px;right:40px;top:1500px;text-align:center;font:900 80px 'Cat';color:#fff;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.75)}
+#cap span{display:inline-block;padding:0 14px;border-radius:16px;margin:0 2px}
+#cap span.on{background:#F87736;color:#fff;text-shadow:none}
+#tag{position:absolute;left:56px;top:1760px;font:900 24px 'Pop';letter-spacing:3px;color:rgba(196,202,210,.45)}
+</style></head><body><div id="bg"></div><div id="stage"><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="vig"></div><div id="head"></div><div id="cap"></div><div id="tag"></div>
+<script>
+const CFG={"timeline": "fin01ta-short", "cues": {"tap": [0, 2, 0], "card": [0, 1, 0], "two": [0, 4, 0], "chain": [0, 6, 0], "request": [1, 0, 0.4], "shops": [1, 3, 0], "passes": [2, 0, 0.3], "network": [2, 2, 0], "visa": [2, 3, 0], "master": [2, 4, 0], "rupay": [2, 5, 0], "finds": [3, 0, 0], "yourbank": [3, 2, 0], "balance": [3, 6, 0], "fraud": [3, 7, 0], "yes": [3, 10, 0], "no": [3, 12, 0], "chip": [4, 2, 0], "code": [4, 7, 0], "copy": [4, 12, 0], "useless": [4, 17, 0], "twist": [5, 2, 0], "approved": [5, 4, 0], "nomoney": [5, 6, 0], "settles": [6, 1, 0], "next": [6, 3, 0], "business": [6, 4, 0], "beep": [6, 9, 0], "promise": [6, 11, 0], "like": [7, 1, 0], "subscribe": [7, 9, 0], "chan": [7, 7, 0], "decoded": [7, 9, 0]}, "nets": ["VISA", "MASTERCARD", "RUPAY"], "capFont": "'Cat'", "headFont": "'Cat'", "coverFont": "Cat", "capWords": 2, "capChars": 99, "capSize": 80, "cover": "APPROVED?", "texts": {"h1": ["2 second-ல ", "என்ன நடக்குது?"], "h2": ["REQUEST → ", "கடையோட BANK"], "h3": ["→ CARD ", "NETWORK"], "h4": ["உங்க BANK: ", "YES"], "h5": ["ஒவ்வொரு தடவையும் ", "புது CODE"], "h6": ["இதுல ஒரு ", "TWIST"], "h7": ["பணம் போறது ", "அடுத்த நாள்"], "h8": ["இன்னும் டெக் ", "கதைகள்"], "tap": "TAP", "proc": "PROCESSING", "approved": "APPROVED", "term": "MACHINE", "shop": "கடையோட BANK", "net": "CARD NETWORK", "your": "உங்க BANK", "request": "REQUEST", "balance": "BALANCE", "fraud": "FRAUD CHECK", "yes": "YES", "no": "NO", "code": "CODE", "copy": "COPY", "used": "USED", "still": "இன்னும் நகரல", "today": ["இன்று", ""], "nextday": ["அடுத்த", "வேலை நாள்"], "settle": "SETTLEMENT", "beep": "BEEP", "promise": "= வாக்குறுதி", "like": "LIKE", "subscribe": "சப்ஸ்க்ரைப்", "subscribed": "SUBSCRIBED", "chan": "TechDecoded தமிழ்", "illus": "ILLUSTRATION"}}, CUE={"tap": 1.18, "card": 0.65, "two": 2.23, "chain": 3.083, "request": 6.24, "shops": 7.684, "passes": 10.1, "network": 11.07, "visa": 11.8, "master": 12.76, "rupay": 13.87, "finds": 15.44, "yourbank": 16.14, "balance": 18.198, "fraud": 19.09, "yes": 20.03, "no": 21.06, "chip": 23.11, "code": 25.2, "copy": 27.84, "useless": 29.748, "twist": 31.38, "approved": 32.49, "nomoney": 34.09, "settles": 36.521, "next": 37.49, "business": 37.85, "beep": 40.133, "promise": 40.66, "like": 42.545, "subscribe": 45.92, "chan": 45.27, "decoded": 45.92}, BS=[0.25, 5.81, 9.78, 15.42, 22.76, 30.6, 35.84, 41.93], END=[5.56, 9.53, 15.17, 22.51, 30.35, 35.59, 41.68, 47.11], CH=[{"t0": 0.24, "t1": 1.15, "w": [{"w": "நீங்க", "s": 0.28, "e": 0.54}, {"w": "card-ஐ", "s": 0.65, "e": 1.04}]}, {"t0": 1.14, "t1": 2.2, "w": [{"w": "tap", "s": 1.18, "e": 1.23}, {"w": "பண்றீங்க.", "s": 1.18, "e": 1.83}]}, {"t0": 2.19, "t1": 3.053, "w": [{"w": "ரெண்டே", "s": 2.23, "e": 2.617}, {"w": "second-ல,", "s": 2.617, "e": 3.083}]}, {"t0": 3.043, "t1": 3.84, "w": [{"w": "நிறைய", "s": 3.083, "e": 3.36}, {"w": "bank-கள்", "s": 3.48, "e": 3.87}]}, {"t0": 3.83, "t1": 4.76, "w": [{"w": "உங்களைப்", "s": 3.87, "e": 4.457}, {"w": "பத்தி", "s": 4.457, "e": 4.79}]}, {"t0": 4.75, "t1": 5.81, "w": [{"w": "பேசிக்கிது.", "s": 4.79, "e": 5.51}]}, {"t0": 5.8, "t1": 6.871, "w": [{"w": "Machine", "s": 5.84, "e": 6.38}, {"w": "முதல்ல", "s": 6.53, "e": 6.901}]}, {"t0": 6.861, "t1": 8.063, "w": [{"w": "கடையோட", "s": 6.901, "e": 7.684}, {"w": "bank-க்கு", "s": 7.684, "e": 8.093}]}, {"t0": 8.053, "t1": 8.91, "w": [{"w": "ஒரு", "s": 8.093, "e": 8.419}, {"w": "request", "s": 8.419, "e": 8.86}]}, {"t0": 8.9, "t1": 9.77, "w": [{"w": "அனுப்பும்.", "s": 8.94, "e": 9.48}]}, {"t0": 9.76, "t1": 11.04, "w": [{"w": "அந்த", "s": 9.8, "e": 10.54}, {"w": "bank", "s": 10.62, "e": 10.98}]}, {"t0": 11.03, "t1": 12.73, "w": [{"w": "அதை", "s": 11.07, "e": 11.72}, {"w": "Visa,", "s": 11.8, "e": 12.67}]}, {"t0": 12.72, "t1": 13.84, "w": [{"w": "Mastercard,", "s": 12.76, "e": 13.72}]}, {"t0": 13.83, "t1": 14.309, "w": [{"w": "RuPay", "s": 13.87, "e": 14.044}, {"w": "மாதிரி", "s": 14.044, "e": 14.339}]}, {"t0": 14.299, "t1": 14.699, "w": [{"w": "card", "s": 14.339, "e": 14.426}, {"w": "network-க்கு", "s": 14.426, "e": 14.729}]}, {"t0": 14.689, "t1": 15.41, "w": [{"w": "அனுப்பும்.", "s": 14.729, "e": 15.12}]}, {"t0": 15.4, "t1": 16.11, "w": [{"w": "Network", "s": 15.44, "e": 15.63}, {"w": "உங்க", "s": 15.69, "e": 16.05}]}, {"t0": 16.1, "t1": 17.71, "w": [{"w": "bank-ஐ", "s": 16.14, "e": 16.19}, {"w": "கண்டுபிடிக்கும்.", "s": 16.14, "e": 17.31}]}, {"t0": 17.7, "t1": 18.168, "w": [{"w": "உங்க", "s": 17.74, "e": 18.067}, {"w": "bank", "s": 18.067, "e": 18.198}]}, {"t0": 18.158, "t1": 19.346, "w": [{"w": "balance-ஐயும்", "s": 18.198, "e": 19.03}, {"w": "fraud-ஐயும்", "s": 19.09, "e": 19.376}]}, {"t0": 19.336, "t1": 20.0, "w": [{"w": "check", "s": 19.376, "e": 19.507}, {"w": "பண்ணி,", "s": 19.507, "e": 19.9}]}, {"t0": 19.99, "t1": 21.03, "w": [{"w": "சரி", "s": 20.03, "e": 20.38}, {"w": "இல்லன்னா", "s": 20.58, "e": 20.86}]}, {"t0": 21.02, "t1": 22.75, "w": [{"w": "முடியாதுன்னு", "s": 21.06, "e": 21.922}, {"w": "சொல்லும்.", "s": 21.922, "e": 22.46}]}, {"t0": 22.74, "t1": 23.08, "w": [{"w": "உங்க", "s": 22.78, "e": 23.0}, {"w": "card", "s": 23.11, "e": 23.16}]}, {"t0": 23.07, "t1": 23.78, "w": [{"w": "chip", "s": 23.11, "e": 23.6}, {"w": "ஒவ்வொரு", "s": 23.66, "e": 23.71}]}, {"t0": 23.77, "t1": 24.88, "w": [{"w": "தடவையும்", "s": 23.81, "e": 24.569}, {"w": "ஒரு", "s": 24.569, "e": 24.84}]}, {"t0": 24.87, "t1": 25.52, "w": [{"w": "புது", "s": 24.91, "e": 25.07}, {"w": "code", "s": 25.2, "e": 25.49}]}, {"t0": 25.51, "t1": 26.58, "w": [{"w": "உருவாக்கும்.", "s": 25.55, "e": 26.22}]}, {"t0": 26.57, "t1": 27.57, "w": [{"w": "அதனால", "s": 26.61, "e": 27.17}, {"w": "இந்த", "s": 27.27, "e": 27.48}]}, {"t0": 27.56, "t1": 27.96, "w": [{"w": "tap-ஐ", "s": 27.6, "e": 27.77}, {"w": "copy", "s": 27.84, "e": 27.91}]}, {"t0": 27.95, "t1": 28.96, "w": [{"w": "பண்ணாலும்", "s": 27.99, "e": 28.53}, {"w": "அடுத்த", "s": 28.53, "e": 28.82}]}, {"t0": 28.95, "t1": 29.718, "w": [{"w": "தடவை", "s": 28.99, "e": 29.396}, {"w": "வேலை", "s": 29.396, "e": 29.748}]}, {"t0": 29.708, "t1": 30.6, "w": [{"w": "செய்யாது.", "s": 29.748, "e": 30.3}]}, {"t0": 30.59, "t1": 31.35, "w": [{"w": "இதுல", "s": 30.63, "e": 31.02}, {"w": "ஒரு", "s": 31.02, "e": 31.27}]}, {"t0": 31.34, "t1": 32.46, "w": [{"w": "twist", "s": 31.38, "e": 31.43}, {"w": "இருக்கு:", "s": 31.38, "e": 31.93}]}, {"t0": 32.45, "t1": 34.06, "w": [{"w": "Approved-னு", "s": 32.49, "e": 33.088}, {"w": "வந்தாலும்,", "s": 33.088, "e": 33.82}]}, {"t0": 34.05, "t1": 34.678, "w": [{"w": "பணம்", "s": 34.09, "e": 34.371}, {"w": "இன்னும்", "s": 34.371, "e": 34.708}]}, {"t0": 34.668, "t1": 35.84, "w": [{"w": "நகரவே", "s": 34.708, "e": 35.203}, {"w": "இல்ல.", "s": 35.203, "e": 35.54}]}, {"t0": 35.83, "t1": 37.04, "w": [{"w": "உண்மையான", "s": 35.87, "e": 36.521}, {"w": "பணம்", "s": 36.521, "e": 36.88}]}, {"t0": 37.03, "t1": 37.82, "w": [{"w": "பெரும்பாலும்", "s": 37.07, "e": 37.49}, {"w": "அடுத்த", "s": 37.49, "e": 37.73}]}, {"t0": 37.81, "t1": 38.589, "w": [{"w": "வேலை", "s": 37.85, "e": 38.06}, {"w": "நாள்ல", "s": 38.16, "e": 38.619}]}, {"t0": 38.579, "t1": 39.74, "w": [{"w": "தான்", "s": 38.619, "e": 38.853}, {"w": "போகும்.", "s": 38.853, "e": 39.27}]}, {"t0": 39.73, "t1": 40.46, "w": [{"w": "அந்த", "s": 39.77, "e": 40.133}, {"w": "beep", "s": 40.133, "e": 40.41}]}, {"t0": 40.45, "t1": 41.11, "w": [{"w": "ஒரு", "s": 40.49, "e": 40.54}, {"w": "வாக்குறுதி", "s": 40.66, "e": 41.07}]}, {"t0": 41.1, "t1": 41.93, "w": [{"w": "தான்.", "s": 41.14, "e": 41.63}]}, {"t0": 41.92, "t1": 42.82, "w": [{"w": "பிடிச்சிருந்தா", "s": 41.96, "e": 42.545}, {"w": "like", "s": 42.545, "e": 42.77}]}, {"t0": 42.81, "t1": 43.46, "w": [{"w": "பண்ணுங்க,", "s": 42.85, "e": 43.14}]}, {"t0": 43.45, "t1": 44.21, "w": [{"w": "இது", "s": 43.49, "e": 43.743}, {"w": "மாதிரி", "s": 43.743, "e": 44.15}]}, {"t0": 44.2, "t1": 45.24, "w": [{"w": "டெக்", "s": 44.24, "e": 44.29}, {"w": "கதைகளுக்கு", "s": 44.24, "e": 45.17}]}, {"t0": 45.23, "t1": 45.89, "w": [{"w": "TechDecoded", "s": 45.27, "e": 45.617}, {"w": "தமிழ்", "s": 45.617, "e": 45.82}]}, {"t0": 45.88, "t1": 48.06, "w": [{"w": "சப்ஸ்க்ரைப்", "s": 45.92, "e": 46.49}, {"w": "பண்ணுங்க.", "s": 46.49, "e": 47.06}]}], IC={"bank-fill": "<path fill=\"currentColor\" d=\"M248 208a8 8 0 0 1-8 8H16a8 8 0 0 1 0-16h224a8 8 0 0 1 8 8M16.3 98.18a8 8 0 0 1 3.51-9l104-64a8 8 0 0 1 8.38 0l104 64A8 8 0 0 1 232 104h-24v64h16a8 8 0 0 1 0 16H32a8 8 0 0 1 0-16h16v-64H24a8 8 0 0 1-7.7-5.82M144 160a8 8 0 0 0 16 0v-48a8 8 0 0 0-16 0Zm-48 0a8 8 0 0 0 16 0v-48a8 8 0 0 0-16 0Z\"/>", "globe-hemisphere-west-fill": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m88 104a87.6 87.6 0 0 1-6.4 32.94l-44.7-27.49a15.9 15.9 0 0 0-6.24-2.23l-22.82-3.08a16.11 16.11 0 0 0-16 7.86h-8.72l-3.8-7.86a15.91 15.91 0 0 0-11-8.67l-8-1.73L96.14 104h16.71a16.06 16.06 0 0 0 7.73-2l12.25-6.76a16.6 16.6 0 0 0 3-2.14l26.91-24.34A15.93 15.93 0 0 0 166 49.1l-.36-.65A88.11 88.11 0 0 1 216 128m-176 0a87.5 87.5 0 0 1 8.54-37.8l11.34 30.27a16 16 0 0 0 11.62 10l21.43 4.61l3.81 7.92a16.09 16.09 0 0 0 14.4 9h1.48l-7.23 16.23a16 16 0 0 0 2.86 17.37l.14.14l19.61 20.2l-1.94 10A88.11 88.11 0 0 1 40 128\"/>", "storefront-fill": "<path fill=\"currentColor\" d=\"M231.69 93.81L217.35 43.6A16.07 16.07 0 0 0 202 32H54a16.07 16.07 0 0 0-15.35 11.6L24.31 93.81A8 8 0 0 0 24 96v16a40 40 0 0 0 16 32v72a8 8 0 0 0 8 8h160a8 8 0 0 0 8-8v-72a40 40 0 0 0 16-32V96a8 8 0 0 0-.31-2.19M88 112a24 24 0 0 1-35.12 21.26a8 8 0 0 0-1.82-1.06A24 24 0 0 1 40 112v-8h48Zm64 0a24 24 0 0 1-48 0v-8h48Zm64 0a24 24 0 0 1-11.07 20.2a8 8 0 0 0-1.8 1.05A24 24 0 0 1 168 112v-8h48Z\"/>", "wallet-fill": "<path fill=\"currentColor\" d=\"M216 64H56a8 8 0 0 1 0-16h136a8 8 0 0 0 0-16H56a24 24 0 0 0-24 24v128a24 24 0 0 0 24 24h160a16 16 0 0 0 16-16V80a16 16 0 0 0-16-16m-36 80a12 12 0 1 1 12-12a12 12 0 0 1-12 12\"/>", "shield-check-fill": "<path fill=\"currentColor\" d=\"M208 40H48a16 16 0 0 0-16 16v56c0 52.72 25.52 84.67 46.93 102.19c23.06 18.86 46 25.26 47 25.53a8 8 0 0 0 4.2 0c1-.27 23.91-6.67 47-25.53C198.48 196.67 224 164.72 224 112V56a16 16 0 0 0-16-16m-34.32 69.66l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32Z\"/>", "check-circle-fill": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m45.66 85.66l-56 56a8 8 0 0 1-11.32 0l-24-24a8 8 0 0 1 11.32-11.32L112 148.69l50.34-50.35a8 8 0 0 1 11.32 11.32\"/>", "x-circle-fill": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m37.66 130.34a8 8 0 0 1-11.32 11.32L128 139.31l-26.34 26.35a8 8 0 0 1-11.32-11.32L116.69 128l-26.35-26.34a8 8 0 0 1 11.32-11.32L128 116.69l26.34-26.35a8 8 0 0 1 11.32 11.32L139.31 128Z\"/>", "check-bold": "<path fill=\"currentColor\" d=\"m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z\"/>", "timer-fill": "<path fill=\"currentColor\" d=\"M128 40a96 96 0 1 0 96 96a96.11 96.11 0 0 0-96-96m45.66 61.66l-40 40a8 8 0 0 1-11.32-11.32l40-40a8 8 0 0 1 11.32 11.32M96 16a8 8 0 0 1 8-8h48a8 8 0 0 1 0 16h-48a8 8 0 0 1-8-8\"/>", "speaker-high-fill": "<path fill=\"currentColor\" d=\"M160 32.25v191.44a8.29 8.29 0 0 1-3.91 7.18a8 8 0 0 1-9-.56l-65.57-51a4 4 0 0 1-1.52-3.15V79.84a4 4 0 0 1 1.55-3.15l65.57-51a8 8 0 0 1 10 .16a8.27 8.27 0 0 1 2.88 6.4M60 80H32a16 16 0 0 0-16 16v64a16 16 0 0 0 16 16h28a4 4 0 0 0 4-4V84a4 4 0 0 0-4-4m126.77 20.84a8 8 0 0 0-.72 11.3a24 24 0 0 1 0 31.72a8 8 0 1 0 12 10.58a40 40 0 0 0 0-52.88a8 8 0 0 0-11.31-.72Zm40.89-26.17a8 8 0 1 0-11.92 10.66a64 64 0 0 1 0 85.34a8 8 0 1 0 11.92 10.66a80 80 0 0 0 0-106.66\"/>", "thumbs-up-fill": "<path fill=\"currentColor\" d=\"M234 80.12A24 24 0 0 0 216 72h-56V56a40 40 0 0 0-40-40a8 8 0 0 0-7.16 4.42L75.06 96H32a16 16 0 0 0-16 16v88a16 16 0 0 0 16 16h172a24 24 0 0 0 23.82-21l12-96A24 24 0 0 0 234 80.12M32 112h40v88H32Z\"/>", "bell-fill": "<path fill=\"currentColor\" d=\"M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216\"/>", "cursor-fill": "<path fill=\"currentColor\" d=\"m220.49 207.8l-12.69 12.69a12 12 0 0 1-17 0l-56.57-56.57L115 214.08l-.13.33a15.84 15.84 0 0 1-14.61 9.59h-.78a15.82 15.82 0 0 1-14.41-11L32.8 52.92A15.95 15.95 0 0 1 52.92 32.8L213 85.07a16 16 0 0 1 1.41 29.8l-.33.13l-50.16 19.27l56.57 56.56a12 12 0 0 1 0 16.97\"/>"}, DUR=48.11, TX=CFG.texts;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=u=>1-Math.pow(1-cl(u),3), eio=u=>{u=cl(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+const back=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const P=(t,t0,d=.3)=>cl((t-t0)/d);
+function KF(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return lerp(k[i-1][1],k[i][1],eio((t-k[i-1][0])/(k[i][0]-k[i-1][0])));return k[k.length-1][1]}
+const icon=(n,x,y,sz,fill,extra='')=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/256})" fill="${fill}" ${extra}>${IC[n].replace(/currentColor/g,fill)}</g>`;
+const GRN='#22C55E', ORG='#F87736', RED='#EF4444', YEL='#FBBF24', MUT='#9AA3AF', CARD='#23262C', EDGE='#33373F', BLU='#3B82F6';
+const DEFS=`<defs>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#8A6A2A"/><stop offset=".45" stop-color="#F2D488"/><stop offset="1" stop-color="#A9843A"/></linearGradient>
+<linearGradient id="cardg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2563EB"/><stop offset=".55" stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<linearGradient id="bill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ADE80"/><stop offset="1" stop-color="#15803D"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".55"/></filter>
+</defs>`;
+const MC=document.createElement('canvas').getContext('2d');
+const chip=(x,y,txt,bg,fg,sz=40,a=1,sc=1,extra='')=>{if(a<=0)return '';MC.font=`900 ${sz}px Cat`;const w=MC.measureText(txt).width+48;return `<g transform="translate(${x},${y}) scale(${sc})" opacity="${a}"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="${sz*.4}" fill="${bg}" ${extra}/><text x="0" y="${sz*.36}" text-anchor="middle" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fg}">${txt}</text></g>`};
+const txt=(x,y,t,sz,fill,a=1,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fill}" opacity="${a}">${t}</text>`;
+function spark(x,y,r,a,col=YEL){if(a<=0)return '';let o=`<g opacity="${a}"><circle cx="${x}" cy="${y}" r="${r*.5}" fill="${col}" filter="url(#glow)"/>`;
+  for(let k=0;k<8;k++){const an=k*Math.PI/4+.3;o+=`<line x1="${x+Math.cos(an)*r*.35}" y1="${y+Math.sin(an)*r*.35}" x2="${x+Math.cos(an)*r}" y2="${y+Math.sin(an)*r}" stroke="${col}" stroke-width="7" stroke-linecap="round"/>`}
+  return o+'</g>'}
+const waves=(x,y,s,col,a=1)=>{let o=`<g opacity="${a}">`;for(let k=0;k<3;k++){const r=(12+k*13)*s;o+=`<path d="M${x+k*12*s} ${y-r} A ${r} ${r} 0 0 1 ${x+k*12*s} ${y+r}" stroke="${col}" stroke-width="${5*s}" fill="none" stroke-linecap="round"/>`}return o+'</g>'};
+function rings(x,y,t0,t,col=BLU){let o='';for(let k=0;k<3;k++){const u=(t-t0-k*.22)/.9;if(u<=0||u>=1)continue;o+=`<circle cx="${x}" cy="${y}" r="${lerp(40,300,eo(u))}" fill="none" stroke="${col}" stroke-width="${lerp(14,3,u)}" opacity="${(1-u)*.9}"/>`}return o}
+
+// ---------------------------------------------------------------- objects
+// generic payment card (no bank, no network logo): local size 428x270, chip at (-131,-20)
+function card(cx,cy,s,rot=0,o={}){let r=`<g transform="translate(${cx},${cy}) rotate(${rot}) scale(${s})" filter="url(#sh)" opacity="${o.a??1}">`;
+  r+=`<rect x="-214" y="-135" width="428" height="270" rx="22" fill="url(#cardg)" stroke="rgba(255,255,255,.3)" stroke-width="2"/>`;
+  r+=`<path d="M-214 50 Q0 -30 214 20 L214 113 Q214 135 192 135 L-192 135 Q-214 135 -214 113 Z" fill="rgba(255,255,255,.08)"/>`;
+  if(o.chipGlow>0)r+=`<rect x="-185" y="-65" width="108" height="90" rx="18" fill="${YEL}" opacity="${o.chipGlow*.8}" filter="url(#glow2)"/>`;
+  r+=`<rect x="-170" y="-50" width="78" height="60" rx="10" fill="url(#brass)" stroke="#6b5420" stroke-width="2"/>`;
+  r+=`<path d="M-170 -30 h26 M-118 -30 h26 M-170 -10 h26 M-118 -10 h26 M-144 -50 v60 M-118 -50 v60" stroke="#6b5420" stroke-width="2.5" fill="none"/>`;
+  r+=waves(130,-78,1,'#fff',.9);
+  r+=txt(-170,92,'•••• •••• •••• 4821',30,'rgba(255,255,255,.92)',1,'start');
+  return r+'</g>'}
+// card terminal: local 300x520; screen 'tap' | 'proc' | 'ok'
+function terminal(cx,cy,s,screen,t,glow=0){let r=`<g transform="translate(${cx},${cy}) scale(${s})" filter="url(#sh)">`;
+  r+=`<rect x="-150" y="-260" width="300" height="520" rx="44" fill="#1B1E24" stroke="#4A505A" stroke-width="4"/>`;
+  const bg=screen==='ok'?'#15803D':'#0E2A3F';
+  if(glow>0)r+=`<rect x="-130" y="-235" width="260" height="210" rx="20" fill="${screen==='ok'?GRN:BLU}" opacity="${glow*.7}" filter="url(#glow)"/>`;
+  r+=`<rect x="-120" y="-225" width="240" height="190" rx="16" fill="${bg}" stroke="#000" stroke-width="2"/>`;
+  if(screen==='tap'){r+=waves(-25,-150,1.3,'#7DD3FC',1)+txt(0,-62,TX.tap,34,'#E0F2FE')}
+  else if(screen==='proc'){for(let k=0;k<3;k++){const on=Math.floor(t*6)%3===k;r+=`<circle cx="${-40+k*40}" cy="-145" r="14" fill="${on?'#7DD3FC':'#1E4D6B'}"/>`}r+=txt(0,-70,TX.proc,26,'#BAE6FD')}
+  else{r+=icon('check-circle-fill',0,-150,84,'#fff')+txt(0,-62,TX.approved,32,'#fff')}
+  const kc=['#2C313A','#2C313A','#2C313A'];
+  for(let row=0;row<4;row++)for(let col=0;col<3;col++){const last=row===3;const f=last?['#B91C1C','#CA8A04','#15803D'][col]:'#2C313A';
+    r+=`<rect x="${-110+col*80}" y="${0+row*62}" width="60" height="44" rx="10" fill="${f}"/>`}
+  return r+'</g>'}
+// diagram node (bank / network / terminal)
+function node(x,y,ic,label,a=1,hl=0,sc=1){if(a<=0)return '';let o=`<g transform="translate(${x},${y}) scale(${sc*lerp(.6,1,back(a))})" opacity="${cl(a*1.5)}">`;
+  if(hl>0)o+=`<rect x="-160" y="-118" width="320" height="236" rx="36" fill="${YEL}" opacity="${hl*.35}" filter="url(#glow)"/>`;
+  o+=`<rect x="-150" y="-108" width="300" height="216" rx="30" fill="${CARD}" stroke="${hl>0?YEL:EDGE}" stroke-width="${hl>0?6:3}" filter="url(#sh)"/>`;
+  o+=icon(ic,0,-22,104,'#fff')+txt(0,76,label,label.length>11?28:34,'#fff');
+  return o+'</g>'}
+function arrow(x1,y1,x2,y2,u,col=MUT,t=0){if(u<=0)return '';const xe=lerp(x1,x2,eo(u)),ye=lerp(y1,y2,eo(u)),an=Math.atan2(y2-y1,x2-x1);
+  let o=`<line x1="${x1}" y1="${y1}" x2="${xe}" y2="${ye}" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="18 14" stroke-dashoffset="${-t*90}"/>`;
+  const h=26;o+=`<path d="M${xe} ${ye} L${xe-h*Math.cos(an-.5)} ${ye-h*Math.sin(an-.5)} M${xe} ${ye} L${xe-h*Math.cos(an+.5)} ${ye-h*Math.sin(an+.5)}" stroke="${col}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+  return o}
+function bills(x,y,s,a=1){let o=`<g transform="translate(${x},${y}) scale(${s})" opacity="${a}">`;for(let k=0;k<4;k++)o+=`<g transform="translate(${k*4},${-k*16})"><rect x="-110" y="-50" width="220" height="100" rx="12" fill="url(#bill)" stroke="#BBF7D0" stroke-width="3"/><circle cx="0" cy="0" r="28" fill="none" stroke="#DCFCE7" stroke-width="5"/><rect x="-95" y="-36" width="190" height="72" rx="8" fill="none" stroke="#DCFCE7" stroke-width="2" opacity=".6"/></g>`;return o+'</g>'}
+const bill1=(x,y,s,a=1)=>`<g transform="translate(${x},${y}) scale(${s})" opacity="${a}"><rect x="-110" y="-50" width="220" height="100" rx="12" fill="url(#bill)" stroke="#BBF7D0" stroke-width="3"/><circle cx="0" cy="0" r="28" fill="none" stroke="#DCFCE7" stroke-width="5"/></g>`;
+
+// ---------------------------------------------------------------- scenes
+const T=CUE;
+function s1(t){ // the tap: card hits the terminal in frame 1, pulses leave, 2-second timer, chain of banks
+  const tapT=Math.min(T.tap,.35);
+  let o=terminal(540,960,1.15,t<tapT+.15?'tap':'proc',t,P(t,tapT,.1)*(1-P(t,tapT+.5,.6)));
+  o+=rings(540,800,tapT,t)+rings(540,800,tapT+1.0,t);
+  const cx=KF(t,[[0,830],[tapT,585],[tapT+.45,740],[BS[1],760]]),cy=KF(t,[[0,470],[tapT,720],[tapT+.45,660],[BS[1],650]]),rot=KF(t,[[0,-30],[tapT,-10],[tapT+.45,-18]]);
+  o+=card(cx,cy,.95,rot);
+  o+=spark(560,760,80*back(P(t,tapT,.3)),1-P(t,tapT+.25,.4),'#7DD3FC');
+  const u=P(t,T.two-.05,1.3);
+  if(t>=T.two-.05){o+=`<g transform="translate(540,450) scale(${back(P(t,T.two-.05,.3))})"><rect x="-150" y="-55" width="300" height="110" rx="55" fill="${CARD}" stroke="${YEL}" stroke-width="4"/>`+icon('timer-fill',-85,0,64,YEL)+txt(30,22,(2*eo(u)).toFixed(1)+' s',58,'#fff')+'</g>'}
+  const xs=[200,427,654,880],ics=['storefront-fill','bank-fill','globe-hemisphere-west-fill','bank-fill'];
+  xs.forEach((x,k)=>{const a=P(t,T.chain+k*.15,.25);if(a<=0)return;
+    if(k)o+=`<line x1="${xs[k-1]+58}" y1="1370" x2="${x-58}" y2="1370" stroke="${YEL}" stroke-width="7" stroke-dasharray="12 10" stroke-dashoffset="${-t*80}" opacity="${a}"/>`;
+    o+=`<g transform="translate(${x},1370) scale(${back(a)})"><circle r="56" fill="${CARD}" stroke="${YEL}" stroke-width="4"/>${icon(ics[k],0,0,62,'#fff')}</g>`});
+  return {svg:o,head:t>=T.two-.1?TX.h1:null,hp:P(t,T.two-.1,.3)}}
+// shared payment-flow diagram for lines 2-4: terminal -> shop's bank -> card network -> your bank
+function flow(t,k){
+  const up=k>=3?eio(P(t,BS[3]-.1,.6))*230:0, dim=k>=3?lerp(1,.35,eio(P(t,BS[3],.6))):1;
+  const Y=v=>v-up; let o='';
+  // top row
+  o+=`<g opacity="${dim}">`+terminal(250,Y(620),.48,'proc',t)+txt(250,Y(790),TX.term,30,MUT);
+  o+=arrow(400,Y(620),640,Y(620),P(t,T.request-.1,.5),k==1?YEL:MUT,t);
+  o+=node(810,Y(620),'bank-fill',TX.shop,P(t,T.shops-.2,.3),k==1?P(t,T.shops-.2,.3):0)+'</g>';
+  if(k==1){const u=eio(P(t,T.request,T.shops-T.request));if(u<1)o+=chip(lerp(380,640,u),Y(560),TX.request,YEL,'#1E293B',30,P(t,T.request-.1,.2))}
+  // network
+  if(k>=2){o+=arrow(760,Y(735),640,Y(860),P(t,T.passes-.1,.5),k==2?YEL:MUT,t);
+    o+=node(540,Y(970),'globe-hemisphere-west-fill',TX.net,P(t,T.network-.2,.3),k==2?P(t,T.network-.2,.3):0);
+    if(k==2){const u=eio(P(t,T.passes,T.network-T.passes));if(u<1)o+=chip(lerp(760,640,u),lerp(Y(735),Y(860),u)-40,TX.request,YEL,'#1E293B',30,P(t,T.passes-.1,.2))}
+    const nc=['visa','master','rupay'];CFG.nets.forEach((n,i)=>{const a=P(t,T[nc[i]]-.1,.25);o+=chip(k>=3?195:200,Y(900+i*92),n,'#E5E7EB','#111827',34,a*(k>=3?.5:1),back(a))})}
+  // your bank + checks
+  if(k>=3){o+=arrow(540,Y(1090),540,Y(1205),P(t,T.finds-.1,.4),YEL,t);
+    o+=node(540,Y(1320),'bank-fill',TX.your,P(t,T.yourbank-.2,.3),P(t,T.yourbank-.2,.3));
+    for(const [x,ic,lab,c] of [[195,'wallet-fill',TX.balance,T.balance],[885,'shield-check-fill',TX.fraud,T.fraud]]){const a=P(t,c-.15,.25);if(a<=0)continue;
+      o+=`<g transform="translate(${x},${Y(1320)}) scale(${back(a)})"><rect x="-120" y="-90" width="240" height="180" rx="26" fill="${CARD}" stroke="${EDGE}" stroke-width="3"/>${icon(ic,0,-18,80,'#fff')}${txt(0,62,lab,lab.length>9?24:30,MUT)}</g>`;
+      const ok=P(t,c+.35,.2);o+=icon('check-circle-fill',x+95,Y(1240),70*back(ok),GRN,`opacity="${ok}"`)}
+    const y=Y(1555),ya=P(t,T.yes-.05,.2);
+    o+=`<g opacity="${P(t,T.balance,.3)}"><rect x="290" y="${y-60}" width="500" height="120" rx="60" fill="#1A1D22" stroke="${EDGE}" stroke-width="3"/>`;
+    o+=`<rect x="${300}" y="${y-50}" width="240" height="100" rx="50" fill="${ya>0?GRN:'#2C313A'}" opacity="${ya>0?1:.6}"/>`+txt(420,y+20,TX.yes,56,ya>0?'#06260F':MUT);
+    o+=txt(660,y+20,TX.no,56,'#4B525C')+'</g>';
+    o+=spark(420,y,110*back(ya),ya*(1-P(t,T.yes+.4,.5)),GRN)}
+  return o}
+function s2(t){return {svg:flow(t,1),head:TX.h2,hp:P(t,BS[1]+.02,.25)}}
+function s3(t){return {svg:flow(t,2),head:TX.h3,hp:P(t,BS[2]+.02,.25)}}
+function s4(t){return {svg:flow(t,3),head:t>=T.yes-.1?TX.h4:null,hp:P(t,T.yes-.1,.25)}}
+function s5(t){ // chip close-up: one-time code; a copied tap is refused as USED
+  const g=P(t,T.chip-.1,.3)*(.7+.3*Math.sin(t*10));
+  let o=card(640,930,1.9,-4,{chipGlow:g});
+  const ca=P(t,T.code-.1,.2),cx=540,cy=560;
+  const HEX='0123456789ABCDEF',scr=t<T.code+.45;let code='8F3A·1C9E';
+  if(scr)code=code.split('').map((c,i)=>c==='·'?c:HEX[Math.floor((t*37+i*7)*3)%16]).join('');
+  if(ca>0){o+=`<line x1="${cx-120}" y1="${cy+60}" x2="395" y2="860" stroke="${YEL}" stroke-width="6" stroke-dasharray="10 9" opacity="${ca}"/>`;
+    o+=chip(cx,cy,TX.code+'  '+code,YEL,'#1E293B',56,ca,back(P(t,T.code-.1,.35)));
+    o+=icon('check-circle-fill',cx+330,cy-60,70,GRN,`opacity="${P(t,T.code+.5,.2)}"`)}
+  const cp=P(t,T.copy-.1,.3),y2=1330;
+  if(cp>0){o+=`<g opacity="${cp}" transform="translate(${lerp(140,0,eo(cp))},0)">`+txt(540,y2-82,TX.copy,34,MUT);
+    o+=chip(540,y2,TX.code+'  8F3A·1C9E','#2C313A','#C4CAD2',50,1,1,'stroke="#C4CAD2" stroke-width="3" stroke-dasharray="12 9"')+'</g>'}
+  const us=P(t,T.useless-.1,.15);
+  if(us>0){o+=`<g transform="translate(560,${y2}) rotate(-9) scale(${lerp(1.6,1,eo(us))})" opacity="${us}"><rect x="-150" y="-62" width="300" height="124" rx="16" fill="none" stroke="${RED}" stroke-width="10"/><text x="0" y="30" text-anchor="middle" font-family="Cat" font-weight="900" font-size="84" fill="${RED}">${TX.used}</text></g>`;
+    o+=icon('x-circle-fill',180,y2,90*back(P(t,T.useless,.3)),RED,`opacity="${us}"`)}
+  return {svg:o,head:TX.h5,hp:P(t,BS[4]+.02,.25)}}
+function s6(t){ // twist: APPROVED on screen, the money has not moved
+  const ok=t>=T.approved-.1;
+  let o=terminal(300,950,1.12,ok?'ok':'proc',t,ok?(.6+.4*Math.sin(t*6))*P(t,T.approved-.1,.2):0);
+  o+=`<rect x="610" y="640" width="380" height="560" rx="34" fill="${CARD}" stroke="${EDGE}" stroke-width="3" filter="url(#sh)"/>`+icon('bank-fill',800,750,120,'#fff')+txt(800,860,TX.your,36,'#fff');
+  const nm=P(t,T.nomoney-.1,.25);
+  o+=bills(800,1060,.95+.03*nm*Math.sin(t*18)*(1-P(t,T.nomoney+.5,.3)));
+  if(nm>0){o+=`<circle cx="800" cy="1040" r="170" fill="none" stroke="${YEL}" stroke-width="7" stroke-dasharray="${lerp(0,1070,eo(nm))} 1100" transform="rotate(-90 800 1040)"/>`;
+    o+=chip(800,1275,TX.still,YEL,'#1E293B',36,nm,back(nm))}
+  if(ok)o+=spark(300,780,120*back(P(t,T.approved-.1,.3)),1-P(t,T.approved+.3,.5),GRN);
+  return {svg:o,head:t>=T.twist-.15?TX.h6:null,hp:P(t,T.twist-.15,.25)}}
+function s7(t){ // settlement later: calendar flips to the next business day, the money moves, the beep = a promise
+  const fl=T.next-.1,f=P(t,fl,.35),sy=Math.abs(Math.cos(f*Math.PI)),after=f>=.5;
+  const lab=after?TX.nextday:TX.today;
+  let o=`<g transform="translate(540,600) scale(1,${Math.max(.02,sy)})" filter="url(#sh)"><rect x="-200" y="-150" width="400" height="300" rx="30" fill="#F3F1EC"/><path d="M-200 -90 L-200 -120 Q-200 -150 -170 -150 L170 -150 Q200 -150 200 -120 L200 -90 Z" fill="${RED}"/>`;
+  o+=`<rect x="-120" y="-178" width="22" height="58" rx="11" fill="#4B525C"/><rect x="98" y="-178" width="22" height="58" rx="11" fill="#4B525C"/>`;
+  o+=lab[1]?txt(0,20,lab[0],64,'#1E293B')+txt(0,92,lab[1],40,'#1E293B'):txt(0,50,lab[0],72,'#1E293B');
+  o+='</g>';
+  if(after)o+=chip(800,440,'+1',GRN,'#06260F',44,P(t,fl+.2,.2),back(P(t,fl+.2,.3)));
+  const ya=1010;
+  o+=node(220,ya,'bank-fill',TX.your,P(t,BS[6]+.05,.3),0,.78)+node(860,ya,'bank-fill',TX.shop,P(t,BS[6]+.15,.3),0,.78);
+  const sa=P(t,T.settles-.1,.3);o+=arrow(360,ya,720,ya,sa,MUT,t)+chip(540,ya-80,TX.settle,'#2C313A','#E5E7EB',30,sa);
+  const m0=T.business+.15;
+  for(let k=0;k<4;k++){const u=eio(P(t,m0+k*.16,.75));if(t<m0+k*.16){o+=bill1(220+k*4,ya+150-k*14,.5);continue}
+    o+=bill1(lerp(220,860,u),ya+150-k*14-Math.sin(u*Math.PI)*120,.5)}
+  const ba=P(t,T.beep-.1,.25);
+  if(ba>0){o+=`<g transform="translate(330,1320) scale(${back(ba)})"><circle r="74" fill="${CARD}" stroke="${BLU}" stroke-width="5"/>${icon('speaker-high-fill',0,0,84,'#fff')}</g>`+waves(420,1320,1.6,BLU,ba*(.5+.5*Math.sin(t*14)))+txt(330,1440,TX.beep,34,'#BAE6FD',ba)}
+  const pa=P(t,T.promise-.1,.2);o+=chip(700,1320,TX.promise,YEL,'#1E293B',50,pa,back(P(t,T.promise-.1,.35)));
+  return {svg:o,head:TX.h7,hp:P(t,BS[6]+.02,.25)}}
+function s8(t){ // outro: like + subscribe (owner 2026-12-10)
+  const t0=BS[7];let o='';
+  o+=txt(540,560,TX.chan,60,'#fff',P(t,T.chan-.2,.3));
+  const la=P(t,t0,.3),lc=T.like+.45,liked=t>lc;
+  o+=`<g transform="translate(540,830) scale(${back(la)*(t>lc&&t<lc+.15?.9:1)})"><circle r="130" fill="${liked?BLU:CARD}" stroke="${liked?'#93C5FD':EDGE}" stroke-width="6" filter="url(#sh)"/>${icon('thumbs-up-fill',0,-8,140,'#fff')}</g>`;
+  o+=txt(540,1020,TX.like,44,liked?'#93C5FD':MUT,la);
+  if(liked)o+=spark(540,830,190*back(P(t,lc,.3)),1-P(t,lc+.3,.4),'#93C5FD');
+  const sa=P(t,T.subscribe-.15,.3),sc=T.subscribe+.6,on=t>sc;
+  o+=`<g transform="translate(540,1220) scale(${back(sa)*(t>sc&&t<sc+.15?.94:1)})" opacity="${cl(sa*2)}"><rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?'#4B525C':'#E11D48'}" filter="url(#sh)"/>`;
+  o+=`<text x="${on?30:40}" y="26" text-anchor="middle" font-family="Cat" font-weight="900" font-size="${on?58:66}" fill="#fff">${on?TX.subscribed:TX.subscribe}</text>`;
+  const br=on?18*Math.sin((t-sc)*20)*Math.exp(-(t-sc)*2):0;
+  o+=on?icon('check-bold',-300,0,64,'#fff'):'';o+=`<g transform="translate(${on?310:-300},0) rotate(${br})">${icon('bell-fill',0,0,76,'#fff')}</g></g>`;
+  // cursor: to the like button, then to subscribe
+  const cxp=KF(t,[[t0,900],[lc-.05,600],[lc+.3,610],[sc-.05,620],[sc+.4,660]]),cyp=KF(t,[[t0,1400],[lc-.05,880],[lc+.3,900],[sc-.05,1260],[sc+.4,1300]]);
+  const press=(t>lc-.05&&t<lc+.12)||(t>sc-.05&&t<sc+.12);
+  o+=`<g transform="translate(${cxp},${cyp}) scale(${press?.85:1})">${icon('cursor-fill',30,40,110,'#fff','stroke="#000" stroke-width="8"')}</g>`;
+  return {svg:o,head:t>=T.decoded-.1?TX.h8:null,hp:P(t,T.decoded-.1,.3)}}
+const SC=[s1,s2,s3,s4,s5,s6,s7,s8], NOWHIP=[2,3];   // lines 2-4 share one diagram: no whip between them
+
+function capHTML(t){const c=CH.find(c=>t>=c.t0&&t<c.t1);if(!c)return '';
+  let a=-1;c.w.forEach((w,i)=>{if(t>=w.s-.02)a=i});return c.w.map((w,i)=>`<span class="${i==a?'on':''}">${w.w}</span>`).join(' ')}
+const sv=document.getElementById('sv'),st=document.getElementById('stage'),hd=document.getElementById('head'),cp=document.getElementById('cap');
+document.getElementById('tag').textContent=TX.illus;
+window.render=function(t){let k=0;for(let i=0;i<BS.length;i++)if(t>=BS[i]-.12||i==0)k=i;
+  const r=SC[k](t),whip=k&&!NOWHIP.includes(k),t0=k?BS[k]-.12:0,u=P(t,t0,.28);
+  sv.innerHTML=DEFS+r.svg;
+  const z=whip?lerp(1.12,1,eo(u)):1, bl=whip?(1-u)*10:0, dx=whip?(1-eo(u))*-90:0;
+  st.style.transform=`translateX(${dx}px) scale(${z})`;st.style.filter=bl>.3?`blur(${bl}px)`:'none';
+  if(r.head){hd.innerHTML=r.head[0]+'<b>'+r.head[1]+'</b>';hd.style.top='215px';hd.style.lineHeight='1.15';if(hd.scrollWidth>1150&&r.head[0]){hd.innerHTML=r.head[0]+'<br><b>'+r.head[1]+'</b>';hd.style.top='175px'}hd.style.opacity=r.hp;const fs=Math.min(1,980/Math.max(1,hd.scrollWidth));hd.style.transform=`scale(${fs*lerp(.8,1,back(r.hp))})`}else hd.style.opacity=0;
+  cp.innerHTML=window.COVER?'':capHTML(t)};
+window.cover=function(){window.COVER=1;render(CUE.approved+.7);hd.style.display='none';cp.innerHTML='';
+  sv.innerHTML+=`<text x="540" y="1600" text-anchor="middle" font-family="${CFG.coverFont}" font-weight="900" font-size="${CFG.coverFont=='Mont'?128:120}" fill="${YEL}" stroke="#07080a" stroke-width="10" paint-order="stroke">${CFG.cover}</text>`;
+  document.getElementById('tag').style.display='none'};
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>

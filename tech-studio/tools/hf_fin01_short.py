@@ -45,14 +45,22 @@ CONFIGS = {
                    nextday=['NEXT', 'BUSINESS DAY'], settle='SETTLEMENT', beep='BEEP', promise='= A PROMISE',
                    like='LIKE', subscribe='SUBSCRIBE', subscribed='SUBSCRIBED', chan='TechDecoded with Max', illus='ILLUSTRATION')),
     # Tamil (fin01ta, owner-approved script 2026-12-10, text in episodes/SCRIPTS_fin.md). Indian example: RuPay joins the
-    # network chips (plain text). Cues are Tamil word indexes in src/episodes/fin01ta-short.timeline.json (align_ta.py):
-    # fill them in the fin01ta session after check_vo_ta.py PASS, then check stills before the render.
+    # network chips (plain text). Cues are Tamil word indexes in src/episodes/fin01ta-short.timeline.json (align_ta.py). Voice: ElevenLabs cloned Orus
+    # (Gemini quota ran out and its batch take mis-split, 2026-12-10). Tamil says 'shop's bank' before 'request': cues keep the visual order.
     'fin01ta': dict(
-        timeline='fin01ta-short', cues=None, nets=['VISA', 'MASTERCARD', 'RUPAY'],
+        timeline='fin01ta-short', cues={
+            'tap': [0, 2, 0], 'card': [0, 1, 0], 'two': [0, 4, 0], 'chain': [0, 6, 0],
+            'request': [1, 0, .4], 'shops': [1, 3, 0],
+            'passes': [2, 0, .3], 'network': [2, 2, 0], 'visa': [2, 3, 0], 'master': [2, 4, 0], 'rupay': [2, 5, 0],
+            'finds': [3, 0, 0], 'yourbank': [3, 2, 0], 'balance': [3, 6, 0], 'fraud': [3, 7, 0], 'yes': [3, 10, 0], 'no': [3, 12, 0],
+            'chip': [4, 2, 0], 'code': [4, 7, 0], 'copy': [4, 12, 0], 'useless': [4, 17, 0],
+            'twist': [5, 2, 0], 'approved': [5, 4, 0], 'nomoney': [5, 6, 0],
+            'settles': [6, 1, 0], 'next': [6, 3, 0], 'business': [6, 4, 0], 'beep': [6, 9, 0], 'promise': [6, 11, 0],
+            'like': [7, 1, 0], 'subscribe': [7, 9, 0], 'chan': [7, 7, 0], 'decoded': [7, 9, 0]}, nets=['VISA', 'MASTERCARD', 'RUPAY'],
         capFont="'Cat'", headFont="'Cat'", coverFont='Cat', capWords=2, capChars=99, capSize=80, cover='APPROVED?',
         texts=dict(h1=['2 second-ல ', 'என்ன நடக்குது?'], h2=['REQUEST → ', 'கடையோட BANK'], h3=['→ CARD ', 'NETWORK'],
                    h4=['உங்க BANK: ', 'YES'], h5=['ஒவ்வொரு தடவையும் ', 'புது CODE'], h6=['இதுல ஒரு ', 'TWIST'],
-                   h7=['பணம் போறது ', 'அடுத்த நாள்'], h8=['TechDecoded ', 'தமிழ்'],
+                   h7=['பணம் போறது ', 'அடுத்த நாள்'], h8=['இன்னும் டெக் ', 'கதைகள்'],
                    tap='TAP', proc='PROCESSING', approved='APPROVED', term='MACHINE', shop='கடையோட BANK', net='CARD NETWORK',
                    your='உங்க BANK', request='REQUEST', balance='BALANCE', fraud='FRAUD CHECK', yes='YES', no='NO',
                    code='CODE', copy='COPY', used='USED', still='இன்னும் நகரல', today=['இன்று', ''],

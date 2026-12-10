@@ -29,7 +29,8 @@ try:
             p, _ = audio.gtts.say(b['text'], b.get('dir', '') + '; read this line exactly once', voice=ep.get('voice', 'Orus'),
                                   model=audio.MODELS, profile=audio.PROFILES[ep.get('profile', 'fast')])
             new = audio.read(audio.gtts.clean(p)[0])
-        tb = t['beats'][i]; a0, a1 = int(tb['start'] * sr), int((tb['start'] + tb['vo']) * sr)
+        tb = t['beats'][i]; tb['text'] = b['text']   # keep the timeline in step with an edited script line
+        a0, a1 = int(tb['start'] * sr), int((tb['start'] + tb['vo']) * sr)
         d = len(new) / sr - tb['vo']
         x = np.concatenate([x[:a0], new, x[a1:]])
         tb['vo'] = round(len(new) / sr, 3); tb['dur'] = round(tb['dur'] + d, 3)
