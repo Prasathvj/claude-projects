@@ -1,9 +1,9 @@
 # fin02ta Short (Tamil version of fin02, ₹500 security thread): upload package for TechDecoded தமிழ்
 **Status:** rendered 10 Dec 2026, **waiting for the owner's review**. Not uploaded (the Tamil channel is not connected to vidIQ; upload in YouTube Studio).
 
-- **Video:** `release/fin02ta/fin02ta_short.mp4` (1080x1920, 30 fps)
+- **Video:** `release/fin02ta/fin02ta_short.mp4` (48.5 s, 1080x1920, 30 fps)
 - **Cover:** `release/fin02ta/fin02ta_cover.jpg` ("COPY முடியாது", white + yellow text, no Max)
-- **Build:** audio.py (engine eleven) → align_ta.py → check_vo_ta.py PASS → `THEME=charcoal GRID=plain python3 tools/hf_fin02_short.py fin02ta`
+- **Build:** audio.py (engine eleven) → align_ta.py → check_vo_ta.py PASS (lines 1-5 gemini-3.5-transcribe; lines 6-8 and the judge on the gemini-3.5-flash-lite fallback, quotas used up) → `THEME=charcoal GRID=plain python3 tools/hf_fin02_short.py fin02ta`
 - **Voice:** ElevenLabs, cloned "Orus" (NMm2NMKOrl143L6FTWMB), eleven_v4, language ta, one request per line, tempo 1.0 (owner, 10 Dec: "use elevenlab"). Spoken Tamil like + subscribe line + like/subscribe outro. No Max.
 - **Visuals:** the same stylised fake note as fin02 (marked "SPECIMEN", "NOT MONEY · ILLUSTRATION"). Line 5 shows a simplified ₹500-style note whose thread turns green to blue on tilt; it is not a reproduction of the real note's design. No copying instructions.
 
