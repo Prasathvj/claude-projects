@@ -1,5 +1,5 @@
 # plug01ta Short (Tamil version of plug01, Indian 3-pin plug): upload package for TechDecoded தமிழ்
-Video APPROVED by the owner (8 Dec). Title, description and on-screen Tamil headings written by Claude; video approved with them.
+**Status:** video APPROVED by the owner (8 Dec). **Not uploaded:** the Tamil channel is not connected to vidIQ, so upload in YouTube Studio (or connect it and ask Claude to schedule). Pick the cover frame `release/plug01ta/plug01ta_cover.jpg` in the YouTube app. Title, description and on-screen Tamil headings written by Claude; video approved with them.
 
 - Video: `release/plug01ta/plug01ta_short.mp4` (1080x1920, 30 fps)
 - Cover: `release/plug01ta/plug01ta_cover.jpg` ("வேணும்னே செஞ்சது", white + yellow text)
@@ -21,7 +21,9 @@ Plug, socket and iron cut-aways are illustrations. Narration is AI-generated (Go
 
 #electricity #தமிழ் #techtamil #shorts
 
-**Tags:** earth pin tamil, 3 pin plug tamil, electrical safety tamil, mcb tamil, how things work tamil, tamil tech, தமிழ் டெக், shorts
+**Tags:** earth pin tamil, earthing tamil, 3 pin plug tamil, why earth pin is longer, why earth pin is thicker, electric shock tamil, electrical safety tamil, mcb tamil, indian plug, how things work tamil, tamil tech, தமிழ் டெக், shorts
+
+SEO (vidIQ keyword research, 10 Dec): "earthing" ~123k searches/month with India the top market (34%); "why earth pin is thicker" / "why earth pin is bigger" / "why earth pin is longer in 3 pin plug" are small but exact matches for this video, so they are in the tags.
 
 **Pinned comment:** உங்க வீட்டுல எல்லா socket-லயும் earth connection இருக்கா? 👇
 
