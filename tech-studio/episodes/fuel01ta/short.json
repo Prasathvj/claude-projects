@@ -1,0 +1,37 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "id": "fuel01ta-short",
+ "beats": [
+  {
+   "text": "Click! உங்க tank full-ன்னு petrol pump-க்கு எப்படித் தெரியும்? இந்த nozzle-ல ஒரு wire கூட கிடையாது."
+  },
+  {
+   "text": "Nozzle நுனியில ஒரு சின்ன ஓட்டை இருக்கு. அதுல இருந்து ஒரு மெல்லிய tube, handle வரைக்கும் போகுது."
+  },
+  {
+   "text": "Petrol வேகமா ஓடும்போது, அந்த ஓட்டை வழியா காத்தை உறிஞ்சிக்கிட்டே இருக்கும்."
+  },
+  {
+   "text": "Tank நிரம்பி, petrol அந்த ஓட்டையை மூடினதும், காத்து நின்னுடும்."
+  },
+  {
+   "text": "அந்த இழுப்புல உள்ள இருக்கிற rubber diaphragm இழுக்கப்பட்டு, latch விடுபட்டு, petrol உடனே நிக்குது."
+  },
+  {
+   "text": "அதனால click-க்கு அப்புறமும் round figure-க்காக இன்னும் அடிக்கச் சொல்லாதீங்க. Extra petrol, car-ஓட vapour filter-ஐ கெடுக்கலாம்."
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க."
+  }
+ ]
+}
