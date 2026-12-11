@@ -13,39 +13,39 @@
  "id": "call01-short",
  "beats": [
   {
-   "text": "Your friend didn't pick up. Later he texts: sorry, my phone was dead. But you heard it ring. Was he lying?",
-   "dir": "playful hook, a little suspicious"
+   "text": "You say hey to a friend on the other side of the country, and they hear you almost instantly. In between, your voice goes on a wild trip.",
+   "dir": "gripping, energetic"
   },
   {
-   "text": "The answer is hidden in what happens in the seconds after you tap call.",
-   "dir": "curious"
+   "text": "Twist one: the network never uses your friend's phone number. It looks it up in a giant database and swaps it for a hidden ID stored in their SIM, called the IMSI.",
+   "dir": "surprising"
   },
   {
-   "text": "A phone number tells the network who to call, but not where that person is right now.",
+   "text": "That database also knows roughly where their phone is, because phones report in whenever they move to a new area. The network calls out for it there, and the phone answers.",
    "dir": "clear"
   },
   {
-   "text": "So every phone quietly checks in with nearby towers, even sitting in a pocket. Think of it as taking attendance.",
-   "dir": "revealing"
+   "text": "Twist two: every SIM holds a secret key that never leaves the card. The network sends it a random puzzle, and only the real SIM can solve it.",
+   "dir": "intrigued"
   },
   {
-   "text": "When you call, the network calls out for your friend's phone from every tower where it last checked in.",
+   "text": "Then your voice gets chopped into slices, one every twenty milliseconds. That's fifty slices a second, each squeezed into numbers.",
    "dir": "building"
   },
   {
-   "text": "If the phone is on, it answers. Only then does it ring, and only then do you hear that ringing tone.",
-   "dir": "payoff"
+   "text": "The slices only fly through the air to the nearest tower. After that, they mostly race as flashes of light inside fibre cables as thin as a hair.",
+   "dir": "wonder"
   },
   {
-   "text": "If the phone is off, nothing answers. No ring. You go straight to: the number you are calling is not reachable.",
-   "dir": "knowing, robotic tone on the quote"
+   "text": "Walking while you talk? Your call jumps from tower to tower. It's called a handover, and most of the time you never notice.",
+   "dir": "steady"
   },
   {
-   "text": "So usually, if you heard it ring, the phone was on. Sorry, buddy. Caught.",
-   "dir": "cheeky, satisfied"
+   "text": "On the other end, your friend's phone stitches the slices back together, and they hear: hey.",
+   "dir": "satisfying close"
   },
   {
-   "text": "Send this to that friend. Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "text": "Which part surprised you? Tell me below. Like and subscribe to TechDecoded with Max for more tech, decoded.",
    "dir": "warm, confident sign-off"
   }
  ]
