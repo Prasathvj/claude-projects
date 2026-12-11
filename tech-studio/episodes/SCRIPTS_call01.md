@@ -13,7 +13,7 @@ Story shape v4: the journey of one 'ஹலோ' from Chennai to a friend in Madur
 ## call01ta (Tamil) — v4, native Tamil, the journey of one "ஹலோ"
 **Title:** உங்க ஒரு "ஹலோ", friend காதுக்கு போய் சேர்றதுக்குள்ள என்ன எல்லாம் நடக்குது? #shorts
 **Cover text:** "ஒரு ஹலோ = 50 துண்டு!" (white + yellow)
-Estimated length: about 80 s.
+Estimated length: about 100 s as one video (EN about 77 s). Option: split into Part 1 (finding the friend: IMSI, location, SIM key) + Part 2 (the voice: 50 slices, fibre, handover), about 50 s each.
 
 | # | Tamil (spoken) | English meaning (helper only) |
 |---|---|---|
