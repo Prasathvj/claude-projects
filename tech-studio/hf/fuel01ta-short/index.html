@@ -1,0 +1,236 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Pop';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/catamaran-tamil-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Cat';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900;unicode-range:U+0000-0B7F,U+0C00-FFFF}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07080a}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 46%,#2a2f38 0%,#171a20 52%,#07080a 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.62) 100%);pointer-events:none}
+#stage{position:absolute;inset:0;transform-origin:540px 900px}
+svg{position:absolute;left:0;top:0}
+#head{position:absolute;left:50%;width:max-content;translate:-50% 0;white-space:nowrap;transform-origin:50% 50%;top:215px;text-align:center;font:900 80px 'Cat';color:#fff;letter-spacing:1px;line-height:1.15;text-shadow:0 0 14px rgba(0,0,0,.95),0 6px 24px rgba(0,0,0,.8)}
+#head b{color:#FBBF24}
+#cap{position:absolute;left:40px;right:40px;top:1500px;text-align:center;font:900 80px 'Cat';color:#fff;line-height:1.15;text-shadow:0 6px 18px rgba(0,0,0,.75)}
+#cap span{display:inline-block;padding:0 14px;border-radius:16px;margin:0 2px}
+#cap span.on{background:#F87736;color:#fff;text-shadow:none}
+#tag{position:absolute;left:56px;top:1760px;font:900 24px 'Pop';letter-spacing:3px;color:rgba(196,202,210,.45)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body><div id="bg"></div><div id="stage"><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="vig"></div><div id="head"></div><div id="cap"></div><div id="tag"></div><div id="flash"></div>
+<script>
+const CFG={"timeline": "fuel01ta-short", "cur": "₹", "meter": [487, 500], "dec": 0, "capFont": "'Cat'", "headFont": "'Cat'", "capWords": 2, "capChars": 99, "capSize": 80, "cover": ["WIRE", "இல்ல!"], "coverFont": "Cat", "clickWord": "டக்!", "tamilLogo": true, "cues": {"click": [0, 12], "wire": [1, 5], "sensor": [1, 8], "battery": [1, 10], "hole": [2, 10], "tube": [2, 15], "handle": [2, 17], "rushes": [3, 2], "straw": [3, 4], "air": [3, 10], "fills": [4, 1], "covers": [4, 9], "noair": [4, 11], "suction": [5, 1], "diaphragm": [5, 7], "latch": [5, 10], "click2": [5, 12], "tinyhole": [6, 1], "year": [6, 7], "patent": [6, 10], "round": [7, 6], "stop": [7, 11], "filter": [7, 14], "like": [8, 2], "chan": [8, 8], "sub": [8, 10]}, "texts": {"h1": ["WIRE ", "இல்ல?"], "h2": ["குட்டி ", "ஓட்டை"], "h3": ["காத்தை ", "உறிஞ்சுது"], "h4": ["Tank ", "நிரம்புது"], "h5": ["இழுப்பு → ", "டக்!"], "h6": ["1937-", "லயே!"], "h7": ["ஒரு ", "TIP"], "wire": "WIRE", "sensor": "SENSOR", "battery": "BATTERY", "hole": "குட்டி ஓட்டை", "tube": "AIR TUBE", "venturi": "VENTURI", "straw": "STRAW", "fuel": "PETROL", "airb": "காத்து BLOCK", "dia": "RUBBER தகடு", "latch": "LATCH", "valve": "VALVE", "onehole": "1 ஓட்டை + காத்து", "patent": "AUTOMATIC NOZZLE", "patentSub": "Patent application, 1937", "filter": "VAPOUR FILTER", "stop": "டக்-ல நிறுத்துங்க", "chan": "TechDecoded தமிழ்", "like": "LIKE", "subscribe": "SUBSCRIBE", "subscribed": "SUBSCRIBED", "illus": "ILLUSTRATION", "unit": "LITRES"}}, CUE={"click": 6.66, "wire": 10.67, "sensor": 11.922, "battery": 12.707, "hole": 18.028, "tube": 20.268, "handle": 21.14, "rushes": 23.528, "straw": 24.738, "air": 27.298, "fills": 28.832, "covers": 33.55, "noair": 34.073, "suction": 36.022, "diaphragm": 39.611, "latch": 42.166, "click2": 42.796, "tinyhole": 44.008, "year": 47.258, "patent": 49.808, "round": 57.103, "stop": 58.742, "filter": 59.423, "like": 62.578, "chan": 65.438, "sub": 66.128}, BS=[0.25, 8.152, 13.878, 22.518, 28.663, 35.686, 43.708, 51.983, 61.358], END=[7.902, 13.627, 22.268, 28.412, 35.436, 43.458, 51.733, 61.109, 67.151], CH=[{"t0": 0.21, "t1": 1.14, "w": [{"w": "Petrol", "s": 0.25, "e": 0.35}, {"w": "bunk-ல", "s": 0.42, "e": 1.05}]}, {"t0": 1.13, "t1": 1.46, "w": [{"w": "'full", "s": 1.17, "e": 1.22}, {"w": "tank'னு", "s": 1.17, "e": 1.39}]}, {"t0": 1.45, "t1": 2.63, "w": [{"w": "சொல்றீங்க.", "s": 1.49, "e": 2.23}]}, {"t0": 2.62, "t1": 3.99, "w": [{"w": "அண்ணா", "s": 2.66, "e": 3.237}, {"w": "nozzle-ஐ", "s": 3.237, "e": 3.95}]}, {"t0": 3.98, "t1": 5.18, "w": [{"w": "மாட்டிட்டு,", "s": 4.02, "e": 4.81}]}, {"t0": 5.17, "t1": 5.478, "w": [{"w": "phone", "s": 5.21, "e": 5.303}, {"w": "பாத்துட்டு", "s": 5.303, "e": 5.508}]}, {"t0": 5.468, "t1": 6.01, "w": [{"w": "இருக்காரு.", "s": 5.508, "e": 5.76}]}, {"t0": 6.0, "t1": 6.63, "w": [{"w": "திடீர்னு,", "s": 6.04, "e": 6.23}]}, {"t0": 6.62, "t1": 7.16, "w": [{"w": "டக்!", "s": 6.66, "e": 7.04}]}, {"t0": 7.15, "t1": 7.498, "w": [{"w": "Petrol", "s": 7.19, "e": 7.331}, {"w": "தானா", "s": 7.331, "e": 7.528}]}, {"t0": 7.488, "t1": 8.122, "w": [{"w": "நின்னுடுது.", "s": 7.528, "e": 7.88}]}, {"t0": 8.112, "t1": 9.482, "w": [{"w": "யாரு", "s": 8.152, "e": 8.429}, {"w": "நிறுத்தினது?", "s": 8.429, "e": 9.122}]}, {"t0": 9.472, "t1": 10.396, "w": [{"w": "அந்த", "s": 9.512, "e": 9.817}, {"w": "nozzle-க்குள்ள", "s": 9.817, "e": 10.426}]}, {"t0": 10.386, "t1": 10.884, "w": [{"w": "ஒரு", "s": 10.426, "e": 10.67}, {"w": "wire", "s": 10.67, "e": 10.914}]}, {"t0": 10.874, "t1": 11.892, "w": [{"w": "கூட", "s": 10.914, "e": 11.206}, {"w": "இல்ல.", "s": 11.206, "e": 11.572}]}, {"t0": 11.882, "t1": 12.677, "w": [{"w": "Sensor-உம்", "s": 11.922, "e": 12.344}, {"w": "இல்ல,", "s": 12.344, "e": 12.707}]}, {"t0": 12.667, "t1": 13.848, "w": [{"w": "battery-உம்", "s": 12.707, "e": 13.142}, {"w": "இல்ல.", "s": 13.212, "e": 13.612}]}, {"t0": 13.838, "t1": 14.128, "w": [{"w": "Trick", "s": 13.878, "e": 14.018}, {"w": "இங்க", "s": 14.158, "e": 14.208}]}, {"t0": 14.118, "t1": 15.238, "w": [{"w": "தான்", "s": 14.158, "e": 14.458}, {"w": "இருக்கு.", "s": 14.458, "e": 14.888}]}, {"t0": 15.228, "t1": 16.498, "w": [{"w": "Nozzle", "s": 15.268, "e": 15.594}, {"w": "நுனியில,", "s": 15.594, "e": 16.328}]}, {"t0": 16.488, "t1": 17.718, "w": [{"w": "கண்ணுக்கே", "s": 16.528, "e": 17.018}, {"w": "தெரியாத", "s": 17.098, "e": 17.628}]}, {"t0": 17.708, "t1": 17.998, "w": [{"w": "ஒரு", "s": 17.748, "e": 17.798}, {"w": "குட்டி", "s": 17.748, "e": 17.828}]}, {"t0": 17.988, "t1": 18.828, "w": [{"w": "ஓட்டை.", "s": 18.028, "e": 18.428}]}, {"t0": 18.818, "t1": 19.563, "w": [{"w": "அதுல", "s": 18.858, "e": 19.197}, {"w": "இருந்து", "s": 19.197, "e": 19.593}]}, {"t0": 19.553, "t1": 20.238, "w": [{"w": "ஒரு", "s": 19.593, "e": 19.819}, {"w": "மெல்லிய", "s": 19.819, "e": 20.168}]}, {"t0": 20.228, "t1": 20.758, "w": [{"w": "tube,", "s": 20.268, "e": 20.498}]}, {"t0": 20.748, "t1": 21.738, "w": [{"w": "நேரா", "s": 20.788, "e": 21.14}, {"w": "handle-க்குள்ள", "s": 21.14, "e": 21.768}]}, {"t0": 21.728, "t1": 22.488, "w": [{"w": "போகுது.", "s": 21.768, "e": 22.258}]}, {"t0": 22.478, "t1": 23.498, "w": [{"w": "Petrol", "s": 22.518, "e": 22.598}, {"w": "வேகமா", "s": 22.708, "e": 23.458}]}, {"t0": 23.488, "t1": 24.278, "w": [{"w": "பாயும்போது,", "s": 23.528, "e": 24.148}]}, {"t0": 24.268, "t1": 24.708, "w": [{"w": "நாம", "s": 24.308, "e": 24.648}, {"w": "straw-ல", "s": 24.738, "e": 24.788}]}, {"t0": 24.698, "t1": 26.248, "w": [{"w": "உறிஞ்சுற", "s": 24.738, "e": 25.373}, {"w": "மாதிரியே,", "s": 25.373, "e": 26.008}]}, {"t0": 26.238, "t1": 26.738, "w": [{"w": "அந்த", "s": 26.278, "e": 26.698}, {"w": "ஓட்டை", "s": 26.768, "e": 26.818}]}, {"t0": 26.728, "t1": 27.498, "w": [{"w": "வழியா", "s": 26.768, "e": 27.168}, {"w": "காத்தை", "s": 27.298, "e": 27.448}]}, {"t0": 27.488, "t1": 28.633, "w": [{"w": "இழுத்துக்கிட்டே", "s": 27.528, "e": 27.828}, {"w": "இருக்கும்.", "s": 27.898, "e": 28.398}]}, {"t0": 28.623, "t1": 29.395, "w": [{"w": "Tank", "s": 28.663, "e": 28.832}, {"w": "நிரம்ப", "s": 28.832, "e": 29.425}]}, {"t0": 29.385, "t1": 30.203, "w": [{"w": "நிரம்ப,", "s": 29.425, "e": 30.103}]}, {"t0": 30.193, "t1": 31.509, "w": [{"w": "petrol", "s": 30.233, "e": 30.827}, {"w": "மேல", "s": 30.827, "e": 31.539}]}, {"t0": 31.499, "t1": 33.423, "w": [{"w": "ஏறி", "s": 31.539, "e": 32.133}, {"w": "வந்து,", "s": 32.133, "e": 33.023}]}, {"t0": 33.413, "t1": 33.52, "w": [{"w": "அந்த", "s": 33.453, "e": 33.503}, {"w": "ஓட்டையை", "s": 33.489, "e": 33.55}]}, {"t0": 33.51, "t1": 33.723, "w": [{"w": "மூடிடும்.", "s": 33.55, "e": 33.613}]}, {"t0": 33.713, "t1": 34.343, "w": [{"w": "இப்போ", "s": 33.753, "e": 33.953}, {"w": "காத்து", "s": 34.073, "e": 34.283}]}, {"t0": 34.333, "t1": 35.04, "w": [{"w": "வர", "s": 34.373, "e": 34.67}, {"w": "வழியே", "s": 34.67, "e": 35.07}]}, {"t0": 35.03, "t1": 35.656, "w": [{"w": "இல்ல.", "s": 35.07, "e": 35.423}]}, {"t0": 35.646, "t1": 36.536, "w": [{"w": "உள்ள", "s": 35.686, "e": 36.022}, {"w": "இழுப்பு", "s": 36.022, "e": 36.496}]}, {"t0": 36.526, "t1": 37.396, "w": [{"w": "கூடுது.", "s": 36.566, "e": 37.016}]}, {"t0": 37.386, "t1": 39.106, "w": [{"w": "Handle-க்குள்ள", "s": 37.426, "e": 38.235}, {"w": "இருக்கிற", "s": 38.235, "e": 39.066}]}, {"t0": 39.096, "t1": 39.581, "w": [{"w": "ஒரு", "s": 39.136, "e": 39.186}, {"w": "rubber", "s": 39.136, "e": 39.611}]}, {"t0": 39.571, "t1": 40.472, "w": [{"w": "தகடு", "s": 39.611, "e": 40.097}, {"w": "உள்ள", "s": 40.097, "e": 40.502}]}, {"t0": 40.462, "t1": 42.136, "w": [{"w": "இழுக்கப்படுது.", "s": 40.502, "e": 41.716}]}, {"t0": 42.126, "t1": 42.766, "w": [{"w": "Latch", "s": 42.166, "e": 42.236}, {"w": "விடுது.", "s": 42.356, "e": 42.406}]}, {"t0": 42.756, "t1": 42.936, "w": [{"w": "டக்!", "s": 42.796, "e": 42.906}]}, {"t0": 42.926, "t1": 43.678, "w": [{"w": "Petrol", "s": 42.966, "e": 43.211}, {"w": "stop.", "s": 43.211, "e": 43.366}]}, {"t0": 43.668, "t1": 44.288, "w": [{"w": "ஒரு", "s": 43.708, "e": 43.908}, {"w": "குட்டி", "s": 44.008, "e": 44.118}]}, {"t0": 44.278, "t1": 45.148, "w": [{"w": "ஓட்டை,", "s": 44.318, "e": 44.738}]}, {"t0": 45.138, "t1": 46.328, "w": [{"w": "கொஞ்சம்", "s": 45.178, "e": 45.628}, {"w": "காத்து.", "s": 45.688, "e": 45.968}]}, {"t0": 46.318, "t1": 47.228, "w": [{"w": "அவ்வளவு", "s": 46.358, "e": 46.671}, {"w": "தான்.", "s": 46.671, "e": 46.838}]}, {"t0": 47.218, "t1": 48.828, "w": [{"w": "1937-லயே", "s": 47.258, "e": 48.588}, {"w": "இந்த", "s": 48.688, "e": 48.768}]}, {"t0": 48.818, "t1": 50.045, "w": [{"w": "idea-க்கு", "s": 48.858, "e": 49.718}, {"w": "patent", "s": 49.808, "e": 50.075}]}, {"t0": 50.035, "t1": 51.953, "w": [{"w": "apply", "s": 50.075, "e": 50.398}, {"w": "பண்ணிட்டாங்க.", "s": 50.478, "e": 51.718}]}, {"t0": 51.943, "t1": 52.943, "w": [{"w": "ஒரு", "s": 51.983, "e": 52.223}, {"w": "tip:", "s": 52.303, "e": 52.543}]}, {"t0": 52.933, "t1": 53.863, "w": [{"w": "டக்னு", "s": 52.973, "e": 53.063}, {"w": "நின்ன", "s": 53.213, "e": 53.823}]}, {"t0": 53.853, "t1": 54.423, "w": [{"w": "அப்புறம்,", "s": 53.893, "e": 54.183}]}, {"t0": 54.413, "t1": 57.073, "w": [{"w": "'அண்ணா,", "s": 54.453, "e": 56.673}]}, {"t0": 57.063, "t1": 57.543, "w": [{"w": "round-ஆ", "s": 57.103, "e": 57.237}, {"w": "ஐநூறு", "s": 57.237, "e": 57.513}]}, {"t0": 57.533, "t1": 58.483, "w": [{"w": "ஆக்கிடுங்க'ன்னு", "s": 57.573, "e": 57.853}, {"w": "சொல்லாதீங்க.", "s": 57.923, "e": 58.323}]}, {"t0": 58.473, "t1": 58.895, "w": [{"w": "அந்த", "s": 58.513, "e": 58.742}, {"w": "extra", "s": 58.742, "e": 58.925}]}, {"t0": 58.885, "t1": 59.393, "w": [{"w": "petrol,", "s": 58.925, "e": 59.333}]}, {"t0": 59.383, "t1": 59.393, "w": [{"w": "car-ஓட", "s": 59.423, "e": 59.473}, {"w": "vapour", "s": 59.423, "e": 59.473}]}, {"t0": 59.383, "t1": 60.473, "w": [{"w": "filter-க்குள்ள", "s": 59.423, "e": 60.068}, {"w": "போயி", "s": 60.068, "e": 60.423}]}, {"t0": 60.463, "t1": 61.328, "w": [{"w": "அதைக்", "s": 60.503, "e": 60.553}, {"w": "கெடுக்கலாம்.", "s": 60.503, "e": 61.093}]}, {"t0": 61.318, "t1": 62.548, "w": [{"w": "வீடியோ", "s": 61.358, "e": 61.786}, {"w": "பிடிச்சிருந்தா", "s": 61.786, "e": 62.388}]}, {"t0": 62.538, "t1": 63.628, "w": [{"w": "like", "s": 62.578, "e": 62.838}, {"w": "பண்ணுங்க.", "s": 62.938, "e": 63.238}]}, {"t0": 63.618, "t1": 64.248, "w": [{"w": "இது", "s": 63.658, "e": 63.873}, {"w": "மாதிரி", "s": 63.873, "e": 64.178}]}, {"t0": 64.238, "t1": 65.408, "w": [{"w": "டெக்", "s": 64.278, "e": 64.348}, {"w": "கதைகளுக்கு,", "s": 64.488, "e": 65.088}]}, {"t0": 65.398, "t1": 66.098, "w": [{"w": "TechDecoded", "s": 65.438, "e": 66.068}, {"w": "தமிழ்", "s": 66.128, "e": 66.178}]}, {"t0": 66.088, "t1": 68.118, "w": [{"w": "சப்ஸ்க்ரைப்", "s": 66.128, "e": 66.627}, {"w": "பண்ணுங்க.", "s": 66.627, "e": 67.118}]}], IC={"plug-fill": "<path fill=\"currentColor\" d=\"M237.66 77.66L203.31 112l26.35 26.34a8 8 0 0 1-11.32 11.32l-6.34-6.35l-53 53a40 40 0 0 1-56.57 0l-15.68-15.74l-49.09 49.09a8 8 0 0 1-11.32-11.32l49.09-49.09l-15.71-15.71a40 40 0 0 1 0-56.57l53-53l-6.35-6.34a8 8 0 0 1 11.32-11.32L144 52.69l34.34-34.35a8 8 0 1 1 11.32 11.32L155.31 64L192 100.69l34.34-34.35a8 8 0 0 1 11.32 11.32\"/>", "cpu-fill": "<path fill=\"currentColor\" d=\"M104 104h48v48h-48Zm136 48a8 8 0 0 1-8 8h-16v40a16 16 0 0 1-16 16h-40v16a8 8 0 0 1-16 0v-16h-32v16a8 8 0 0 1-16 0v-16H56a16 16 0 0 1-16-16v-40H24a8 8 0 0 1 0-16h16v-32H24a8 8 0 0 1 0-16h16V56a16 16 0 0 1 16-16h40V24a8 8 0 0 1 16 0v16h32V24a8 8 0 0 1 16 0v16h40a16 16 0 0 1 16 16v40h16a8 8 0 0 1 0 16h-16v32h16a8 8 0 0 1 8 8m-72-56a8 8 0 0 0-8-8H96a8 8 0 0 0-8 8v64a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8Z\"/>", "battery-full-fill": "<path fill=\"currentColor\" d=\"M200 56H32A24 24 0 0 0 8 80v96a24 24 0 0 0 24 24h168a24 24 0 0 0 24-24V80a24 24 0 0 0-24-24m8 120a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8V80a8 8 0 0 1 8-8h168a8 8 0 0 1 8 8Zm-16-80v64a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8V96a8 8 0 0 1 8-8h136a8 8 0 0 1 8 8m64 0v64a8 8 0 0 1-16 0V96a8 8 0 0 1 16 0\"/>", "thumbs-up-fill": "<path fill=\"currentColor\" d=\"M234 80.12A24 24 0 0 0 216 72h-56V56a40 40 0 0 0-40-40a8 8 0 0 0-7.16 4.42L75.06 96H32a16 16 0 0 0-16 16v88a16 16 0 0 0 16 16h172a24 24 0 0 0 23.82-21l12-96A24 24 0 0 0 234 80.12M32 112h40v88H32Z\"/>", "bell-fill": "<path fill=\"currentColor\" d=\"M221.8 175.94c-5.55-9.56-13.8-36.61-13.8-71.94a80 80 0 1 0-160 0c0 35.34-8.26 62.38-13.81 71.94A16 16 0 0 0 48 200h40.81a40 40 0 0 0 78.38 0H208a16 16 0 0 0 13.8-24.06M128 216a24 24 0 0 1-22.62-16h45.24A24 24 0 0 1 128 216\"/>", "cursor-fill": "<path fill=\"currentColor\" d=\"m220.49 207.8l-12.69 12.69a12 12 0 0 1-17 0l-56.57-56.57L115 214.08l-.13.33a15.84 15.84 0 0 1-14.61 9.59h-.78a15.82 15.82 0 0 1-14.41-11L32.8 52.92A15.95 15.95 0 0 1 52.92 32.8L213 85.07a16 16 0 0 1 1.41 29.8l-.33.13l-50.16 19.27l56.57 56.56a12 12 0 0 1 0 16.97\"/>", "check-bold": "<path fill=\"currentColor\" d=\"m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z\"/>", "x-bold": "<path fill=\"currentColor\" d=\"M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z\"/>", "device-mobile-fill": "<path fill=\"currentColor\" d=\"M176 16H80a24 24 0 0 0-24 24v176a24 24 0 0 0 24 24h96a24 24 0 0 0 24-24V40a24 24 0 0 0-24-24M80 32h96a8 8 0 0 1 8 8v8H72v-8a8 8 0 0 1 8-8m96 192H80a8 8 0 0 1-8-8v-8h112v8a8 8 0 0 1-8 8\"/>"}, DUR=68.35, TX=CFG.texts;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u;
+const eo=u=>1-Math.pow(1-cl(u),3), eio=u=>{u=cl(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+const back=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const P=(t,t0,d=.3)=>cl((t-t0)/d);
+function KF(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0])return lerp(k[i-1][1],k[i][1],eio((t-k[i-1][0])/Math.max(.001,k[i][0]-k[i-1][0])));return k[k.length-1][1]}
+const icon=(n,x,y,sz,fill,extra='')=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/256})" fill="${fill}" ${extra}>${IC[n].replace(/currentColor/g,fill)}</g>`;
+const GRN='#22C55E', ORG='#F87736', RED='#EF4444', YEL='#FBBF24', CYA='#5EEAD4', MUT='#9AA3AF', CARD='#23262C', EDGE='#33373F', FUEL='#F59E0B';
+const MC=document.createElement('canvas').getContext('2d');
+const chip=(x,y,t,bg,fg,sz=40,a=1,sc=1)=>{MC.font=`900 ${sz}px Cat`;const w=MC.measureText(t).width+48;return `<g transform="translate(${x},${y}) scale(${sc})" opacity="${a}"><rect x="${-w/2}" y="${-sz*.8}" width="${w}" height="${sz*1.6}" rx="${sz*.4}" fill="${bg}"/><text x="0" y="${sz*.36}" text-anchor="middle" font-family="Cat" font-weight="900" font-size="${sz}" fill="${fg}">${t}</text></g>`};
+const txt=(x,y,t,sz,fill,a=1,anchor='middle',fam='Cat')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${fam}" font-weight="900" font-size="${sz}" fill="${fill}" opacity="${a}">${t}</text>`;
+function burst(x,y,r,a,word,col=YEL){if(a<=0)return '';let pts='';for(let k=0;k<24;k++){const an=k*Math.PI/12,rr=k%2?r*.62:r;pts+=`${x+Math.cos(an)*rr},${y+Math.sin(an)*rr} `}
+  MC.font=`900 ${r*.42}px Cat`;const fs=Math.min(r*.42,r*1.05/Math.max(1,MC.measureText(word).width/(r*.42)));
+  return `<g opacity="${a}"><polygon points="${pts}" fill="${col}" stroke="#07080a" stroke-width="8"/>${txt(x,y+fs*.36,word,fs,'#111')}</g>`}
+const DEFS=`<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EAEE"/><stop offset=".5" stop-color="#A3AAB3"/><stop offset="1" stop-color="#6B727C"/></linearGradient>
+<linearGradient id="grip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3F48"/><stop offset="1" stop-color="#15171B"/></linearGradient>
+<linearGradient id="car" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B7BA6"/><stop offset="1" stop-color="#2C3E5C"/></linearGradient>
+<linearGradient id="fuelg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBBF24"/><stop offset="1" stop-color="#B45309"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(200,220,255,.25)"/><stop offset=".5" stop-color="rgba(255,255,255,.08)"/><stop offset="1" stop-color="rgba(200,220,255,.25)"/></linearGradient>
+<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3E7CF"/><stop offset="1" stop-color="#E0CDA6"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+<filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#000" flood-opacity=".55"/></filter>
+<filter id="sepia"><feColorMatrix type="matrix" values=".39 .77 .19 0 0 .35 .69 .17 0 0 .27 .53 .13 0 0 0 0 0 1 0"/></filter>
+</defs>`;
+
+// ---------------------------------------------------------------- the nozzle (local coords; spout tip at 420,60)
+const TIP=[420,60], HOLE=[388,50], CHAMBER=[-110,-36];
+const TUBE='M388 50 L120 -8 L-40 -36 L-76 -36';
+function nozzle(o){ // o: cut 0..1, holeGlow, tubeP (0..1 traced), flow 0..1, bubbles 0..1, t, dia 0..1, latch 0..1, valve 0..1 (1=closed), trig 0..1 (1=pressed), xray 0..1 (x of scan line in local)
+  const t=o.t||0; let s='';
+  s+=`<path d="M-340 0 C-470 0 -540 -110 -640 -330" stroke="#111317" stroke-width="46" fill="none" stroke-linecap="round"/><path d="M-340 0 C-470 0 -540 -110 -640 -330" stroke="#2A2E35" stroke-width="18" fill="none" opacity=".7"/>`;
+  // trigger lever (pressed = up against the handle)
+  const tr=o.trig??1; s+=`<g transform="rotate(${lerp(14,0,tr)} -250 62)"><path d="M-250 62 Q-120 ${lerp(150,108,tr)} 10 ${lerp(118,82,tr)}" stroke="url(#metal)" stroke-width="18" fill="none" stroke-linecap="round"/></g>`;
+  s+=`<path d="M-280 62 Q-120 170 60 64" stroke="#6B727C" stroke-width="8" fill="none"/>`; // guard
+  // spout
+  s+=`<path d="M70 -16 L410 40 Q428 44 428 60 Q426 76 408 74 L70 18 Z" fill="url(#metal)" stroke="#545B65" stroke-width="3"/>`;
+  s+=`<rect x="404" y="40" width="26" height="36" rx="8" fill="#545B65"/>`;
+  // body + grip
+  s+=`<path d="M-30 -74 L60 -74 Q96 -74 96 -36 L96 36 Q96 74 60 74 L-30 74 Z" fill="url(#metal)" stroke="#545B65" stroke-width="3"/>`;
+  s+=`<path d="M-320 -64 L-30 -64 L-30 64 L-320 64 Q-350 64 -350 34 L-350 -34 Q-350 -64 -320 -64 Z" fill="url(#grip)" stroke="#4B525C" stroke-width="3"/>`;
+  for(let k=0;k<6;k++)s+=`<rect x="${-300+k*44}" y="-56" width="10" height="112" rx="5" fill="rgba(255,255,255,.06)"/>`;
+  const cut=o.cut||0;
+  if(cut>0){ s+=`<g opacity="${cut}">`;
+    s+=`<path d="M-300 -50 L-30 -50 L-30 50 L-300 50 Z M-30 -60 L84 -60 L84 60 L-30 60 Z" fill="#101215" stroke="${EDGE}" stroke-width="3" stroke-dasharray="10 8"/>`;
+    s+=`<path d="M86 -6 L404 46 L404 62 L86 10 Z" fill="#101215"/>`;
+    // fuel channel: valve (30,0) -> venturi throat (70,0) -> spout -> tip
+    const fl=o.flow||0; const vy=lerp(0,1,o.valve||0);
+    s+=`<path d="M-290 0 L20 0" stroke="#22262C" stroke-width="40"/><path d="M20 -18 Q60 -4 90 -4 L404 50 M20 18 Q60 4 90 4 L404 58" stroke="#5F6873" stroke-width="5" fill="none"/>`;
+    if(fl>0){ s+=`<path d="M-290 0 L20 0 Q60 0 90 0 L404 54" stroke="url(#fuelg)" stroke-width="${lerp(30,10,0)}" fill="none" opacity="${fl}"/>`;
+      s+=`<path d="M-290 0 L20 0 Q60 0 90 0 L404 54" stroke="#FFF3C4" stroke-width="5" fill="none" stroke-dasharray="16 34" stroke-dashoffset="${-t*420}" opacity="${fl*.9}"/>`;}
+    // valve plate
+    s+=`<rect x="10" y="${-24+vy*0}" width="16" height="${lerp(14,48,vy)}" rx="4" fill="${vy>.5?RED:'#C4CAD2'}" transform="translate(0,${lerp(-30,-24,vy)})"/>`;
+    // air tube
+    s+=`<path d="${TUBE}" stroke="#7D8794" stroke-width="7" fill="none"/>`;
+    const tp=o.tubeP??0; if(tp>0){const L=560; s+=`<path d="${TUBE}" stroke="${CYA}" stroke-width="9" fill="none" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-tp)}"/><path d="${TUBE}" stroke="${CYA}" stroke-width="20" fill="none" opacity=".45" filter="url(#glow2)" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-tp)}"/>`}
+    // bubbles travelling from the hole up the tube
+    const bb=o.bubbles||0; if(bb>0){const pts=[[388,50],[120,-8],[-40,-36],[-76,-36]];
+      for(let k=0;k<7;k++){let u=((t*.9)+k/7)%1;const seg=u*3,i=Math.min(2,Math.floor(seg)),f=seg-i,x=lerp(pts[i][0],pts[i+1][0],f),y=lerp(pts[i][1],pts[i+1][1],f);
+        s+=`<circle cx="${x}" cy="${y}" r="${7}" fill="#E0F2FE" opacity="${bb*(.4+.6*Math.sin(u*Math.PI))}"/>`}}
+    // diaphragm chamber + diaphragm + latch
+    const [cx,cy]=CHAMBER, d=o.dia||0;
+    s+=`<circle cx="${cx}" cy="${cy}" r="30" fill="#1A1D22" stroke="#5F6873" stroke-width="4"/>`;
+    s+=`<path d="M${cx-28} ${cy} Q${cx} ${cy+lerp(-4,30,d)} ${cx+28} ${cy}" stroke="${d>.1?ORG:'#C4CAD2'}" stroke-width="7" fill="none"/>`;
+    const la=o.latch||0; s+=`<rect x="${cx-60}" y="${10+la*22}" width="70" height="16" rx="6" fill="${la>.5?RED:YEL}"/><line x1="${cx}" y1="${cy+lerp(0,26,d)}" x2="${cx-20}" y2="${10+la*22}" stroke="#C4CAD2" stroke-width="5"/>`;
+    s+='</g>';}
+  // sensing hole (always drawn on the spout)
+  const hg=o.holeGlow||0; s+=`<circle cx="${HOLE[0]}" cy="${HOLE[1]+14}" r="5" fill="#0A0B0D"/>`;
+  if(hg>0)s+=`<circle cx="${HOLE[0]}" cy="${HOLE[1]+14}" r="${16+6*Math.sin(t*10)}" fill="none" stroke="${YEL}" stroke-width="5" opacity="${hg}"/><circle cx="${HOLE[0]}" cy="${HOLE[1]+14}" r="24" fill="${YEL}" opacity="${hg*.35}" filter="url(#glow2)"/>`;
+  return s}
+// place the nozzle so its spout tip sits at (x,y)
+const placeTip=(x,y,s,a,inner)=>`<g transform="translate(${x},${y}) rotate(${a}) scale(${s}) translate(${-TIP[0]},${-TIP[1]})">${inner}</g>`;
+const placeAt=(x,y,s,lx,ly,inner)=>`<g transform="translate(${x},${y}) scale(${s}) translate(${-lx},${-ly})">${inner}</g>`;
+
+function car(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})" filter="url(#sh)">
+ <path d="M-360 50 L-350 -30 Q-340 -70 -260 -80 L-160 -160 Q-130 -185 -40 -185 L130 -185 Q190 -180 240 -100 L330 -80 Q370 -70 370 -10 L370 50 Z" fill="url(#car)" stroke="#1E2A3E" stroke-width="4"/>
+ <path d="M-140 -150 L-60 -150 L-60 -96 L-210 -96 Z M-40 -150 L120 -150 Q160 -146 196 -96 L-40 -96 Z" fill="#9EC5E8" opacity=".75"/>
+ <rect x="-330" y="-46" width="44" height="34" rx="6" fill="#1E2A3E"/>
+ ${[-210,220].map(wx=>`<circle cx="${wx}" cy="50" r="62" fill="#15171B"/><circle cx="${wx}" cy="50" r="30" fill="#9AA3AF"/>`).join('')}</g>`}
+function pump(x,y,s,val,t){return `<g transform="translate(${x},${y}) scale(${s})" filter="url(#sh)">
+ <rect x="-110" y="-300" width="220" height="560" rx="22" fill="#E9ECEF" stroke="#9AA3AF" stroke-width="4"/>
+ <rect x="-110" y="-300" width="220" height="70" rx="22" fill="${ORG}"/>
+ <rect x="-86" y="-200" width="172" height="150" rx="12" fill="#0B0D10"/>
+ ${txt(0,-140,val,46,'#7CFFB2',1,'middle','Pop')}${txt(0,-80,TX.unit,20,'#4ADE80',.8,'middle','Pop')}
+ <rect x="-80" y="0" width="160" height="40" rx="8" fill="#C9CED6"/><rect x="-60" y="80" width="120" height="120" rx="14" fill="#D5DAE0"/></g>`}
+const money=v=>CFG.cur+(CFG.dec?v.toFixed(2):Math.round(v));
+
+// ---------------------------------------------------------------- scenes
+const T=CUE;
+function s0(t){ // the pump clicks off by itself while you scroll your phone
+  const k=t>=T.click; const val=KF(t,[[0,CFG.meter[0]*.82],[T.click,CFG.meter[0]]]);
+  let o=pump(170,860,1,money(val),t)+car(700,980,1.0);
+  o+=`<path d="M230 720 C 300 720 300 760 330 800" stroke="#111317" stroke-width="30" fill="none"/>`;
+  const sh=k&&t<T.click+.35?Math.sin(t*90)*6:0;
+  o+=`<g transform="translate(${sh},0)">`+placeTip(370,960,.62,24,nozzle({t,trig:k?1-P(t,T.click,.12):1}))+'</g>';
+  // fuel stream into the filler while pumping
+  if(!k)o+=`<circle cx="372" cy="962" r="${8+3*Math.sin(t*20)}" fill="${FUEL}" opacity=".8" filter="url(#glow2)"/>`;
+  // phone in hand, feed scrolling
+  const ph=`<g transform="translate(820,1260) rotate(8)"><rect x="-85" y="-150" width="170" height="300" rx="26" fill="#111" stroke="#3A3F48" stroke-width="5"/>
+   <g clip-path="inset(0)">${Array.from({length:7},(_,i)=>{const y=-130+((i*80-(k?(T.click*120):t*120))%560+560)%560-100;return y>-140&&y<130?`<rect x="-70" y="${y}" width="140" height="62" rx="10" fill="${['#3B82F6','#F87736','#22C55E','#A855F7'][i%4]}" opacity=".75"/>`:''}).join('')}</g></g>`;
+  o+=ph;
+  o+=burst(470,690,150*back(P(t,T.click,.25)),k?1-P(t,T.click+1.4,.4):0,CFG.clickWord);
+  if(k&&t<T.click+.12)document.getElementById('flash').style.opacity=.35;
+  return {svg:o}}
+function s1(t){ // no wire, no sensor, no battery: x-ray scan
+  const x=KF(t,[[BS[1],-60],[BS[1]+1.1,1060]]);
+  let o=placeTip(1010,880,1.25,6,nozzle({t,cut:cl((x-40)/800)}));
+  o+=`<rect x="${x-6}" y="420" width="12" height="760" fill="${CYA}" opacity=".85"/><rect x="${x-40}" y="420" width="80" height="760" fill="${CYA}" opacity=".18" filter="url(#glow)"/>`;
+  [['plug-fill',TX.wire,T.wire,250],['cpu-fill',TX.sensor,T.sensor,540],['battery-full-fill',TX.battery,T.battery,830]].forEach(([ic,lab,c,cx])=>{
+    const a=P(t,c-.1,.25),st=P(t,c+.25,.2);if(a<=0)return;
+    o+=`<g transform="translate(${cx},1230) scale(${back(a)})"><circle r="90" fill="${CARD}" stroke="${EDGE}" stroke-width="4"/>${icon(ic,0,-8,96,'#C4CAD2')}${txt(0,70,lab,28,'#C4CAD2')}
+      <line x1="-80" y1="80" x2="${lerp(-80,80,st)}" y2="${lerp(80,-80,st)}" stroke="${RED}" stroke-width="16" stroke-linecap="round"/></g>`});
+  return {svg:o,head:TX.h1,hp:P(t,BS[1]+.02,.25)}}
+function s2(t){ // the tiny hole and the air tube (magnifier)
+  const tp=cl((t-T.tube+.2)/Math.max(.4,T.handle-T.tube+.2));
+  const nz=nozzle({t,cut:1,holeGlow:P(t,T.hole-.1,.3),tubeP:tp});
+  let o=placeTip(940,980,1.05,6,nz);
+  const m=P(t,T.hole-.3,.35);
+  if(m>0){const cx=720,cy=560,r=190*back(m);
+    o+=`<line x1="${cx+120}" y1="${cy+140}" x2="915" y2="968" stroke="${YEL}" stroke-width="5" opacity="${m}"/>`;
+    o+=`<clipPath id="mag"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><circle cx="${cx}" cy="${cy}" r="${r+10}" fill="#0B0D10" stroke="${YEL}" stroke-width="10"/>`;
+    o+=`<g clip-path="url(#mag)">${placeAt(cx,cy,3.2,HOLE[0],HOLE[1]+10,nz)}</g>`;
+    o+=chip(cx,cy+r+60,TX.hole,YEL,'#1E293B',42,m,back(m))}
+  o+=chip(330,700,TX.tube,'#0F766E','#fff',40,P(t,T.tube,.25),back(P(t,T.tube,.3)));
+  return {svg:o,head:TX.h2,hp:P(t,BS[2]+.02,.25)}}
+function s3(t){ // fuel rushes, pulls air in, like a straw
+  const sp=P(t,T.straw-.2,.35);
+  let o=placeTip(960,lerp(940,1150,eo(sp)),lerp(1.05,.95,eo(sp)),6,nozzle({t,cut:1,flow:P(t,BS[3],.3),bubbles:P(t,T.air-.2,.3),tubeP:1,holeGlow:.6}));
+  o+=chip(300,lerp(1180,1340,eo(sp)),TX.fuel,FUEL,'#1E293B',38,P(t,T.rushes,.25));
+  o+=chip(760,lerp(820,1030,eo(sp)),TX.venturi,'#334155','#fff',34,P(t,T.rushes+.4,.25));
+  if(sp>0){ // straw panel
+    o+=`<g opacity="${sp}" transform="translate(540,${lerp(420,560,eo(sp))})">
+      <path d="M-120 -120 L-100 170 Q-98 190 -78 190 L78 190 Q98 190 100 170 L120 -120 Z" fill="url(#glass)" stroke="#C4CAD2" stroke-width="5"/>
+      <path d="M-112 -10 L-104 170 Q-102 184 -84 184 L84 184 Q102 184 104 170 L112 -10 Z" fill="#F97316" opacity=".8"/>
+      <path d="M40 160 L110 -250" stroke="#F1F5F9" stroke-width="24" stroke-linecap="round"/><path d="M40 160 L110 -250" stroke="#F97316" stroke-width="12" stroke-dasharray="20 22" stroke-dashoffset="${t*200}"/>
+      ${chip(-250,-160,TX.straw,'#334155','#fff',36,1)}</g>`;
+    o+=`<line x1="80" y1="${lerp(720,880,eo(sp))}" x2="1000" y2="${lerp(720,880,eo(sp))}" stroke="${EDGE}" stroke-width="4" stroke-dasharray="12 10" opacity="${sp}"/>`}
+  return {svg:o,head:TX.h3,hp:P(t,BS[3]+.02,.25)}}
+function s4(t){ // the tank fills and covers the hole
+  const lvl=KF(t,[[BS[4],1230],[T.covers,905],[END[4],890]]), covered=t>=T.covers;
+  let o=`<rect x="150" y="620" width="780" height="640" rx="40" fill="#14171C" stroke="#4B525C" stroke-width="6"/>`;
+  let wave='M150 '+lvl;for(let x=150;x<=930;x+=20)wave+=` L${x} ${lvl+Math.sin(x/40+t*6)*6}`;wave+=' L930 1260 L150 1260 Z';
+  o+=`<clipPath id="tank"><rect x="150" y="620" width="780" height="640" rx="40"/></clipPath><g clip-path="url(#tank)"><path d="${wave}" fill="url(#fuelg)" opacity=".9"/></g>`;
+  o+=`<path d="M330 650 L170 505" stroke="#2B2F36" stroke-width="96" stroke-linecap="round"/><path d="M330 650 L170 505" stroke="#14171C" stroke-width="72"/><rect x="250" y="612" width="130" height="16" fill="#14171C"/>`;
+  o+=placeTip(560,860,.9,32,nozzle({t,cut:1,flow:1,bubbles:covered?0:1,tubeP:1,holeGlow:covered?0:.7}));
+  o+=chip(540,1330,TX.airb,RED,'#fff',50,P(t,T.noair-.1,.2),back(P(t,T.noair-.1,.3)));
+  return {svg:o,head:TX.h4,hp:P(t,BS[4]+.02,.25)}}
+function s5(t){ // inside the handle: suction, diaphragm, latch, click
+  const d=P(t,T.diaphragm-.1,.5),la=P(t,T.latch-.05,.25),v=P(t,T.click2-.05,.12);
+  let o=placeAt(560,840,2.3,CHAMBER[0]+40,CHAMBER[1]+20,nozzle({t,cut:1,flow:1-v,tubeP:1,dia:d,latch:la,valve:v,trig:1-v}));
+  // suction gauge
+  const g=cl(P(t,T.suction-.2,1.2)*.9+d*.1); o+=`<g transform="translate(870,470)"><circle r="92" fill="${CARD}" stroke="${EDGE}" stroke-width="5"/><path d="M-66 30 A72 72 0 1 1 66 30" stroke="#4B525C" stroke-width="12" fill="none"/>
+    <path d="M42 50 A72 72 0 0 0 66 30" stroke="${RED}" stroke-width="12" fill="none"/><line x1="0" y1="0" x2="${Math.cos(Math.PI*(.85+1.3*g))*66}" y2="${Math.sin(Math.PI*(.85+1.3*g))*66}" stroke="${YEL}" stroke-width="8" stroke-linecap="round"/><circle r="10" fill="${YEL}"/></g>`;
+  o+=chip(330,470,TX.dia,ORG,'#fff',38,P(t,T.diaphragm,.25),back(P(t,T.diaphragm,.3)));
+  o+=chip(260,1180,TX.latch,YEL,'#1E293B',38,P(t,T.latch,.25),back(P(t,T.latch,.3)));
+  o+=burst(780,1160,140*back(P(t,T.click2,.25)),t>=T.click2?1-P(t,T.click2+1.2,.4):0,CFG.clickWord);
+  if(t>=T.click2&&t<T.click2+.1)document.getElementById('flash').style.opacity=.3;
+  return {svg:o,head:TX.h5,hp:P(t,BS[5]+.02,.25)}}
+function s6(t){ // one hole + air ... patent filed in 1937
+  const pc=Math.min(T.patent,T.year)-.3, p=P(t,pc,.5);
+  let o=placeTip(lerp(940,900,eo(p)),lerp(860,620,eo(p)),lerp(1.05,.7,eo(p)),6,nozzle({t,cut:0,holeGlow:1}));
+  o+=chip(540,lerp(1200,850,eo(p)),TX.onehole,YEL,'#1E293B',44,P(t,T.tinyhole-.1,.25)*(1-p*.0),back(P(t,T.tinyhole-.1,.3)));
+  if(p>0){o+=`<g transform="translate(540,${lerp(1900,1060,eo(p))}) rotate(-4)" filter="url(#sh)"><rect x="-300" y="-300" width="600" height="560" fill="url(#paper)"/>
+    ${txt(0,-240,'UNITED STATES PATENT',26,'#5B4636',1,'middle','Pop')}${txt(0,-200,TX.patent,34,'#3B2A1E',1,'middle','Pop')}
+    <g filter="url(#sepia)" opacity=".85">${placeTip(230,-20,.5,6,nozzle({t:0,cut:1,tubeP:1}))}</g>
+    ${txt(0,200,TX.patentSub,26,'#5B4636',1,'middle','Pop')}${txt(250,240,TX.illus,16,'#8A7560',1,'end','Pop')}</g>`;
+    const s=P(t,T.year,.2); if(s>0)o+=`<g transform="translate(790,1180) rotate(-14) scale(${lerp(1.6,1,eo(s))})" opacity="${s}"><circle r="105" fill="none" stroke="${RED}" stroke-width="12"/>${txt(0,22,'1937',66,RED,1,'middle','Pop')}</g>`}
+  return {svg:o,head:TX.h6,hp:P(t,BS[6]+.02,.25)}}
+function s7(t){ // the round-figure / top-off habit floods the vapor filter
+  const r=P(t,T.round-.1,1.0), val=lerp(CFG.meter[0],CFG.meter[1],eo(r));
+  let o=`<g transform="translate(540,560)"><rect x="-300" y="-140" width="600" height="250" rx="26" fill="#0B0D10" stroke="#4B525C" stroke-width="6"/>${txt(0,30,money(val),130,r>=1?RED:'#7CFFB2',1,'middle','Pop')}${txt(0,90,TX.illus,18,MUT,.8,'middle','Pop')}</g>`;
+  // car tank -> pipe -> charcoal canister
+  const f=P(t,T.stop,1.0), red=P(t,T.filter-.1,.3);
+  o+=`<rect x="140" y="900" width="360" height="300" rx="34" fill="#14171C" stroke="#4B525C" stroke-width="6"/><rect x="146" y="${lerp(980,912,f)}" width="348" height="${lerp(214,282,f)}" rx="28" fill="url(#fuelg)" opacity=".9"/>`;
+  o+=`<path d="M440 905 L440 820 L780 820 L780 930" stroke="#4B525C" stroke-width="30" fill="none"/>`;
+  if(f>0){const L=560;o+=`<path d="M440 905 L440 820 L780 820 L780 930" stroke="${FUEL}" stroke-width="16" fill="none" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-f)}"/>`}
+  o+=`<g transform="translate(780,1060)"><rect x="-130" y="-130" width="260" height="260" rx="40" fill="${red>0?`rgba(239,68,68,${.25+.5*red})`:'#2B2F36'}" stroke="${red>0?RED:'#5F6873'}" stroke-width="6"/>`;
+  for(let k=0;k<16;k++)o+=`<circle cx="${-75+(k%4)*50}" cy="${-75+Math.floor(k/4)*50}" r="12" fill="#0A0B0D"/>`;
+  o+=`</g>`+chip(780,1250,TX.filter,red>0?RED:'#334155','#fff',36,P(t,T.stop,.3));
+  o+=chip(540,1360,TX.stop,GRN,'#06260F',48,P(t,T.filter+.4,.25),back(P(t,T.filter+.4,.3)));
+  if(r>=1)o+=icon('x-bold',540,560,260,RED,`opacity="${.85*P(t,T.round+.9,.2)}"`);
+  return {svg:o,head:TX.h7,hp:P(t,BS[7]+.02,.25)}}
+function s8(t){ // like + subscribe outro
+  let o='';const t0=BS[8];
+  if(CFG.tamilLogo){o+=`<g transform="translate(540,560) scale(${back(P(t,t0,.4))})"><rect x="-160" y="-110" width="320" height="220" rx="40" fill="#121417" stroke="${EDGE}" stroke-width="5"/>${txt(-50,45,'&lt;/',120,YEL,1,'middle','Pop')}${txt(70,50,'த',130,'#fff')}${txt(140,45,'&gt;',120,YEL,1,'middle','Pop')}</g>`}
+  o+=txt(540,CFG.tamilLogo?780:640,TX.chan,64,'#fff',P(t,T.chan-.3,.3));
+  const lk=P(t,T.like-.1,.3), lkOn=t>T.like+.25;
+  o+=`<g transform="translate(540,960) scale(${back(lk)*(lkOn&&t<T.like+.4?1.1:1)})" opacity="${lk}"><rect x="-230" y="-80" width="460" height="160" rx="80" fill="${lkOn?'#2563EB':'#3A3F48'}"/>${icon('thumbs-up-fill',-110,0,96,'#fff')}${txt(60,28,TX.like,72,'#fff',1,'middle','Pop')}</g>`;
+  if(lkOn)o+=burst(760,860,70*back(P(t,T.like+.25,.25)),1-P(t,T.like+1,.4),'+1','#60A5FA');
+  const sp=P(t,T.sub-.2,.3), click=T.sub+.6, on=t>click;
+  o+=`<g transform="translate(540,1180) scale(${back(sp)*(on&&t<click+.15?.94:1)})" opacity="${sp}"><rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?'#4B525C':'#E11D48'}"/>
+    ${txt(on?10:50,26,on?TX.subscribed:TX.subscribe,on?62:72,'#fff',1,'middle','Pop')}${on?icon('check-bold',-290,0,64,'#fff'):''}
+    <g transform="translate(${on?300:-290},0) rotate(${on?18*Math.sin((t-click)*20)*Math.exp(-(t-click)*2):0})">${icon('bell-fill',0,0,80,'#fff')}</g></g>`;
+  const cp=eio(P(t,T.sub-.1,click-T.sub+.05)); o+=`<g transform="translate(${lerp(940,600,cp)},${lerp(1500,1220,cp)}) scale(${t>click-.05&&t<click+.12?.85:1})">${icon('cursor-fill',30,40,110,'#fff')}</g>`;
+  return {svg:o}}
+const SC=[s0,s1,s2,s3,s4,s5,s6,s7,s8];
+
+function capHTML(t){const c=CH.find(c=>t>=c.t0&&t<c.t1);if(!c)return '';let a=-1;c.w.forEach((w,i)=>{if(t>=w.s-.02)a=i});return c.w.map((w,i)=>`<span class="${i==a?'on':''}">${w.w}</span>`).join(' ')}
+const sv=document.getElementById('sv'),st=document.getElementById('stage'),hd=document.getElementById('head'),cp=document.getElementById('cap'),fl=document.getElementById('flash');
+document.getElementById('tag').textContent=TX.illus;
+window.render=function(t){fl.style.opacity=0;let k=0;for(let i=0;i<BS.length;i++)if(t>=BS[i]-.12||i==0)k=i;
+  const r=SC[k](t),t0=k?BS[k]-.12:0,u=P(t,t0,.28);
+  sv.innerHTML=DEFS+r.svg;
+  const z=k?lerp(1.12,1,eo(u)):1, bl=k?(1-u)*10:0, dx=k?(1-eo(u))*-90:0;
+  st.style.transform=`translateX(${dx}px) scale(${z})`;st.style.filter=bl>.3?`blur(${bl}px)`:'none';
+  if(r.head){hd.innerHTML=r.head[0]+'<b>'+r.head[1]+'</b>';hd.style.top='215px';if(hd.scrollWidth>1150&&r.head[0]){hd.innerHTML=r.head[0]+'<br><b>'+r.head[1]+'</b>';hd.style.top='175px'}
+    hd.style.opacity=r.hp;const fs=Math.min(1,980/Math.max(1,hd.scrollWidth));hd.style.transform=`scale(${fs*lerp(.8,1,back(r.hp))})`}else hd.style.opacity=0;
+  cp.innerHTML=window.COVER?'':capHTML(t);document.getElementById('tag').style.opacity=k==8?0:1};
+window.cover=function(){window.COVER=1;render(CUE.hole+.6);hd.style.display='none';cp.innerHTML='';document.getElementById('tag').style.display='none';
+  const f=CFG.coverFont, fs=f=='Mont'?170:140;
+  sv.innerHTML+=`<text x="540" y="1560" text-anchor="middle" font-family="${f}" font-weight="900" font-size="${fs}" fill="#fff" stroke="#07080a" stroke-width="12" paint-order="stroke">${CFG.cover[0]}</text>
+  <text x="540" y="1740" text-anchor="middle" font-family="${f}" font-weight="900" font-size="${fs}" fill="${YEL}" stroke="#07080a" stroke-width="12" paint-order="stroke">${CFG.cover[1]}</text>`};
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>
