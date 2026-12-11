@@ -325,3 +325,17 @@ Check each long video at 48–72 hours (CTR, 30-second retention) and each Short
 **English channel:** for the last 28 days, Advanced mode → Content: impressions and impressions CTR for each long video; for each Short, "viewed vs swiped away".
 
 **Tamil channel** (or connect it to vidIQ): for every video, impressions, CTR, impression sources (browse / suggested / search / Shorts feed), average view duration, and the retention graph of the Juice Jacking long video (where the first big drop is).
+
+## New breakout Shorts (vidIQ outliers, 11 Dec, published in the last month)
+Owner result that set the direction: plug01ta (Tamil) 8,430 views and +25 subscribers in 48 h (~3 subs per 1,000 views vs the 2.2 baseline). Everyday objects with a hidden mechanism keep winning, and regional-language versions break out hardest.
+
+| # | Proven Short (channel, size) | Views | Breakout | Our remake | Tamil angle |
+|---|---|---|---|---|---|
+| 16 | "Washing machine lo 20 kg concrete enduku?" (Telusukundama, Telugu, 3.2k subs) | 322k | **54x** | **Why your washing machine carries a block of concrete** | Same video in Tamil: front-load machine in every Indian home; a South Indian regional channel already proved it |
+| 17 | "Kitna khatarnaak lock hai" (Salman Shorts, Hindi, 85k) / "How does a key open a lock?" (What If Universe, 598 subs) | 859k / 143k | **319x** / 12x | **How your key actually opens a lock** (pin tumbler cut-away) | Godrej-style door lock + the steel almirah lock |
+| 18 | "Why Does a Toilet Flush?" (Wonderbell Friends, 15k) | 254k | 16x | **Why a toilet flush always stops by itself** (float valve + siphon) | Western closet / flush tank in Indian homes |
+| 19 | "How You Invented the Mechanical Pencil" (Hidden Mechanic, 12k) | 2.9M | 12x | **How a click pen / mechanical pencil grabs the lead** | Exam-hall pen, everyone owns one |
+| 20 | "Your Dishwasher Uses Less Water Than Your Sink" (Cutaway, 7.6k) | 115k | 28x | English only (dishwashers are rare in Indian homes) | skip for Tamil |
+
+Phone "hidden trick" Shorts this month are mostly memes and clickbait (no real tech payoff): not worth remaking.
+Recommended next: #16 washing machine (both languages), then #17 lock, #18 flush.
