@@ -1,0 +1,52 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "id": "call01-short",
+ "beats": [
+  {
+   "text": "You tap call. Seconds later, a phone rings in another city. How did the network find that one phone among millions?",
+   "dir": "gripping hook, curious"
+  },
+  {
+   "text": "First, your voice turns into numbers, and your phone fires them by radio to the nearest tower.",
+   "dir": "clear, quick"
+  },
+  {
+   "text": "That's the only part that flies through the air. From the tower, your call usually races through cables to the network's core.",
+   "dir": "surprising, building"
+  },
+  {
+   "text": "Now the big question: where is your friend? Every phone quietly checks in with the network, even sitting in a pocket.",
+   "dir": "mystery, lower voice"
+  },
+  {
+   "text": "So the network calls out a code for that phone, from every tower in that area. Are you here?",
+   "dir": "playful on 'Are you here?'"
+  },
+  {
+   "text": "Your friend's phone hears its code and answers. A line is set up, and only then does it start ringing.",
+   "dir": "payoff, satisfied"
+  },
+  {
+   "text": "And if nobody answers the call-out? That's when you hear: the number you are calling is not reachable.",
+   "dir": "knowing smile, slight robotic tone on the quote"
+  },
+  {
+   "text": "All of that happens in a few seconds, every single time you call.",
+   "dir": "quiet wonder"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "warm, confident sign-off"
+  }
+ ]
+}
