@@ -1,6 +1,6 @@
 # Scripts: call01 (English) + call01ta (Tamil): what happens in the seconds before a call rings
 
-**Status (11 Dec):** DRAFT v4 for owner approval (owner: v3 too basic; explain the real tech: IMSI lookup, location update + paging, SIM secret key, 20 ms voice frames, fibre, handover). Tamil v2 rewritten natively (owner rule, see CLAUDE.md NATIVE TAMIL SCRIPTS). Nothing recorded yet.
+**Status (11 Dec):** v4 APPROVED by the owner as ONE video (11 Dec) (owner: v3 too basic; explain the real tech: IMSI lookup, location update + paging, SIM secret key, 20 ms voice frames, fibre, handover). Tamil v2 rewritten natively (owner rule, see CLAUDE.md NATIVE TAMIL SCRIPTS). Nothing recorded yet.
 Proven topic T1 in ANALYSIS_2026-12.md: "How Mobile network works" (KnOw WiTH AniMatioN, Hindi, 3.5k subs) got 1.1M views (149x the channel's usual) in Nov 2026. Topic only; our own script, visuals and twist (the "not reachable" announcement).
 Format: same as fuel01 (clean studio dark, cut-away / map animation, action in frame 1, no Max, Gemini "Orus", line by line, story style). Ends with the like + subscribe line and the LIKE + SUBSCRIBE outro (owner, 11 Dec).
 Pipeline files: `episodes/call01/short.json`, `episodes/call01ta/short.json`.
