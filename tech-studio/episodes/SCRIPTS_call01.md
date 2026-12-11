@@ -1,12 +1,34 @@
 # Scripts: call01 (English) + call01ta (Tamil): what happens in the seconds before a call rings
 
-**Status (11 Dec):** DRAFT for owner approval. Nothing recorded yet.
+**Status (11 Dec):** DRAFT for owner approval. Tamil v2 rewritten natively (owner rule, see CLAUDE.md NATIVE TAMIL SCRIPTS). Nothing recorded yet.
 Proven topic T1 in ANALYSIS_2026-12.md: "How Mobile network works" (KnOw WiTH AniMatioN, Hindi, 3.5k subs) got 1.1M views (149x the channel's usual) in Nov 2026. Topic only; our own script, visuals and twist (the "not reachable" announcement).
 Format: same as fuel01 (clean studio dark, cut-away / map animation, action in frame 1, no Max, Gemini "Orus", line by line, story style). Ends with the like + subscribe line and the LIKE + SUBSCRIBE outro (owner, 11 Dec).
 Pipeline files: `episodes/call01/short.json`, `episodes/call01ta/short.json`.
 Estimated length: English about 56 s (162 words), Tamil about 65 s.
 
 Story shape: a tap and a ring in another city (hook) → the mystery (one phone among millions) → the short wireless hop, then cables → the clever part: phones check in, the network calls out a code in one area → the answer, then the ring → the twist everyone has heard ("not reachable") → wonder → like + subscribe.
+
+---
+
+## call01ta (Tamil, India) — v2, written natively in Tamil (owner, 11 Dec: NOT a translation)
+**Title:** அம்மாவுக்கு call பண்ணும்போது, network அவங்க phone-ஐ எப்படி கண்டுபிடிக்குது? #shorts
+**Cover text:** "உள்ளேன் ஐயா!" (white + yellow)
+Own Tamil story, not the English one: a call to Amma in Madurai from Chennai; phones "mark attendance" with the network like school roll-call; Amma's phone answers "உள்ளேன் ஐயா!"; a switched-off phone stays silent, so you hear the famous Tamil "out of coverage" announcement; warm close back to Amma.
+Estimated length: about 70 s.
+
+| # | Tamil (spoken) | English meaning (helper only) |
+|---|---|---|
+| 1 | அம்மாவுக்கு call பண்றீங்க. அவங்க மதுரையில, நீங்க சென்னையில. சில seconds-லயே அங்க phone அடிக்குது. | You call Amma. She's in Madurai, you're in Chennai. Within seconds, her phone rings. |
+| 2 | ஆனா யோசிச்சு பாருங்க. நம்ம நாட்டுல நூத்தி இருபது கோடிக்கு மேல mobile இருக்கு. அதுல அம்மா phone எதுன்னு, network-க்கு எப்படித் தெரியும்? | But think about it. Our country has more than 120 crore mobile connections. How does the network know which one is Amma's? |
+| 3 | நாம பேசுறது phone-க்குள்ளயே numbers-ஆ மாறி, பக்கத்து மாடி tower-க்கு பறக்குது. காத்துல போறது அந்த கொஞ்ச தூரம் தான். அப்புறம் பெரும்பாலும் cable தான். | What we say turns into numbers right inside the phone and flies to the tower on the nearby rooftop. Only that short stretch is through the air. After that it's mostly cable. |
+| 4 | ரகசியம் இது தான். நம்ம phone, pocket-ல சும்மா கிடக்கும்போதும், அப்பப்போ network-கிட்ட attendance போட்டுட்டே இருக்கும். | Here's the secret. Even lying idle in your pocket, your phone keeps marking its attendance with the network now and then. |
+| 5 | அதனால network, அம்மா கடைசியா attendance போட்ட ஏரியால இருக்கிற எல்லா tower-லயும், அவங்க phone-ஓட code-ஐ கூப்பிடும். | So the network calls out Amma's phone code from every tower in the area where she last marked attendance. |
+| 6 | அம்மா phone, 'உள்ளேன் ஐயா!'ன்னு பதில் சொல்லுது. உடனே line போட்டுடுவாங்க. அதுக்கு அப்புறம் தான், அங்க ring அடிக்கவே ஆரம்பிக்குது. | Amma's phone answers 'Present, sir!' (உள்ளேன் ஐயா). The line is set up right away. Only after that does it even start ringing. |
+| 7 | Phone switch off-ஆ இருந்தா? யாருமே 'உள்ளேன் ஐயா' சொல்ல மாட்டாங்க. அப்போ தான் அந்த பழக்கமான குரல்: 'நீங்கள் தொடர்பு கொள்ள முயலும் எண், தற்போது தொடர்பு எல்லைக்கு அப்பால் உள்ளது.' | If the phone is switched off? Nobody says 'present'. That's when you hear that familiar voice: 'The number you are trying to reach is currently out of coverage.' |
+| 8 | அடுத்த தடவை அம்மாவுக்கு call பண்ணும்போது, இது கண்டிப்பா ஞாபகம் வரும். | Next time you call Amma, you'll definitely remember this. |
+| 9 | வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க. | If you liked the video, hit like. For more tech stories like this, subscribe to TechDecoded Tamil. |
+
+Animation (Tamil-specific): Chennai and Madurai on a map with a glowing route; a school-style attendance register where phones tick "present"; every tower in Amma's area calling out together; Amma's phone popping a speech bubble "உள்ளேன் ஐயா!"; a dark switched-off phone with an empty register box; the caller's screen with the Tamil announcement text; final shot of Amma picking up. No operator logos.
 
 ---
 
@@ -29,31 +51,11 @@ Story shape: a tap and a ring in another city (hook) → the mystery (one phone 
 
 ---
 
-## call01ta (Tamil, India)
-**Title:** நீங்க call பண்ணும்போது, network அந்த ஒரு phone-ஐ எப்படி கண்டுபிடிக்குது? #shorts
-**Cover text:** "நீ இங்க இருக்கியா?" (white + yellow)
-India twist: the famous Tamil "number not reachable" announcement.
-
-| # | Tamil (spoken) | Meaning in English |
-|---|---|---|
-| 1 | Call button அமுக்குறீங்க. சில seconds-ல, வேற ஊர்ல ஒரு phone அடிக்குது. கோடிக்கணக்கான phone-ல, அந்த ஒரே phone-ஐ network எப்படி கண்டுபிடிச்சது? | You press call. Within seconds, a phone rings in another town. Among crores of phones, how did the network find that one phone? |
-| 2 | முதல்ல, உங்க குரல் numbers-ஆ மாறுது. உங்க phone அதை radio waves-ஆ, பக்கத்துல இருக்கிற tower-க்கு அனுப்புது. | First, your voice turns into numbers. Your phone sends them as radio waves to the nearest tower. |
-| 3 | காத்துல பறக்குறது இந்த கொஞ்ச தூரம் தான். Tower-ல இருந்து, பெரும்பாலும் cable வழியா, network-ஓட மூளைக்கு போகுது. | Only this short distance flies through the air. From the tower, it mostly goes by cable to the network's brain. |
-| 4 | இப்போ பெரிய கேள்வி: உங்க friend எங்க இருக்காரு? Pocket-ல சும்மா இருக்கும்போதும், ஒவ்வொரு phone-உம் network-கிட்ட அப்பப்போ 'நான் இங்க இருக்கேன்'னு சொல்லிட்டே இருக்கும். | Now the big question: where is your friend? Even sitting idle in a pocket, every phone keeps telling the network now and then, "I'm here". |
-| 5 | அதனால, அந்த area-ல இருக்கிற எல்லா tower-ல இருந்தும், அந்த phone-க்கான ஒரு code-ஐ கூப்பிடுது. 'நீ இங்க இருக்கியா?' | So from every tower in that area, it calls out a code for that phone. "Are you here?" |
-| 6 | உங்க friend-ஓட phone, தன்னோட code-ஐ கேட்டதும் பதில் சொல்லுது. Line set ஆகுது. அதுக்கு அப்புறம் தான் ring அடிக்குது. | Your friend's phone hears its code and answers. The line is set up. Only after that does it ring. |
-| 7 | யாருமே பதில் சொல்லலைன்னா? அப்போ தான் அந்த famous குரல்: 'நீங்கள் தொடர்பு கொள்ள முயலும் எண், தற்போது தொடர்பு எல்லைக்கு அப்பால் உள்ளது.' | And if nobody answers? That's when you hear that famous voice: "The number you are trying to reach is currently out of coverage." |
-| 8 | இவ்வளவும், சில seconds-க்குள்ள நடக்குது. நீங்க call பண்ற ஒவ்வொரு தடவையும். | All of this happens within a few seconds. Every time you make a call. |
-| 9 | வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க. | If you liked the video, hit like. For more tech stories like this, subscribe to TechDecoded Tamil. |
-
-Animation: same as English; Indian rooftop towers, a Chennai-to-Madurai map for line 1, and the caller's screen in line 7 showing the Tamil announcement text. No operator logos (generic towers).
-
----
-
 ## Facts and sources
 - A mobile call goes by radio only from the phone to a nearby cell tower (and from the far tower to the other phone); in between, towers connect to the operator's core network over backhaul links, mostly fibre today (some towers still use microwave radio links, hence "usually" / "பெரும்பாலும்"). [Wikipedia: Last mile](https://wikipedia.com/wiki/Last_mile_(telecommunications)) · [Fiber Optic Association: fiber for wireless](https://thefoa.org/tech/ref/appln/wireless.html) · [AT&T: network foundation](https://about.att.com/innovationblog/2019/03/att_network_foundation.html)
 - Idle phones register / update their location area with the network; for an incoming call the network looks up where the subscriber was last registered and pages the phone in all cells of that location area, using a temporary identity code rather than the phone number; the phone answers the page and the call is set up, then it rings. [US patent 6792278: establishing a signalling connection with a mobile station](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6792278) · [US patent 9686667: distributed paging](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9686667) · [US patent 6771983: signalling with pooled MSCs (HLR lookup)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6771983)
 - If the phone does not answer the page (switched off or out of coverage), the call cannot be completed and the network plays an announcement such as "not reachable".
+- India has about 129 crore wireless (mobile) subscribers (TRAI data, Aug 2026; script says "more than 120 crore"). [TRAI press releases 2026](https://trai.gov.in/sites/default/files/2026-10/PR_No127of2026.pdf) · [FoneArena: wireless subscribers cross 1.3 billion](https://www.fonearena.com/blog/488465/indias-telecom-subscriber-base-june-2026.html)
 - Deliberately general: "seconds", not an exact call-setup time; no operator names; no tower ranges.
 
 **Description line (required):** "Narration is AI-generated (Google Gemini text-to-speech); the script is researched and fact-checked. Maps, towers and signals are simplified illustrations."
