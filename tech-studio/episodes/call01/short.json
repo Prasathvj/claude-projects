@@ -13,39 +13,39 @@
  "id": "call01-short",
  "beats": [
   {
-   "text": "You tap call. Seconds later, a phone rings in another city. But a phone number doesn't say where that phone is right now. So how did the network find it?",
-   "dir": "gripping hook, curious"
+   "text": "Your friend didn't pick up. Later he texts: sorry, my phone was dead. But you heard it ring. Was he lying?",
+   "dir": "playful hook, a little suspicious"
   },
   {
-   "text": "First, your voice turns into numbers, and your phone fires them by radio to the nearest tower.",
-   "dir": "clear, quick"
+   "text": "The answer is hidden in what happens in the seconds after you tap call.",
+   "dir": "curious"
   },
   {
-   "text": "That's the only part that flies through the air. From the tower, your call usually races through cables to the network's core.",
-   "dir": "surprising, building"
+   "text": "A phone number tells the network who to call, but not where that person is right now.",
+   "dir": "clear"
   },
   {
-   "text": "Now the big question: where is your friend? Every phone quietly checks in with the network, even sitting in a pocket.",
-   "dir": "mystery, lower voice"
+   "text": "So every phone quietly checks in with nearby towers, even sitting in a pocket. Think of it as taking attendance.",
+   "dir": "revealing"
   },
   {
-   "text": "So the network calls out a code for that phone, from every tower in that area. Are you here?",
-   "dir": "playful on 'Are you here?'"
+   "text": "When you call, the network calls out for your friend's phone from every tower where it last checked in.",
+   "dir": "building"
   },
   {
-   "text": "Your friend's phone hears its code and answers. A line is set up, and only then does it start ringing.",
-   "dir": "payoff, satisfied"
+   "text": "If the phone is on, it answers. Only then does it ring, and only then do you hear that ringing tone.",
+   "dir": "payoff"
   },
   {
-   "text": "And if nobody answers the call-out? That's when you hear: the number you are calling is not reachable.",
-   "dir": "knowing smile, slight robotic tone on the quote"
+   "text": "If the phone is off, nothing answers. No ring. You go straight to: the number you are calling is not reachable.",
+   "dir": "knowing, robotic tone on the quote"
   },
   {
-   "text": "All of that happens in a few seconds, every single time you call.",
-   "dir": "quiet wonder"
+   "text": "So usually, if you heard it ring, the phone was on. Sorry, buddy. Caught.",
+   "dir": "cheeky, satisfied"
   },
   {
-   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "text": "Send this to that friend. Like and subscribe to TechDecoded with Max for more tech, decoded.",
    "dir": "warm, confident sign-off"
   }
  ]
