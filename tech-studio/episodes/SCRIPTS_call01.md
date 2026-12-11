@@ -6,7 +6,7 @@ Format: same as fuel01 (clean studio dark, cut-away / map animation, action in f
 Pipeline files: `episodes/call01/short.json`, `episodes/call01ta/short.json`.
 Estimated length: English about 56 s (162 words), Tamil about 65 s.
 
-Story shape: a tap and a ring in another city (hook) → the mystery (one phone among millions) → the short wireless hop, then cables → the clever part: phones check in, the network calls out a code in one area → the answer, then the ring → the twist everyone has heard ("not reachable") → wonder → like + subscribe.
+Story shape: a tap and a ring in another city (hook) → the mystery (the number says WHO, not WHERE: how is the phone found right now?) → the short wireless hop, then cables → the clever part: phones check in, the network calls out a code in one area → the answer, then the ring → the twist everyone has heard ("not reachable") → wonder → like + subscribe.
 
 ---
 
@@ -19,7 +19,7 @@ Estimated length: about 70 s.
 | # | Tamil (spoken) | English meaning (helper only) |
 |---|---|---|
 | 1 | அம்மாவுக்கு call பண்றீங்க. அவங்க மதுரையில, நீங்க சென்னையில. சில seconds-லயே அங்க phone அடிக்குது. | You call Amma. She's in Madurai, you're in Chennai. Within seconds, her phone rings. |
-| 2 | ஆனா யோசிச்சு பாருங்க. நம்ம நாட்டுல நூத்தி இருபது கோடிக்கு மேல mobile இருக்கு. அதுல அம்மா phone எதுன்னு, network-க்கு எப்படித் தெரியும்? | But think about it. Our country has more than 120 crore mobile connections. How does the network know which one is Amma's? |
+| 2 | நீங்க அம்மா number-ஐ தான் அடிச்சீங்க. ஆனா அந்த number-ல, அம்மா இப்போ எங்க இருக்காங்கன்னு இல்லையே! வீட்டுலயா, கோவில்லயா, bus-லயா? நூத்தி இருபது கோடி mobile-க்கு நடுவுல, அந்த phone இப்போ எந்த tower பக்கத்துல இருக்குன்னு network-க்கு எப்படித் தெரியும்? | You dialled Amma's number. But that number doesn't say where Amma is right now! At home, at the temple, on a bus? Among 120 crore mobiles, how does the network know which tower her phone is near right now? |
 | 3 | நாம பேசுறது phone-க்குள்ளயே numbers-ஆ மாறி, பக்கத்து மாடி tower-க்கு பறக்குது. காத்துல போறது அந்த கொஞ்ச தூரம் தான். அப்புறம் பெரும்பாலும் cable தான். | What we say turns into numbers right inside the phone and flies to the tower on the nearby rooftop. Only that short stretch is through the air. After that it's mostly cable. |
 | 4 | ரகசியம் இது தான். நம்ம phone, pocket-ல சும்மா கிடக்கும்போதும், அப்பப்போ network-கிட்ட attendance போட்டுட்டே இருக்கும். | Here's the secret. Even lying idle in your pocket, your phone keeps marking its attendance with the network now and then. |
 | 5 | அதனால network, அம்மா கடைசியா attendance போட்ட ஏரியால இருக்கிற எல்லா tower-லயும், அவங்க phone-ஓட code-ஐ கூப்பிடும். | So the network calls out Amma's phone code from every tower in the area where she last marked attendance. |
@@ -39,7 +39,7 @@ Animation (Tamil-specific): Chennai and Madurai on a map with a glowing route; a
 
 | # | Narration | Animation |
 |---|---|---|
-| 1 | You tap call. Seconds later, a phone rings in another city. How did the network find that one phone among millions? | Frame 1: a thumb taps a green call button; whip pan across a night map of two cities to a second phone that starts buzzing. Then zoom out: the map fills with thousands of tiny glowing phones, one highlighted with a "?". |
+| 1 | You tap call. Seconds later, a phone rings in another city. But a phone number doesn't say where that phone is right now. So how did the network find it? | Frame 1: a thumb taps a green call button; whip pan across a night map of two cities to a second phone that starts buzzing. Then zoom out: the friend's phone becomes a "?" moving somewhere on a map full of towers (the number has no location). |
 | 2 | First, your voice turns into numbers, and your phone fires them by radio to the nearest tower. | A sound wave from the caller's mouth turns into a stream of 0s and 1s; radio rings pulse from the phone to a cell tower on a rooftop. |
 | 3 | That's the only part that flies through the air. From the tower, your call usually races through cables to the network's core. | Cut-away under the street: the signal drops down the tower into a glowing cable, races underground to a building labelled "NETWORK CORE". Counter: "AIR: a few hundred metres", "CABLE: the rest". |
 | 4 | Now the big question: where is your friend? Every phone quietly checks in with the network, even sitting in a pocket. | A phone in a pocket (x-ray view) sends a small "I'm here" ping every so often; on the map, its area lights up as a shaded zone with a pin. |
