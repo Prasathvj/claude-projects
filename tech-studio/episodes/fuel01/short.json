@@ -13,27 +13,35 @@
  "id": "fuel01-short",
  "beats": [
   {
-   "text": "Click. The pump knows your tank is full, and there isn't a single wire in this nozzle.",
-   "dir": "gripping hook, curious"
+   "text": "You're at the pump, scrolling your phone. Fuel is pouring in. Then, click! It stops on its own.",
+   "dir": "relatable, then sudden on 'click'"
   },
   {
-   "text": "Near the tip is a tiny hole, with a thin tube running back to the handle.",
-   "dir": "clear, revealing"
+   "text": "Who stopped it? There isn't a single wire in that nozzle. No sensor. No battery.",
+   "dir": "mystery, curious"
   },
   {
-   "text": "As fuel rushes through a narrow throat, it sucks air in through that hole.",
-   "dir": "steady, building"
+   "text": "Here's the trick. Near the tip is a tiny hole you can barely see, with a thin tube running straight back into the handle.",
+   "dir": "revealing"
   },
   {
-   "text": "When the fuel in your tank covers the hole, the air stops.",
-   "dir": "tension, slight pause before 'the air stops'"
+   "text": "As fuel rushes through, it pulls air in through that hole, just like sipping through a straw.",
+   "dir": "clear, vivid"
   },
   {
-   "text": "The suction pulls a rubber diaphragm, a latch trips, and the flow snaps off.",
-   "dir": "payoff, crisp"
+   "text": "As your tank fills, the fuel rises and covers the hole. Now the air has no way in.",
+   "dir": "tension building"
   },
   {
-   "text": "So don't keep squeezing after the click: extra fuel can flood your car's vapor filter.",
+   "text": "The suction builds. A rubber diaphragm in the handle gets pulled in. The latch lets go. Click! Fuel stops.",
+   "dir": "payoff, crisp, punch on 'click'"
+  },
+  {
+   "text": "One tiny hole and a little air. That's it. Someone filed a patent for this idea back in 1937.",
+   "dir": "satisfied, surprising fact"
+  },
+  {
+   "text": "One tip: after the click, don't keep squeezing to round up the price. Extra fuel can flood your car's vapor filter.",
    "dir": "friendly warning"
   },
   {

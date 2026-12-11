@@ -1,28 +1,30 @@
 # Scripts: fuel01 (English) + fuel01ta (Tamil)
 
-**Status (11 Dec):** DRAFT for owner approval (Tamil v2 rewritten after owner feedback: more natural, more interesting, richer animation). Nothing recorded yet.
+**Status (11 Dec):** Tamil v2 APPROVED; English v2 written in the same style and production started at the owner's request. Earlier: DRAFT for owner approval (Tamil v2 rewritten after owner feedback: more natural, more interesting, richer animation). Nothing recorded yet.
 Proven remake #3 from ANALYSIS_2026-12.md: "The basic principles of a gas pump" (SciBite888, 57k subs) got 1.4M views (108x the channel's usual). Topic and format only; our own script, visuals and twist.
 Format: proven-remake Short (clean studio dark, cut-away visuals, action in frame 1, no Max, Gemini "Orus", line by line). **New (owner, 11 Dec): ends with a spoken like + subscribe line and an animated LIKE + SUBSCRIBE outro.**
 Pipeline files: `episodes/fuel01/short.json`, `episodes/fuel01ta/short.json`.
 
 ---
 
-## fuel01 (English, global): How the fuel pump knows your tank is full
+## fuel01 (English, global) — v2 story style (owner approved and asked to start production, 11 Dec)
 
 **Title:** How the fuel pump knows your tank is full
 **Alt title:** The tiny hole that stops every fuel pump
 **Cover text:** "NO WIRES" (white + yellow, no orange text)
-Estimated length: about 34 s (99 words, incl. the like + subscribe line).
+Estimated length: about 56 s (162 words).
 
-| # | Narration | Visual (sound-off readable) |
+| # | Narration | Visual |
 |---|---|---|
-| 1 | Click. The pump knows your tank is full, and there isn't a single wire in this nozzle. | Frame 1: a fuel nozzle in a car's filler neck, fuel flowing; the handle snaps shut with a "CLICK" burst. Label "0 WIRES" with a crossed-out wire icon. |
-| 2 | Near the tip is a tiny hole, with a thin tube running back to the handle. | Cut-away nozzle: the small hole near the spout tip glows; a thin tube is traced from it back into the handle. Labels "SENSING HOLE", "AIR TUBE". |
-| 3 | As fuel rushes through a narrow throat, it sucks air in through that hole. | Fuel arrows speed up through a narrowing ("VENTURI"); small air bubbles are pulled in through the hole and up the tube. |
-| 4 | When the fuel in your tank covers the hole, the air stops. | Tank cut-away: fuel level rises over the spout tip; bubbles stop; "AIR BLOCKED". |
-| 5 | The suction pulls a rubber diaphragm, a latch trips, and the flow snaps off. | Inside the handle: the diaphragm bows inward, the latch drops, the valve closes, flow arrows stop; "CLICK". |
-| 6 | So don't keep squeezing after the click: extra fuel can flood your car's vapor filter. | Extra fuel pushed into a charcoal-canister icon labelled "VAPOR FILTER" that turns red; card "STOP AT THE CLICK". |
-| 7 | Like and subscribe to TechDecoded with Max for more tech, decoded. | Channel name + LIKE (thumbs-up pops) and SUBSCRIBE button clicked by a cursor, bell rings. |
+| 1 | You're at the pump, scrolling your phone. Fuel is pouring in. Then, click! It stops on its own. | same animation as Tamil line 1 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 2 | Who stopped it? There isn't a single wire in that nozzle. No sensor. No battery. | same animation as Tamil line 2 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 3 | Here's the trick. Near the tip is a tiny hole you can barely see, with a thin tube running straight back into the handle. | same animation as Tamil line 3 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 4 | As fuel rushes through, it pulls air in through that hole, just like sipping through a straw. | same animation as Tamil line 4 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 5 | As your tank fills, the fuel rises and covers the hole. Now the air has no way in. | same animation as Tamil line 5 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 6 | The suction builds. A rubber diaphragm in the handle gets pulled in. The latch lets go. Click! Fuel stops. | same animation as Tamil line 6 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 7 | One tiny hole and a little air. That's it. Someone filed a patent for this idea back in 1937. | same animation as Tamil line 7 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 8 | One tip: after the click, don't keep squeezing to round up the price. Extra fuel can flood your car's vapor filter. | same animation as Tamil line 8 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
+| 9 | Like and subscribe to TechDecoded with Max for more tech, decoded. | same animation as Tamil line 9 (gas station, no brand; line 8 shows a pump price display rounding up, labelled ILLUSTRATION) |
 
 ---
 

@@ -29,7 +29,10 @@ def spoken(w):
         n = int(x)
         if 1900 <= n <= 2099:
             hi, lo = divmod(n, 100)
-            return ['twenty'] + (spoken(str(lo)) if lo >= 10 else ['oh' if lo else 'hundred'] + ([NUM[str(lo)]] if lo else [])) if hi == 20 else [x]
+            tail = spoken(str(lo)) if lo >= 10 else ['oh', NUM[str(lo)]] if lo else ['hundred']
+            if hi == 20:   # unchanged: 2026 -> twenty twenty six, 2003 -> twenty oh three
+                return ['twenty'] + (spoken(str(lo)) if lo >= 10 else ['oh' if lo else 'hundred'] + ([NUM[str(lo)]] if lo else []))
+            return spoken(str(hi)) + tail   # 19xx (added 11 Dec): 1937 -> nineteen thirty seven
         ones = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
         tens = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
         if n < 20: return [ones[n]]
