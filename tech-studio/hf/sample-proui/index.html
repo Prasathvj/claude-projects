@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Pop';src:url('fonts/poppins-latin-900-normal.woff2');font-weight:900}
+@font-face{font-family:'Mont';src:url('fonts/montserrat-latin-900-normal.woff2');font-weight:900}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#07080a;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 46%,#2a2f38 0%,#171a20 52%,#07080a 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.62) 100%)}
+#head{position:absolute;left:0;right:0;top:200px;text-align:center;font:900 84px 'Mont';color:#fff;text-shadow:0 0 14px rgba(0,0,0,.95)}
+#head b{color:#FBBF24}
+#cap{position:absolute;left:40px;right:40px;top:1560px;text-align:center;font:900 92px 'Pop';color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.75)}
+#cap span{display:inline-block;padding:0 14px;border-radius:16px;margin:0 2px}#cap span.on{background:#F87736}
+#tag{position:absolute;left:56px;top:1790px;font:900 24px 'Pop';letter-spacing:3px;color:rgba(196,202,210,.45)}
+#badge{position:absolute;right:56px;top:1790px;font:900 24px 'Pop';letter-spacing:3px;color:#FBBF24}
+svg{position:absolute;left:0;top:0}
+</style></head><body><div id="bg"></div><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="vig"></div>
+<div id="head"></div><div id="cap"></div><div id="tag">ILLUSTRATION</div><div id="badge">STYLE SAMPLE: PRO UI</div>
+<script>
+const IC={"airplane-tilt-fill": "<path fill=\"currentColor\" d=\"M215.52 197.26a8 8 0 0 1-1.86 8.39l-24 24A8 8 0 0 1 184 232a7 7 0 0 1-.79 0a8 8 0 0 1-5.87-3.52l-44.07-66.12L112 183.59V208a8 8 0 0 1-2.34 5.65s-14 14.06-15.88 15.88a7.9 7.9 0 0 1-2.78 1.88a8 8 0 0 1-10.41-4.35l-.06-.15l-14.7-36.76L29 175.42a8 8 0 0 1-2.69-13.08l16-16A8 8 0 0 1 48 144h24.4l21.27-21.27l-66.11-44.08a8 8 0 0 1-1.22-12.32l24-24a8 8 0 0 1 8.39-1.86l85.94 31.25l31.53-31.53a28 28 0 0 1 39.6 39.6l-31.53 31.53Z\"/>", "wifi-slash-bold": "<path fill=\"currentColor\" d=\"M216.88 207.93a12 12 0 1 1-17.76 16.14l-51.34-56.47a56.06 56.06 0 0 0-52.71 7.1a12 12 0 0 1-14.14-19.4a79.35 79.35 0 0 1 41.92-15.12l-19.34-21.28a104.2 104.2 0 0 0-40.06 19.55a12 12 0 0 1-14.9-18.81a128.5 128.5 0 0 1 37.06-20.43l-17.31-19a151.1 151.1 0 0 0-36.68 22.28a12 12 0 1 1-15.23-18.58a175.5 175.5 0 0 1 35-22.38L39.12 48.07a12 12 0 1 1 17.76-16.14ZM128 188a16 16 0 1 0 16 16a16 16 0 0 0-16-16m64.55-49.55a12 12 0 0 0 14.9-18.81A127.3 127.3 0 0 0 170 99.05a12 12 0 0 0-7.87 22.67a103.6 103.6 0 0 1 30.42 16.73m47.06-54.54A176.33 176.33 0 0 0 128 44c-3.94 0-7.93.13-11.86.39a12 12 0 1 0 1.59 24c3.4-.23 6.86-.34 10.27-.34a152.24 152.24 0 0 1 96.38 34.46a12 12 0 1 0 15.23-18.55Z\"/>", "cell-signal-slash-bold": "<path fill=\"currentColor\" d=\"M92 152v48a12 12 0 0 1-24 0v-48a12 12 0 0 1 24 0m-52 28a12 12 0 0 0-12 12v8a12 12 0 0 0 24 0v-8a12 12 0 0 0-12-12m176.88 27.93l-160-176a12 12 0 1 0-17.76 16.14L108 123.84V200a12 12 0 0 0 24 0v-49.76l16 17.6V200a12 12 0 0 0 24 0v-5.76l27.12 29.83a12 12 0 0 0 17.76-16.14M160 115.74a12 12 0 0 0 12-12V72a12 12 0 0 0-24 0v31.74a12 12 0 0 0 12 12m40 44a12 12 0 0 0 12-12V32a12 12 0 0 0-24 0v115.74a12 12 0 0 0 12 12\"/>", "paper-plane-right-fill": "<path fill=\"currentColor\" d=\"M240 127.89a16 16 0 0 1-8.18 14L63.9 237.9A16.15 16.15 0 0 1 56 240a16 16 0 0 1-15-21.33l27-79.95a4 4 0 0 1 3.72-2.72H144a8 8 0 0 0 8-8.53a8.19 8.19 0 0 0-8.26-7.47h-72a4 4 0 0 1-3.79-2.72l-27-79.94a16 16 0 0 1 22.89-19.27l168 95.89a16 16 0 0 1 8.16 13.93\"/>", "cloud-x-fill": "<path fill=\"currentColor\" d=\"M247.93 124.52C246.11 77.54 207.07 40 160.06 40a88.1 88.1 0 0 0-78.77 48.67A87.5 87.5 0 0 0 72 127.73a8.18 8.18 0 0 1-7.43 8.27a8 8 0 0 1-8.57-8a103.7 103.7 0 0 1 5.34-32.92a4 4 0 0 0-4.75-5.18A64.09 64.09 0 0 0 8 152c0 35.19 29.75 64 65 64h87a88.09 88.09 0 0 0 87.93-91.48m-58.27 29.82a8 8 0 0 1-11.32 11.32L160 147.31l-18.34 18.35a8 8 0 0 1-11.32-11.32L148.69 136l-18.35-18.34a8 8 0 0 1 11.32-11.32L160 124.69l18.34-18.35a8 8 0 0 1 11.32 11.32L171.31 136Z\"/>", "cpu-fill": "<path fill=\"currentColor\" d=\"M104 104h48v48h-48Zm136 48a8 8 0 0 1-8 8h-16v40a16 16 0 0 1-16 16h-40v16a8 8 0 0 1-16 0v-16h-32v16a8 8 0 0 1-16 0v-16H56a16 16 0 0 1-16-16v-40H24a8 8 0 0 1 0-16h16v-32H24a8 8 0 0 1 0-16h16V56a16 16 0 0 1 16-16h40V24a8 8 0 0 1 16 0v16h32V24a8 8 0 0 1 16 0v16h40a16 16 0 0 1 16 16v40h16a8 8 0 0 1 0 16h-16v32h16a8 8 0 0 1 8 8m-72-56a8 8 0 0 0-8-8H96a8 8 0 0 0-8 8v64a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8Z\"/>", "lock-simple-fill": "<path fill=\"currentColor\" d=\"M208 80h-32V56a48 48 0 0 0-96 0v24H48a16 16 0 0 0-16 16v112a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V96a16 16 0 0 0-16-16M96 56a32 32 0 0 1 64 0v24H96Z\"/>", "check-bold": "<path fill=\"currentColor\" d=\"m232.49 80.49l-128 128a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183L215.51 63.51a12 12 0 0 1 17 17Z\"/>", "sparkle-fill": "<path fill=\"currentColor\" d=\"M208 144a15.78 15.78 0 0 1-10.42 14.94L146 178l-19 51.62a15.92 15.92 0 0 1-29.88 0L78 178l-51.62-19a15.92 15.92 0 0 1 0-29.88L78 110l19-51.62a15.92 15.92 0 0 1 29.88 0L146 110l51.62 19A15.78 15.78 0 0 1 208 144m-56-96h16v16a8 8 0 0 0 16 0V48h16a8 8 0 0 0 0-16h-16V16a8 8 0 0 0-16 0v16h-16a8 8 0 0 0 0 16m88 32h-8v-8a8 8 0 0 0-16 0v8h-8a8 8 0 0 0 0 16h8v8a8 8 0 0 0 16 0v-8h8a8 8 0 0 0 0-16\"/>", "cursor-fill": "<path fill=\"currentColor\" d=\"m220.49 207.8l-12.69 12.69a12 12 0 0 1-17 0l-56.57-56.57L115 214.08l-.13.33a15.84 15.84 0 0 1-14.61 9.59h-.78a15.82 15.82 0 0 1-14.41-11L32.8 52.92A15.95 15.95 0 0 1 52.92 32.8L213 85.07a16 16 0 0 1 1.41 29.8l-.33.13l-50.16 19.27l56.57 56.56a12 12 0 0 1 0 16.97\"/>"}, CAP=[["Your", 0.3], ["phone", 0.55], ["has", 0.85], ["no", 1.0], ["internet.", 1.2], ["Ask", 2.4], ["the", 2.6], ["AI", 2.75], ["anyway.", 3.0], ["It", 5.2], ["still", 5.4], ["answers,", 5.7], ["because", 7.0], ["the", 7.3], ["AI", 7.45], ["lives", 7.7], ["on", 7.95], ["a", 8.05], ["chip", 8.15], ["inside.", 8.45], ["Nothing", 9.6], ["leaves", 9.95], ["your", 10.25], ["phone.", 10.45]];
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), lerp=(a,b,u)=>a+(b-a)*u, eo=u=>1-Math.pow(1-cl(u),3);
+const back=u=>{u=cl(u);const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)}, P=(t,t0,d=.3)=>cl((t-t0)/d);
+const icon=(n,x,y,sz,fill,extra='')=>`<g transform="translate(${x-sz/2},${y-sz/2}) scale(${sz/256})" fill="${fill}" ${extra}>${IC[n].replace(/currentColor/g,fill)}</g>`;
+const T=(x,y,s,sz,fill,w=700,a='start',op=1)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${fill}" text-anchor="${a}" opacity="${op}" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">${s}</text>`;
+const Q='Summarise my meeting notes';
+const ANS=['• Launch moved to Friday','• Budget approved','• Ravi sends the deck'];
+window.render=function(t){let o=`<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#000" flood-opacity=".6"/></filter>
+ <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+ <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F2937"/><stop offset="1" stop-color="#0B0F14"/></linearGradient></defs>`;
+  // phone moves up a bit for the chip reveal
+  const up=eo(P(t,6.6,.8)), ph=back(P(t,0,.5)), tilt=lerp(-8,0,eo(P(t,0,.7)));
+  const px=540, py=lerp(900,800,up), sc=ph*lerp(1,.8,up);
+  o+=`<g transform="translate(${px},${py}) rotate(${tilt}) scale(${sc})" filter="url(#sh)"><rect x="-280" y="-560" width="560" height="1120" rx="70" fill="#0B0C0E" stroke="#3A3F48" stroke-width="6"/>
+   <rect x="-258" y="-538" width="516" height="1076" rx="54" fill="#F6F7F9"/><rect x="-60" y="-525" width="120" height="30" rx="15" fill="#0B0C0E"/>`;
+  // status bar: airplane on, wifi + cell off
+  o+=T(-220,-470,'9:41',30,'#111',800)+icon('airplane-tilt-fill',120,-480,34,'#F87736')+icon('wifi-slash-bold',165,-480,32,'#9CA3AF')+icon('cell-signal-slash-bold',210,-480,32,'#9CA3AF');
+  // app header
+  o+=`<rect x="-258" y="-440" width="516" height="90" fill="#FFFFFF"/>`+icon('sparkle-fill',-200,-395,44,'#7C3AED')+T(-165,-383,'Assistant',34,'#111',800);
+  o+=`<rect x="60" y="-418" width="170" height="46" rx="23" fill="#ECFDF5"/>`+T(145,-386,'ON-DEVICE',22,'#047857',800,'middle');
+  // toast: no internet
+  const ns=P(t,.9,.3)*(1-P(t,3.4,.3)); o+=`<g opacity="${ns}" transform="translate(0,${lerp(-300,-280,ns)})"><rect x="-200" y="-36" width="400" height="72" rx="36" fill="#111827"/>${icon('wifi-slash-bold',-150,0,34,'#F87171')}${T(20,12,'No internet',30,'#fff',700,'middle')}</g>`;
+  // user message typing in the input, then bubble
+  const typed=Q.slice(0,Math.round(Q.length*cl((t-2.4)/1.5))); const sent=t>4.2;
+  o+=`<rect x="-238" y="430" width="476" height="80" rx="40" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="3"/>`+T(-205,482,sent?'Message':typed+(t>2.3&&!sent&&Math.floor(t*3)%2?'|':''),28,sent?'#9CA3AF':'#111',500);
+  o+=`<circle cx="190" cy="470" r="30" fill="${sent?'#7C3AED':'#C4B5FD'}"/>`+icon('paper-plane-right-fill',190,470,30,'#fff');
+  if(sent){const b=back(P(t,4.2,.35));o+=`<g transform="translate(220,-230) scale(${b})"><rect x="-420" y="-40" width="420" height="80" rx="30" fill="#7C3AED"/>${T(-210,10,Q,25,'#fff',600,'middle')}</g>`}
+  // streaming answer
+  if(t>5.0){const n=cl((t-5.0)/2.0); o+=`<g transform="translate(-230,-120)"><rect x="0" y="-50" width="440" height="${70+3*80*eo(P(t,5,.4))}" rx="26" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="3"/>`;
+    ANS.forEach((a,i)=>{const s=a.slice(0,Math.round(a.length*cl(n*3-i)));o+=T(28,10+i*70,s,27,'#111',600)}); o+='</g>';
+    if(n<1)o+=icon('sparkle-fill',-180,-185,30,'#7C3AED',`opacity="${.5+.5*Math.sin(t*12)}"`)}
+  o+='</g>';
+  // cursor taps send
+  const cu=eo(P(t,3.6,.5)); if(t>3.3&&t<4.9)o+=`<g transform="translate(${lerp(900,px+200,cu)},${lerp(1500,py+500,cu)}) scale(${t>4.1&&t<4.3?.85:1})">${icon('cursor-fill',30,40,110,'#fff')}</g>`;
+  // chip reveal below the phone with signal climbing into it
+  const ch=P(t,7.0,.5);
+  if(ch>0){o+=`<g transform="translate(540,1420) scale(${back(ch)})"><rect x="-150" y="-80" width="300" height="160" rx="22" fill="url(#chip)" stroke="#FBBF24" stroke-width="5"/>
+    ${[...Array(7)].map((_,i)=>`<rect x="${-130+i*40}" y="-100" width="14" height="22" fill="#FBBF24"/><rect x="${-130+i*40}" y="78" width="14" height="22" fill="#FBBF24"/>`).join('')}
+    ${icon('cpu-fill',-80,0,80,'#FBBF24')}${T(40,-6,'AI CHIP',36,'#fff',900,'middle')}${T(40,36,'(NPU)',26,'#9AA3AF',800,'middle')}</g>`;
+    for(let k=0;k<4;k++){const u=((t*1.4)+k/4)%1;o+=`<circle cx="540" cy="${lerp(1330,py+450,u)}" r="10" fill="#FBBF24" opacity="${ch*(1-u)}"/>`}}
+  // cloud crossed vs on-device check
+  const pr=P(t,9.4,.4);
+  if(pr>0){o+=`<g opacity="${pr}" transform="translate(180,${lerp(700,640,pr)})">${icon('cloud-x-fill',0,0,130,'#F87171')}${T(0,100,'NO CLOUD',28,'#F87171',900,'middle')}</g>
+    <g opacity="${pr}" transform="translate(900,${lerp(700,640,pr)})">${icon('lock-simple-fill',0,0,120,'#34D399')}${T(0,100,'STAYS ON PHONE',26,'#34D399',900,'middle')}</g>`}
+  document.getElementById('sv').innerHTML=o;
+  const hd=document.getElementById('head'); const hs=[[0,'NO ','INTERNET'],[4.2,'ASK THE ','AI'],[7.0,'AI ON A ','CHIP'],[9.4,'PRIVATE ','BY DESIGN']];
+  let h=hs[0];hs.forEach(x=>{if(t>=x[0])h=x});hd.innerHTML=h[1]+'<b>'+h[2]+'</b>';hd.style.opacity=P(t,h[0],.25);
+  // captions: 3-word chunks
+  const chunks=[];let cur=[];CAP.forEach(w=>{cur.push(w);if(/[.,]$/.test(w[0])||cur.length>=3){chunks.push(cur);cur=[]}});if(cur.length)chunks.push(cur);
+  let ci=-1;chunks.forEach((c,i)=>{if(t>=c[0][1]-.05)ci=i});const c=chunks[ci];
+  document.getElementById('cap').innerHTML=!c||t>c[c.length-1][1]+1.2?'':c.map((w,i)=>`<span class="${(t>=w[1]&&(i==c.length-1||t<c[i+1][1]))?'on':''}">${w[0]}</span>`).join(' ')};
+document.fonts.ready.then(()=>{window.READY=true});
+</script></body></html>
