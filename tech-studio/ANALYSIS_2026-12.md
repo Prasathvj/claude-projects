@@ -339,3 +339,15 @@ Owner result that set the direction: plug01ta (Tamil) 8,430 views and +25 subscr
 
 Phone "hidden trick" Shorts this month are mostly memes and clickbait (no real tech payoff): not worth remaking.
 Recommended next: #16 washing machine (both languages), then #17 lock, #18 flush.
+
+## Tech-only breakout Shorts (vidIQ outliers, 11 Dec; owner: "I need tech oriented")
+| # | Proven Short (channel, size) | Views | Breakout | Our remake (EN, global) | Tamil angle |
+|---|---|---|---|---|---|
+| T1 | "How Mobile network works" (KnOw WiTH AniMatioN, **Hindi**, 3.5k subs) | 1.1M | **149x** | **What happens in the 1 second your call connects** (phone → tower → core network → their tower) | Jio/Airtel/BSNL towers, "call drop" |
+| T2 | "How 99% of the Internet travels underwater" (Fact Byte **Telugu**, 5.3k) | 834k | 12x | **Your YouTube video crossed an ocean floor to reach you** (undersea cables, how they get repaired) | **Chennai is a cable landing city**: the internet literally comes ashore at Marina-side stations |
+| T3 | "You've Never Actually Touched Your Phone" (RenderedForNoReason, 5.8k) | 557k | 13x | **How your touchscreen feels your finger** (capacitive grid; why gloves don't work) | Same; why it fails with wet hands / in the rain |
+| T4 | "Use AI on Your Phone Without an Internet Connection" (VectorvaultxAi, 7k) | 490k | 19x | **AI that runs on your phone with no internet** (on-device models, privacy) | Same, works with no signal |
+| T5 | "How Nvidia Chips Actually Work" (LDN Vault, 1.4k) | 117k | **67x** | **Why AI needs graphics chips, not normal processors** (CPU vs GPU, 1 genius vs 1,000 workers) | Same |
+| T6 | "A Human Hair Next to a 5nm Phone Chip" (EngineerMind, 25k) | 131k | 5.6x | **How small is the chip in your phone?** (scale zoom) | Same |
+| T7 | "NEVER Point Both Router Antennas Straight Up" (Starlight Casebook, 2k, 2 days old) | 75k | 3.3x, 3.8k views/hour | **The right way to point your WiFi router's antennas** | Same, home WiFi |
+Recommended order: T1 (mobile network), T2 (undersea cables, Chennai angle), T3 (touchscreen), then T4/T5 (AI).
