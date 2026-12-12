@@ -1,5 +1,7 @@
 import ai01_short from './ai01-short.timeline.json';
 import ast01_short from './ast01-short.timeline.json';
+import call01_short from './call01-short.timeline.json';
+import call01ta_short from './call01ta-short.timeline.json';
 import del01_short from './del01-short.timeline.json';
 import ep01_long from './ep01-long.timeline.json';
 import ep01_short from './ep01-short.timeline.json';
@@ -59,4 +61,4 @@ import usb01en_long from './usb01en-long.timeline.json';
 import usb01en_s1 from './usb01en-s1.timeline.json';
 import usb01en_s2 from './usb01en-s2.timeline.json';
 import type {Timeline} from '../lib/Episode';
-export const TIMELINES = [ai01_short, ast01_short, del01_short, ep01_long, ep01_short, ep02_long, ep03_long, ep04_long, ep05_long, ep05s_long, ep06_long, ep06demo_long, ep07_long, ep08_long, face01_short, fin01_short, fin01ta_short, fin02_short, fin02ta_short, fin03_short, fin03ta_short, fuel01_short, fuel01ta_short, goog01_short, job01_short, job02_short, job03_short, kitdemo_long, knight01_short, kodak01_short, kodak01ta_short, lst01_short, mh01_short, mh01ta_short, myst01_long, net01_short, news01_short, news01ta_short, news02_short, news02ta_short, pay01_short, plug01_short, plug01ta_short, qnt01_short, robo01_short, sat01_short, swe01_short, tag01_short1, tag01_short2, tag01ta_short1, tag01ta_short2, tamil01_short, tip01_short, tip01ta_short, upi01_short, usb01_long, usb01_sample, usb01en_long, usb01en_s1, usb01en_s2] as unknown as Timeline[];
+export const TIMELINES = [ai01_short, ast01_short, call01_short, call01ta_short, del01_short, ep01_long, ep01_short, ep02_long, ep03_long, ep04_long, ep05_long, ep05s_long, ep06_long, ep06demo_long, ep07_long, ep08_long, face01_short, fin01_short, fin01ta_short, fin02_short, fin02ta_short, fin03_short, fin03ta_short, fuel01_short, fuel01ta_short, goog01_short, job01_short, job02_short, job03_short, kitdemo_long, knight01_short, kodak01_short, kodak01ta_short, lst01_short, mh01_short, mh01ta_short, myst01_long, net01_short, news01_short, news01ta_short, news02_short, news02ta_short, pay01_short, plug01_short, plug01ta_short, qnt01_short, robo01_short, sat01_short, swe01_short, tag01_short1, tag01_short2, tag01ta_short1, tag01ta_short2, tamil01_short, tip01_short, tip01ta_short, upi01_short, usb01_long, usb01_sample, usb01en_long, usb01en_s1, usb01en_s2] as unknown as Timeline[];

@@ -14,10 +14,7 @@ assert os.environ['THEME'] == 'charcoal' and os.environ['GRID'] == 'plain', 'own
 CONFIGS = {
     'call01': dict(
         timeline='call01-short', capFont="'Pop'", headFont="'Mont'", capWords=3, capChars=17, capSize=92, cover=['50 SLICES', 'A SECOND'], coverFont='Mont',
-        cues={'go': [0, .2], 'arrive': [0, .55], 'adv': [0, .82], 'number': [1, .05], 'db': [1, .2], 'imsi': [1, .8],
-     'move': [2, .05], 'report': [2, .35], 'page': [2, .65], 'reply': [2, .88], 'key': [3, .2], 'puzzle': [3, .55], 'answer': [3, .78],
-     'cut': [4, .15], 'fifty': [4, .45], 'numbers': [4, .75], 'fibre': [5, .4], 'hair': [5, .65], 'notice': [6, .75], 'hello2': [7, .7],
-     'comment': [8, .02], 'like': [8, .42], 'sub': [8, .52], 'chan': [8, .62]},
+        cues={'go': [0, 2], 'arrive': [0, 15], 'adv': [0, 26], 'number': [1, 0], 'db': [1, 17], 'imsi': [1, 31], 'move': [2, 6], 'report': [2, 11], 'page': [2, 22], 'reply': [2, 30], 'key': [3, 9], 'puzzle': [3, 19], 'answer': [3, 26], 'cut': [4, 4], 'fifty': [4, 12], 'numbers': [4, 16], 'fibre': [5, 17], 'hair': [5, 24], 'notice': [6, 20], 'hello2': [7, 15], 'comment': [8, 0], 'like': [8, 7], 'sub': [8, 9], 'chan': [8, 11]},
         texts=dict(cityA='CITY A', cityB='CITY B', hello='hey!', hello2='hey!', h0=['ONE ','HELLO'], h1=['TWIST 1: ','IMSI'], number='98••• •••37', db='OPERATOR DATABASE',
                    sim='SIM', h2=['IT ','REPORTS IN'], area='AREA', here="I'm here!", lastSeen='LAST SEEN: AREA', yes='Here I am!', h3=['TWIST 2: ','SECRET KEY'],
                    never='NEVER LEAVES THE SIM', puzzle='PUZZLE: 7F3A9C?', answer='ANSWER ✓', real='REAL SIM ✓', h4=['50 SLICES ','A SECOND'], oneSec='1 SECOND',
@@ -26,10 +23,7 @@ CONFIGS = {
                    subscribe='SUBSCRIBE', subscribed='SUBSCRIBED', illus='ILLUSTRATION')),
     'call01ta': dict(
         timeline='call01ta-short', capFont="'Cat'", headFont="'Cat'", capWords=2, capChars=99, capSize=80, cover=['ஒரு ஹலோ =', '50 துண்டு!'], coverFont='Cat', tamilLogo=True,
-        cues={'go': [0, .2], 'arrive': [0, .55], 'adv': [0, .82], 'number': [1, .05], 'db': [1, .2], 'imsi': [1, .8],
-     'move': [2, .05], 'report': [2, .35], 'page': [2, .65], 'reply': [2, .88], 'key': [3, .2], 'puzzle': [3, .55], 'answer': [3, .78],
-     'cut': [4, .15], 'fifty': [4, .45], 'numbers': [4, .75], 'fibre': [5, .4], 'hair': [5, .65], 'notice': [6, .75], 'hello2': [7, .7],
-     'comment': [8, .02], 'like': [8, .55], 'sub': [8, .88], 'chan': [8, .75]},
+        cues={'go': [0, 8], 'arrive': [0, 16], 'adv': [0, 21], 'number': [1, 0], 'db': [1, 16], 'imsi': [1, 27], 'move': [2, 9], 'report': [2, 14], 'page': [2, 19], 'reply': [2, 27], 'key': [3, 11], 'puzzle': [3, 17], 'answer': [3, 27], 'cut': [4, 6], 'fifty': [4, 13], 'numbers': [4, 16], 'fibre': [5, 13], 'hair': [5, 10], 'notice': [6, 16], 'hello2': [7, 11], 'comment': [8, 0], 'like': [8, 7], 'sub': [8, 15], 'chan': [8, 13]},
         texts=dict(cityA='சென்னை', cityB='மதுரை', hello='ஹலோ மச்சான்', hello2='ஹலோ மச்சான்!', h0=['ஒரு ','ஹலோ-வோட பயணம்'], h1=['முதல் ','TWIST'], number='98••• •••37',
                    db='OPERATOR DATABASE', sim='SIM', h2=['ஏரியா ','REPORT'], area='ஏரியா', here='நான் இங்க வந்துட்டேன்!', lastSeen='கடைசியா: ஏரியா', yes='இதோ இருக்கேன்!',
                    h3=['ரகசிய ','சாவி'], never='SIM-ஐ விட்டு வெளிய வராது', puzzle='புதிர்: 7F3A9C?', answer='விடை ✓', real='உண்மையான SIM ✓', h4=['ஒரு second-க்கு ','50 துண்டு'],
@@ -214,7 +208,7 @@ function s8(t){ // like + subscribe outro
   o+=`<g transform="translate(540,1180) scale(${back(sp)*(on&&t<click+.15?.94:1)})" opacity="${sp}"><rect x="-380" y="-80" width="760" height="160" rx="80" fill="${on?'#4B525C':'#E11D48'}"/>
     ${txt(on?10:50,26,on?TX.subscribed:TX.subscribe,on?62:72,'#fff',1,'middle','Pop')}${on?icon('check-bold',-290,0,64,'#fff'):''}
     <g transform="translate(${on?300:-290},0) rotate(${on?18*Math.sin((t-click)*20)*Math.exp(-(t-click)*2):0})">${icon('bell-fill',0,0,80,'#fff')}</g></g>`;
-  const cp=eio(P(t,T.sub-.1,click-T.sub+.05)); o+=`<g transform="translate(${lerp(940,600,cp)},${lerp(1500,1220,cp)}) scale(${t>click-.05&&t<click+.12?.85:1})">${icon('cursor-fill',30,40,110,'#fff')}</g>`;
+  const cp=eio(P(t,T.sub-.1,click-T.sub+.05)); if(t>T.sub-.15)o+=`<g transform="translate(${lerp(940,600,cp)},${lerp(1500,1220,cp)}) scale(${t>click-.05&&t<click+.12?.85:1})">${icon('cursor-fill',30,40,110,'#fff')}</g>`;
   return {svg:o}}
 const SC=[s0,s1,s2,s3,s4,s5,s6,s7,s8];
 
