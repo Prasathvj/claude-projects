@@ -1,0 +1,58 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "cream",
+ "style": "paper",
+ "grid": "plain",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "நீங்க இப்போ பாக்குற இந்த video, வானத்துல இருந்து வரல. கடலுக்கு அடியில ஊர்ந்து வந்திருக்கு!",
+   "dir": "Frame 1: paper phone; beam goes up to a satellite (X), then dives into paper waves to the sea floor"
+  },
+  {
+   "text": "கண்டம் விட்டு கண்டம் போற data-ல, நூத்துக்கு தொண்ணூத்தொம்பதுக்கும் மேல, கடல் அடி cable-ல தான் போகுது. Satellite-ல இல்ல!",
+   "dir": "VOX board: TeleGeography clipping, highlighter on 99%"
+  },
+  {
+   "text": "ஆழ்கடல்ல அந்த cable, தோட்டத்து hose pipe அளவு தான்!",
+   "dir": "Papercut hose pipe from a home garden next to the cable, same size"
+  },
+  {
+   "text": "உள்ள தலைமுடி மாதிரி கண்ணாடி இழைகள். உங்க WhatsApp message, அதுக்குள்ள வெளிச்சமா பாயுது.",
+   "dir": "Cable peels open; glass fibres glow; green chat bubbles ride the light"
+  },
+  {
+   "text": "அதுல சில cable, நம்ம சென்னை கடற்கரையில தான் கரை ஏறுது.",
+   "dir": "Papercut map of the Bay of Bengal; cable lines land at a pin 'சென்னை'; 'CABLE LANDING STATION' label"
+  },
+  {
+   "text": "ஆனா வருஷத்துக்கு நூறு தடவைக்கு மேல இது அறுந்து போகும். நங்கூரமும், மீன்பிடி வலையும் தான் காரணம்.",
+   "dir": "Anchor drags, cable snaps; counter 100+; fishing net icon"
+  },
+  {
+   "text": "2024-ல செங்கடல்ல மூழ்கின ஒரு கப்பலோட நங்கூரம், மூணு cable-ஐ ஒரே நேரத்துல அறுத்திருக்கலாம்!",
+   "dir": "VOX clipping 'செங்கடல் · 2024'; ship sinks; three cables snap"
+  },
+  {
+   "text": "சரி பண்ண, நடுக்கடல்ல ஒரு கப்பல், தூண்டில் போடுற மாதிரி பெரிய கொக்கியை இறக்கி, cable-ஐ மேல தூக்கி, கையாலயே ஒட்டுவாங்க.",
+   "dir": "Paper repair ship; a giant fishing-hook (grapnel) descends with a depth counter, catches the cable, lifts it; then PRO-UI close-up 'SPLICE': two glass fibres join with a flash"
+  },
+  {
+   "text": "அடுத்த தடவை video buffer ஆனா, நடுக்கடல்ல யாரோ internet-க்கு தூண்டில் போடுறாங்கன்னு நினைச்சுக்குங்க!",
+   "dir": "Buffering spinner turns into a paper boat with a fishing rod down to the cable"
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "</த> logo, LIKE + SUBSCRIBE outro"
+  }
+ ],
+ "id": "cable01ta-short"
+}

@@ -1,0 +1,58 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "cream",
+ "style": "paper",
+ "grid": "plain",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "beats": [
+  {
+   "text": "This video didn't come from space. It probably crawled across the bottom of an ocean to reach you.",
+   "dir": "Frame 1 (papercut): a paper phone; a beam shoots UP to a satellite, gets a red X, then dives DOWN into layered paper waves to the sea floor"
+  },
+  {
+   "text": "Over ninety-nine percent of data between continents travels through cables on the seabed, not satellites.",
+   "dir": "VOX evidence board: 'TeleGeography' clipping, orange highlighter on '99%', hand-drawn circle; satellite icon crossed out"
+  },
+  {
+   "text": "In deep water, those cables are often no thicker than a garden hose.",
+   "dir": "PAPERCUT: a green garden hose slides in next to the cable cross-section, same size; label 'GARDEN HOSE ≈ CABLE'"
+  },
+  {
+   "text": "Inside are hair-thin strands of glass, carrying your messages as pulses of light.",
+   "dir": "MIX cut-away: cable peels open in paper layers; glass fibres glow; light pulses carry tiny chat-bubble icons"
+  },
+  {
+   "text": "There are around five hundred and seventy of them in service, wrapping the planet.",
+   "dir": "Papercut globe spins; cable lines draw themselves across oceans; counter 0 → 570"
+  },
+  {
+   "text": "And they break. More than a hundred times a year, mostly from ship anchors and fishing gear.",
+   "dir": "Paper anchor drags along the sea floor, the cable snaps with a spark; counter '100+ / year'; fishing-net and anchor icons"
+  },
+  {
+   "text": "In 2024, a sinking ship in the Red Sea likely dragged its anchor across three of them at once.",
+   "dir": "VOX newspaper clipping 'RED SEA · 2024', paper ship tilting and sinking, anchor chain drags, three cables snap one after another"
+  },
+  {
+   "text": "To fix one, a repair ship lowers a hook far below, grabs the cable, pulls it up, and splices the glass by hand.",
+   "dir": "Papercut repair ship; grapnel hook descends with a depth counter; hook catches the cable and lifts it; PRO-UI close-up window 'SPLICE' with two fibres joining"
+  },
+  {
+   "text": "So next time a video buffers, picture a ship in the middle of the ocean, fishing for the internet.",
+   "dir": "Payoff: buffering spinner on a phone morphs into a paper ship with a fishing rod whose line goes down to the cable"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "LIKE + SUBSCRIBE outro (papercut buttons, cursor clicks, bell)"
+  }
+ ],
+ "id": "cable01-short"
+}

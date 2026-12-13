@@ -1,0 +1,54 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "cream",
+ "style": "paper",
+ "grid": "plain",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "beats": [
+  {
+   "text": "Push your phone screen as hard as you like. Most phone screens don't feel pressure at all.",
+   "dir": "Frame 1 (papercut): a paper finger presses hard on a phone; a pressure gauge stays at 0"
+  },
+  {
+   "text": "Tap it gently with a glove on, and nothing happens. So what is it actually feeling?",
+   "dir": "A woolly paper glove taps; screen stays dead; big red '?'"
+  },
+  {
+   "text": "Under the glass is an invisible grid of tiny wires, holding a small electric charge.",
+   "dir": "MIX cut-away: phone layers separate in paper (glass, grid, display); the grid lights up with small charge dots"
+  },
+  {
+   "text": "Your body conducts electricity. When your fingertip comes close, it pulls a little of that charge away.",
+   "dir": "Charge dots flow from the grid into the fingertip; label 'CHARGE ↓'"
+  },
+  {
+   "text": "The phone scans every crossing of the grid many times a second, and finds where the charge dipped. That's your touch.",
+   "dir": "PRO-UI: a scan line sweeps the grid; one crossing turns orange; crosshair 'TOUCH (x, y)'"
+  },
+  {
+   "text": "A normal glove blocks that, so the grid feels nothing. Touchscreen gloves hide conductive thread in the fingertips.",
+   "dir": "Split: normal glove ✗; touchscreen glove with glowing thread in the fingertip ✓ (VOX label 'conductive thread')"
+  },
+  {
+   "text": "Rain fools it too. Water conducts, so drops can look like extra fingers.",
+   "dir": "Paper raindrops land; ghost touch circles appear under each drop; apps open by themselves"
+  },
+  {
+   "text": "So in theory, a sausage could work your phone. A dry wooden stick never will.",
+   "dir": "Payoff: paper sausage taps ✓, dry stick taps ✗"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "LIKE + SUBSCRIBE outro (papercut buttons, cursor clicks, bell)"
+  }
+ ],
+ "id": "touch01-short"
+}

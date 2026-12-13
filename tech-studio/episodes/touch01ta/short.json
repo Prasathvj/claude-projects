@@ -1,0 +1,54 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "cream",
+ "style": "paper",
+ "grid": "plain",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "Phone screen-ஐ எவ்வளவு பலமா அழுத்தினாலும், பெரும்பாலான phone-களுக்கு அது தெரியவே தெரியாது!",
+   "dir": "Frame 1: paper finger presses hard; pressure gauge stays at 0"
+  },
+  {
+   "text": "Ooty குளிர்ல glove போட்டு tap பண்ணா? ஒண்ணுமே நடக்காது. அப்போ அது எதை தான் உணருது?",
+   "dir": "Paper Ooty hills + glove taps the phone; nothing; red '?'"
+  },
+  {
+   "text": "Glass-க்கு கீழ, கோலப் புள்ளி மாதிரி ஒரு குட்டி கம்பி வலை இருக்கு. அதுல கொஞ்சம் மின்சாரம் நிக்குது.",
+   "dir": "A kolam dot grid morphs into the touch grid under the glass; dots glow with charge"
+  },
+  {
+   "text": "நம்ம உடம்பு மின்சாரம் கடத்தும். விரல் பக்கத்துல வந்ததும், அந்த மின்சாரத்துல கொஞ்சத்தை இழுத்துக்கும்.",
+   "dir": "Charge dots flow into the fingertip"
+  },
+  {
+   "text": "Phone ஒவ்வொரு புள்ளியையும் நொடிக்கு பல தடவை check பண்ணும். மின்சாரம் குறைஞ்ச இடம் தான், உங்க விரல்!",
+   "dir": "Scan line sweeps the kolam grid; one dot turns orange; 'TOUCH' crosshair"
+  },
+  {
+   "text": "சாதா glove அதை தடுக்கும். Touch glove-ல மட்டும், விரல் நுனியில மின்சாரம் கடத்துற நூல் இருக்கும்.",
+   "dir": "Normal glove ✗; touch glove with glowing thread ✓"
+  },
+  {
+   "text": "மழைத்துளியும் மின்சாரம் கடத்தும். அதான் மழையில phone தானா எதையோ open பண்ணுது!",
+   "dir": "Raindrops; ghost touches; apps opening by themselves"
+  },
+  {
+   "text": "ஒரு வேடிக்கை: கையில பிடிச்ச கேரட்டால கூட screen-ஐ தொடலாம். காய்ஞ்ச குச்சியால முடியவே முடியாது!",
+   "dir": "Paper carrot taps ✓; dry stick ✗"
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "</த> logo, LIKE + SUBSCRIBE outro"
+  }
+ ],
+ "id": "touch01ta-short"
+}
