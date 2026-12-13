@@ -1,7 +1,7 @@
 """Pre-render voice gate for Tamil episodes (same rule as check_vo.py: must print PASS before any render).
 Per line: transcribe the line's own audio window with gemini-3.5-transcribe and let gemini-3.5-flash compare it with the
 script (missing / extra / repeated words, English director notes read aloud). Between lines: no speech in the gaps.
-Usage: python3 tools/check_vo_ta.py <timeline-id>"""
+Usage: python3 tools/check_vo_ta.py <timeline-id>   (ONLY=0,1,17 re-checks just those lines + all gaps, after a retake)"""
 import io, json, os, re, sys, wave
 import numpy as np
 sys.path.insert(0, 'tools')
@@ -34,7 +34,9 @@ def wav_bytes(seg):
     return b.getvalue()
 
 
+ONLY = {int(v) for v in os.environ['ONLY'].split(',')} if os.environ.get('ONLY') else None   # re-check only these 0-based lines (after a retake)
 for k, bt in enumerate(tl['beats']):
+    if ONLY is not None and k not in ONLY: continue
     seg = x[int(max(0, bt['start'] - .05) * SR): int((bt['start'] + bt['vo'] + .05) * SR)]
     key = hashlib.md5(seg.tobytes()).hexdigest()
     tr = cache.get(key) or gem(wav_bytes(seg), 'Transcribe this Tamil speech exactly in Tamil script (English words as spoken, numbers as digits). Output only the transcript.', os.environ.get('TR_MODEL', 'gemini-3.5-transcribe')).strip()

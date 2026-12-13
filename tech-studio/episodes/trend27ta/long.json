@@ -17,7 +17,7 @@
  "source": "owner's script (13 Dec), facts fixed per review; tech words in English letters",
  "beats": [
   {
-   "text": "ஒரு பக்கம் Junior developer வேலைகள் குறையுது. இன்னொரு பக்கம் RAM விலை நாலு மடங்குக்கு மேல எகிறுது. இன்னொரு பக்கம் AI-யே hacking-க்கு உதவுது.",
+   "text": "ஒரு பக்கம் Junior developer வேலைகள் குறையுது. இன்னொரு பக்கம் RAM விலை நாலு மடங்குக்கு மேல எகிறுது. இன்னொரு பக்கம் hacking-க்கு கூட AI உதவுது.",
    "chapter": "HOOK"
   },
   {
@@ -89,7 +89,7 @@
    "chapter": "4 · Slopsquatting ஆபத்து"
   },
   {
-   "text": "ஆனா 2026 மே மாசம், Mini Shai-Hulud-ங்கிற ஒரு worm, TanStack உட்பட நூத்து அறுபதுக்கும் மேற்பட்ட npm, PyPI package-களை தாக்குச்சு.",
+   "text": "ஆனா இரண்டாயிரத்து இருபத்தாறு, மே மாசம், Mini Shai-Hulud-ங்கிற ஒரு worm, TanStack உட்பட நூத்து அறுபதுக்கும் மேற்பட்ட npm, PyPI package-களை தாக்குச்சு.",
    "chapter": "4 · Slopsquatting ஆபத்து"
   },
   {

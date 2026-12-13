@@ -1,0 +1,4 @@
+PASS (2026-12-13), trend27ta-long, ElevenLabs Orus clone (one voice), 48 lines, 9:07.
+- Full check (check_vo_part2.log + check_vo.log): lines 2-18, 20-48 ok (transcripts: gemini-3.5-transcribe for lines 1-18, gemini-3.8-flash for 19-42, gemini-3.5-flash-lite for 43-48; daily quotas ran out in turn). No speech between lines.
+- FAIL on lines 1 and 19 -> retaken with ElevenLabs (tools/retake.py, eleven engine added): line 1 reworded ("hacking-க்கு கூட AI உதவுது"), line 19 year written in Tamil words (the take had said "2024" instead of 2026). align_ta re-run.
+- Re-check (ONLY=0,1,17,18,19, flash-lite, check_vo_retake.log): lines 1, 2, 18, 19 ok; gaps ok. Line 20 flagged only by the weaker flash-lite transcriber ("Slopsquatting" spelled ஸ்லாப்ஸ் கோயிங்); that audio is unchanged and passed on gemini-3.8-flash, so accepted by hand.

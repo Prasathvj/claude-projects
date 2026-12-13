@@ -23,6 +23,10 @@ try:
         b = ep['beats'][i]
         if ep.get('engine') == 'vidiq':
             new = audio.read(audio.vidiq_path(ep['voice'], b['text']))
+        elif ep.get('engine') == 'eleven':
+            import eleven
+            new = audio.read(audio.gtts.clean(eleven.say(b['text'], ep['voice_id'], ep.get('model', 'eleven_v4'), ep.get('language', 'ta'),
+                                                         ep.get('stability', 0.5), ep.get('similarity', 0.75), ep.get('speed', 1.0)))[0])
         elif ep.get('engine') == 'kokoro':
             new = audio.read(audio.kokoro_say(b['text'], ep['voice'], ep.get('speed', 0.95)))
         else:
