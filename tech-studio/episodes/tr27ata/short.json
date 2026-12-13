@@ -1,0 +1,44 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "இந்த robot வீட்டு வேலை செய்யுது. ஆனா இதை உண்மையில இயக்குறது யாரு தெரியுமா?",
+   "dir": "Frame 1: humanoid robot (NEO sticker) picking up a cup in a kitchen; a shadow of strings above it"
+  },
+  {
+   "text": "இது 1X company-யோட NEO. விலை கிட்டத்தட்ட பத்தொம்பது லட்சம் ரூபாய்.",
+   "dir": "Price tag $20,000 ≈ ₹19 lakh (approx)"
+  },
+  {
+   "text": "அது ஒரு வேலையில மாட்டிக்கிட்டா, எங்கயோ VR headset போட்ட ஒரு ஆள், robot-ஓட கண் வழியா பாத்து அதை இயக்குவாரு.",
+   "dir": "Camera-eye beam to a remote operator; hands mirror"
+  },
+  {
+   "text": "நம்ம பொம்மலாட்டம் மாதிரி தான்: பொம்மை ஆடுது, நூல் ஒரு ஆள் கையில.",
+   "dir": "Puppet strings lead from the robot to a hidden hand"
+  },
+  {
+   "text": "ஒவ்வொரு தடவையும் robot கத்துக்குது. ஒரு நாள் அந்த வேலையை அதுவே தனியா செய்யும்னு company சொல்லுது.",
+   "dir": "'Learning' bar fills"
+  },
+  {
+   "text": "உங்க அனுமதி இல்லாம யாரும் இயக்க முடியாது, முகத்தை blur பண்ணலாம்னும் சொல்றாங்க. 2027-ஓட பத்து டெக் மாற்றங்களும் நம்ம long video-ல இருக்கு.",
+   "dir": "Privacy toggles; card '2027 ராசி பலன் →'"
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "</த> logo, LIKE + SUBSCRIBE outro"
+  }
+ ],
+ "id": "tr27ata-short"
+}

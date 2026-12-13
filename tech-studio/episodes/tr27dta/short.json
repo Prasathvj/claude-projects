@@ -1,0 +1,40 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "பத்து லட்சம் satellite! Internet-க்கு இல்ல, AI-க்கு. SpaceX இதுக்கு அனுமதி கேட்டிருக்கு.",
+   "dir": "Frame 1: Earth fills with satellite dots counting to 10,00,000"
+  },
+  {
+   "text": "நம்ம ஊர்ல summer-ல current cut ஆனா fan-உம் AC-யும் நின்னுடும் இல்ல? AI data center-களுக்கும் இப்போ கரண்டும் cooling-உம் பத்தல.",
+   "dir": "Fan stops in a hot room → data center power meter red"
+  },
+  {
+   "text": "சரியான orbit-ல, satellite-க்கு சூரியன் கிட்டத்தட்ட மறையவே மறையாது. Solar panel நிக்காம current தரும்.",
+   "dir": "Orbit on the day/night line, always lit"
+  },
+  {
+   "text": "Starcloud-ங்கிற company, ஏற்கனவே space-ல Nvidia H100 chip-ல AI model ஓட்டிக் காட்டியிருக்கு. Google-உம் தன்னோட AI chip-களை space-ல test பண்ணுது.",
+   "dir": "Starcloud (Nvidia) and Google satellite stickers"
+  },
+  {
+   "text": "ஆனா ஒரு சிக்கல்: space-ல காத்து இல்ல, அதனால சூடு வெளியேறுறது கஷ்டம். Launch செலவும் ஜாஸ்தி.",
+   "dir": "Heat arrows trapped; $ launch"
+  },
+  {
+   "text": "மீதி 2027 மாற்றங்கள் நம்ம long video-ல. வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "Card '2027 ராசி பலன் →', </த> LIKE + SUBSCRIBE outro"
+  }
+ ],
+ "id": "tr27dta-short"
+}

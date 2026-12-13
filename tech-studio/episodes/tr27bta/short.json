@@ -1,0 +1,44 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "ஏழாயிரம் ரூபாய் இருந்த RAM, இப்போ நாப்பதாயிரம்! ஏன் தெரியுமா?",
+   "dir": "Frame 1: RAM stick slams; ₹ counter (approx, ≈ ₹95/$)"
+  },
+  {
+   "text": "AI chip-களுக்கு HBM-ங்கிற ஒரு special memory வேணும். அடுக்கடுக்கா வச்ச memory.",
+   "dir": "Cut-away of an AI chip, HBM stacks like a tiffin carrier"
+  },
+  {
+   "text": "சாதாரண RAM செய்யுற அதே silicon wafer-ல தான் இதுவும் செய்யணும். ஆனா அதே அளவு memory-க்கு, மூணு மடங்கு wafer சாப்பிடும்.",
+   "dir": "Wafer split: 3 parts HBM, 1 part normal RAM"
+  },
+  {
+   "text": "கல்யாண சீசன்ல பெரிய பார்ட்டி எல்லா மண்டபத்தையும் book பண்ணிட்டா, நம்ம சின்ன function-க்கு இடம் கிடைக்குமா? அதிக காசு தர்ற AI company-கள் பக்கம் factory-கள் திரும்பிடுச்சு.",
+   "dir": "Halls marked 'AI BOOKED'; laptop family outside"
+  },
+  {
+   "text": "அதனால laptop-க்கும் phone-க்கும் RAM குறைவு, விலை அதிகம். 2028 வரைக்கும் இறங்காதுன்னு analyst-கள் சொல்றாங்க.",
+   "dir": "Device price tags rising; calendar → 2028"
+  },
+  {
+   "text": "மீதி ஒம்பது 2027 மாற்றங்கள், நம்ம long video-ல.",
+   "dir": "Card '2027 ராசி பலன் →'"
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "</த> logo, LIKE + SUBSCRIBE outro"
+  }
+ ],
+ "id": "tr27bta-short"
+}
