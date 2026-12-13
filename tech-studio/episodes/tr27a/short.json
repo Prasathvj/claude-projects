@@ -1,0 +1,44 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "beats": [
+  {
+   "text": "This home robot costs twenty thousand dollars. And sometimes, a human is driving it.",
+   "dir": "Frame 1: humanoid robot (1X NEO sticker) reaching for a cup; reveal a VR-headset silhouette behind it"
+  },
+  {
+   "text": "It's called NEO, from the company 1X, and it's built to do household chores.",
+   "dir": "Robot in a kitchen cut-away; chore icons"
+  },
+  {
+   "text": "When it gets stuck, a remote operator in a VR headset can take over and see through its cameras.",
+   "dir": "Camera-eye beam to a remote desk; the operator's hands move, the robot's hands copy"
+  },
+  {
+   "text": "Every takeover also trains the robot, so one day it can do that chore alone.",
+   "dir": "Progress bar 'learning' fills"
+  },
+  {
+   "text": "The company says you approve each session, and you can blur people and block rooms.",
+   "dir": "Privacy toggles: approve / blur / no-go rooms"
+  },
+  {
+   "text": "So for now, the robot butler is part robot, part person. All ten 2027 trends are in our long video.",
+   "dir": "Half robot, half person outline; card '10 TRENDS FOR 2027 →'"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "LIKE + SUBSCRIBE outro"
+  }
+ ],
+ "id": "tr27a-short"
+}

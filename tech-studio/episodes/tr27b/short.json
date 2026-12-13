@@ -1,0 +1,44 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "beats": [
+  {
+   "text": "This RAM kit used to cost about seventy dollars. Now it's over four hundred. Here's why.",
+   "dir": "Frame 1: RAM stick slams down; price counter $72 → $439"
+  },
+  {
+   "text": "AI chips need a special stacked memory called HBM.",
+   "dir": "Cut-away of an AI chip with HBM stacks glowing"
+  },
+  {
+   "text": "It's made from the same silicon wafers as normal RAM, but it needs about three times as much wafer for the same amount of memory.",
+   "dir": "One wafer split: 3 slices to HBM, 1 to normal RAM"
+  },
+  {
+   "text": "So memory makers sell to the AI buyers who pay the most.",
+   "dir": "Conveyor turns towards a data-center building with $ tags"
+  },
+  {
+   "text": "Less is left for laptops, phones and PCs. Even a Raspberry Pi 5 went from a hundred and twenty dollars to three hundred and eighty-five.",
+   "dir": "Shelf of devices with up arrows; Pi sticker $120 → $385"
+  },
+  {
+   "text": "Analysts don't expect relief before 2028. Nine more 2027 trends are in our long video.",
+   "dir": "Calendar 2027 → 2028; card '10 TRENDS FOR 2027 →'"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "LIKE + SUBSCRIBE outro"
+  }
+ ],
+ "id": "tr27b-short"
+}

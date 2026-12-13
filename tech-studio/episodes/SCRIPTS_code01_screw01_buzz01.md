@@ -1,6 +1,6 @@
 # Scripts: code01, screw01, buzz01 (English) + code01ta, screw01ta, buzz01ta (Tamil)
 
-**Status (13 Dec):** DRAFT for owner approval. Nothing recorded.
+**Status (13 Dec):** DROPPED by the owner (replaced by the trend27 remake). Kept for reference only.
 Proven remakes #4, #6 and #7 from ANALYSIS_2026-12.md ("Proven content to remake"). #3 gas pump is already done (fuel01), so it was not picked again.
 Format (all six): Shorts only, how it works / how to use it, action in frame 1, Gemini "Orus" (gemini-3.1-flash-tts-preview, one model per video), no Max, clean studio dark (option B: THEME=charcoal GRID=plain + radial spotlight + vignette), spoken like + subscribe line + animated LIKE + SUBSCRIBE outro. English is global; Tamil is native spoken Tamil with Indian angles (written separately, not translated). No #shorts in titles.
 Pipeline files: `episodes/<id>/short.json` and `episodes/<id>ta/short.json`.

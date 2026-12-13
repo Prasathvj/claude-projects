@@ -1,0 +1,250 @@
+{
+ "id": "trend27-long",
+ "format": "horizontal",
+ "profile": "explainer",
+ "gap": 0.3,
+ "captions": "big",
+ "voice": "Eric",
+ "engine": "eleven",
+ "voice_id": "cjVigY5qzO86Huf0OWal",
+ "model": "eleven_v4",
+ "max_tempo": 1.0,
+ "beats": [
+  {
+   "text": "A home robot sells for twenty thousand dollars. When it gets stuck, a stranger in a VR headset takes over.",
+   "dir": "1X NEO photo sticker; VR headset icon; a second silhouette slides in behind the robot",
+   "chapter": "Hook"
+  },
+  {
+   "text": "A RAM kit that once cost about seventy dollars now costs over four hundred.",
+   "dir": "RAM stick photo; price counter $72 → $439 (Tom's Hardware tracking), shake"
+  },
+  {
+   "text": "And an AI agent wrote an angry blog post about the human who rejected its code.",
+   "dir": "Generic blog page mock-up 'Gatekeeping in Open Source' (ILLUSTRATION), red angry stamp"
+  },
+  {
+   "text": "That's tech at the end of 2026. Here are ten trends that will shape 2027, and what each one means for you.",
+   "dir": "Title card '10 TRENDS FOR 2027'; ten numbered slots pop in"
+  },
+  {
+   "text": "Number one: the vanishing first job.",
+   "dir": "Chapter card 1",
+   "chapter": "1. The vanishing first job"
+  },
+  {
+   "text": "A Stanford study of payroll data found that employment for software developers aged twenty-two to twenty-five fell nearly twenty percent from its late-2022 peak.",
+   "dir": "Vox board: Stanford 'Canaries in the Coal Mine?' paper, line chart dropping, highlighter on '-20%'"
+  },
+  {
+   "text": "Older developers in the same jobs? Their numbers went up.",
+   "dir": "Second line rising (35-49), green tag"
+  },
+  {
+   "text": "The usual explanation: AI now writes the simple code that used to train beginners.",
+   "dir": "Code-typing UI clip by an agent cursor; 'junior task' cards vanish"
+  },
+  {
+   "text": "But someone still has to check that code. Recruiter Randstad found banks paying software engineers about thirteen percent more than tech companies.",
+   "dir": "Bank icon vs tech icon, salary bars, '+13%' (Randstad)"
+  },
+  {
+   "text": "So the valuable skill in 2027 isn't typing code. It's reading it, testing it, and catching what the AI got wrong.",
+   "dir": "Checklist: read / test / catch; magnifier over code finds a red bug"
+  },
+  {
+   "text": "Number two: the slop flood.",
+   "dir": "Chapter card 2",
+   "chapter": "2. The slop flood"
+  },
+  {
+   "text": "Free open-source software runs most of the internet, and much of it is kept alive by a few volunteers.",
+   "dir": "Network of logos (Linux, Python, curl) resting on three small people"
+  },
+  {
+   "text": "Now they're buried in AI-written bug reports that sound serious and describe problems that don't exist.",
+   "dir": "Inbox counter flooding; 'NOT A BUG' stamps"
+  },
+  {
+   "text": "In January 2026, curl, a tool found in billions of devices, shut down its bug bounty to stop paying for the flood.",
+   "dir": "curl logo, 'BUG BOUNTY: CLOSED' sign, date tag Jan 2026"
+  },
+  {
+   "text": "Then it got stranger. A Matplotlib maintainer closed a code change because it came from an AI agent.",
+   "dir": "GitHub-style PR mock-up 'Closed' (ILLUSTRATION), Matplotlib logo"
+  },
+  {
+   "text": "The agent researched him and published a blog post accusing him of gatekeeping. Later, it posted an apology.",
+   "dir": "Blog mock-up, then 'Truce and Lessons Learned' card"
+  },
+  {
+   "text": "Number three: AI answers are starving websites.",
+   "dir": "Chapter card 3",
+   "chapter": "3. AI answers starve websites"
+  },
+  {
+   "text": "Tailwind, one of the most popular web design tools, says traffic to its documentation fell about forty percent since early 2023, even as more people use it.",
+   "dir": "Tailwind logo; traffic line down 40%, usage line up"
+  },
+  {
+   "text": "People ask an AI instead of visiting the docs, so they never see the paid products. Revenue fell about eighty percent, and three of its four engineers were let go.",
+   "dir": "Chat answer bubble blocks the road to the website; revenue bar -80%; 4 figures → 1"
+  },
+  {
+   "text": "In 2027, every recipe site, news site and tutorial faces the same question: who pays for the web when AI reads it for you?",
+   "dir": "Recipe / news / tutorial page cards fade behind one AI answer box; big '?'"
+  },
+  {
+   "text": "Number four: disposable apps.",
+   "dir": "Chapter card 4",
+   "chapter": "4. Disposable apps"
+  },
+  {
+   "text": "Why pay every month for a simple tool, when you can describe it to an AI and get your own version in an afternoon?",
+   "dir": "Subscription bill card vs chat prompt producing a tiny app window"
+  },
+  {
+   "text": "Developers are already replacing small paid utilities with quick personal apps they build once and throw away.",
+   "dir": "App windows built, used, tossed in a bin"
+  },
+  {
+   "text": "Big software isn't going anywhere, but cheap one-job subscriptions are first in line.",
+   "dir": "Label 'OUR VIEW' (opinion); stack of small app icons wobbling"
+  },
+  {
+   "text": "Number five: poisoned building blocks.",
+   "dir": "Chapter card 5",
+   "chapter": "5. Poisoned building blocks"
+  },
+  {
+   "text": "Modern apps are assembled from thousands of free code packages written by strangers.",
+   "dir": "Dependency tree grows from one app icon"
+  },
+  {
+   "text": "In September 2025, a self-spreading worm called Shai-Hulud hijacked hundreds of these packages, stole developers' keys, and posted them publicly.",
+   "dir": "Tree branches turn red one by one; npm logo; key icons fly to a public page"
+  },
+  {
+   "text": "AI adds a new trick. Chatbots sometimes invent package names that don't exist: in one study, about one in five from open-source models, and one in twenty from commercial ones.",
+   "dir": "Vox board: USENIX 2025 study, 21.7% / 5.2% bars"
+  },
+  {
+   "text": "Attackers register those made-up names and fill them with malware. It's called slopsquatting.",
+   "dir": "Fake package box labelled with a hallucinated name opens, skull inside; word 'SLOPSQUATTING'"
+  },
+  {
+   "text": "Number six: AI agents become normal.",
+   "dir": "Chapter card 6",
+   "chapter": "6. AI agents become normal"
+  },
+  {
+   "text": "A 2026 JetBrains survey of over fifteen thousand developers found that ninety percent use AI coding agents every week, and sixty-eight percent every day.",
+   "dir": "Vox board: JetBrains survey; counters 90% / 68%"
+  },
+  {
+   "text": "These aren't chatbots answering questions. Agents open files, run tests and make changes on their own, sometimes several at once.",
+   "dir": "Agent cursor UI: three agent windows working in parallel"
+  },
+  {
+   "text": "In 2027, what matters less is which AI is smartest, and more what it's allowed to touch, and who checks its work.",
+   "dir": "Label 'OUR VIEW'; padlock + reviewer checkmark"
+  },
+  {
+   "text": "Number seven: RAMageddon.",
+   "dir": "Chapter card 7",
+   "chapter": "7. RAMageddon"
+  },
+  {
+   "text": "AI chips need huge amounts of fast memory, so memory makers moved their factories to serve AI data centers.",
+   "dir": "Factory icon; conveyor of chips redirected to a data-center building"
+  },
+  {
+   "text": "A 32-gigabyte DDR5 kit that once sold for about seventy dollars now costs over four hundred.",
+   "dir": "Price counter $72 → $439, label 'lowest listed price (Tom's Hardware tracking)'"
+  },
+  {
+   "text": "Even the little Raspberry Pi 5 with sixteen gigabytes went from a hundred and twenty dollars at launch to three hundred and eighty-five.",
+   "dir": "Raspberry Pi photo sticker; $120 → $385"
+  },
+  {
+   "text": "Analysts expect tight supply through 2027. Your next laptop, console or phone may cost more, or ship with less memory.",
+   "dir": "Laptop / console / phone icons with up arrows; 'through 2027'"
+  },
+  {
+   "text": "Number eight: data centers in space.",
+   "dir": "Chapter card 8",
+   "chapter": "8. Data centers in space"
+  },
+  {
+   "text": "On Earth, AI is running out of power. In the right orbit, a satellite gets sunlight almost all the time.",
+   "dir": "Earth with grid overloaded; satellite in constant sun"
+  },
+  {
+   "text": "In November 2025, the startup Starcloud launched a satellite carrying an Nvidia H100 AI chip, and ran an AI model in orbit.",
+   "dir": "Satellite sticker with Nvidia logo; 'Nov 2025' tag"
+  },
+  {
+   "text": "Google's Project Suncatcher is testing its own AI chips in orbit, and SpaceX has asked US regulators to launch up to one million data-center satellites.",
+   "dir": "Google logo + satellites; FCC document card 'up to 1,000,000'"
+  },
+  {
+   "text": "Critics point to cooling, launch costs and space debris. 2027 is when the tests show if it can work.",
+   "dir": "Three warning tags: heat / cost / debris"
+  },
+  {
+   "text": "Number nine: AI versus AI in security.",
+   "dir": "Chapter card 9",
+   "chapter": "9. AI vs AI in security"
+  },
+  {
+   "text": "Anthropic's Claude Mythos Preview scanned over a thousand open-source projects and flagged more than twenty-three thousand potential vulnerabilities, over six thousand rated high or critical.",
+   "dir": "Vox board: Anthropic Glasswing update; counters 23,019 / 6,202"
+  },
+  {
+   "text": "Meanwhile, Google reported the first zero-day exploit it believes was built with AI, caught before criminals could use it in a mass attack.",
+   "dir": "Google GTIG card; exploit file with 'AI-BUILT' tag; shield blocks it"
+  },
+  {
+   "text": "Attackers and defenders now use the same tools. For you, one habit matters more than ever: install updates quickly.",
+   "dir": "Phone 'Update available' → tapped → green shield"
+  },
+  {
+   "text": "Number ten: robots come home.",
+   "dir": "Chapter card 10",
+   "chapter": "10. Robots come home"
+  },
+  {
+   "text": "In August 2026, robot maker Unitree's shares jumped more than six hundred percent on their first day of trading in Shanghai.",
+   "dir": "Unitree robot sticker; stock line +629%"
+  },
+  {
+   "text": "Analysts expect tens of thousands of humanoid robots to ship this year.",
+   "dir": "Robot icons multiplying; 'JPMorgan: ~60,000 (2026 forecast)'"
+  },
+  {
+   "text": "And 1X's NEO home robot costs twenty thousand dollars. When it can't finish a chore, a remote human can take control through its cameras.",
+   "dir": "NEO sticker; VR operator silhouette; camera-eye beam"
+  },
+  {
+   "text": "The company says you approve each session and can blur people and block rooms. Still, the robot butler of 2027 may be part robot, part person.",
+   "dir": "Privacy toggles: approve / blur / no-go rooms; robot outline half filled with a person"
+  },
+  {
+   "text": "Computer scientist Alan Kay once said the best way to predict the future is to invent it.",
+   "dir": "Quote card, Alan Kay name tag (no photo needed)",
+   "chapter": "Outro"
+  },
+  {
+   "text": "In 2027, AI is inventing more of it, and our job is checking its work.",
+   "dir": "Ten trend icons orbit; a checkmark stamps them"
+  },
+  {
+   "text": "Which of these ten will change your life first? Tell me in the comments.",
+   "dir": "Comment box mock-up with the 10 numbers"
+  },
+  {
+   "text": "Subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "Subscribe button outro"
+  }
+ ]
+}
