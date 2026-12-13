@@ -1,239 +1,212 @@
 {
  "id": "trend27ta-long",
  "format": "horizontal",
- "profile": "explainer",
- "gap": 0.3,
+ "profile": "tamil",
+ "gap": 0.35,
  "captions": "big",
- "voice": "Orus (ElevenLabs clone)",
  "engine": "eleven",
+ "voice": "Orus",
  "voice_id": "NMm2NMKOrl143L6FTWMB",
  "model": "eleven_v4",
  "language": "ta",
+ "stability": 0.5,
+ "similarity": 0.75,
+ "speed": 1.0,
+ "batch": 1,
  "max_tempo": 1.0,
+ "source": "owner's script (13 Dec), facts fixed per review; tech words in English letters",
  "beats": [
   {
-   "text": "ஒரு வருஷத்துக்கு முன்னாடி சுமார் ஏழாயிரம் ரூபாய் இருந்த RAM, இப்போ நாப்பதாயிரம் ரூபாய்க்கு மேல!",
-   "dir": "RAM stick slams; ₹ counter 6,800 → 41,700 ('≈ ₹95/$, approx')",
-   "chapter": "Hook"
+   "text": "ஒரு பக்கம் Junior developer வேலைகள் குறையுது. இன்னொரு பக்கம் RAM விலை நாலு மடங்குக்கு மேல எகிறுது. இன்னொரு பக்கம் AI-யே hacking-க்கு உதவுது.",
+   "chapter": "HOOK"
   },
   {
-   "text": "கிட்டத்தட்ட இருபது லட்சம் ரூபாய்க்கு ஒரு வீட்டு வேலை robot. ஆனா அது மாட்டிக்கிட்டா, எங்கயோ உட்கார்ந்திருக்கிற ஒரு ஆள் தான் அதை இயக்குவாரு.",
-   "dir": "NEO sticker; VR-operator silhouette appears behind it"
+   "text": "2027-ல நம்ம டெக் உலகம் எப்படி இருக்கும்னு யோசிச்சு பார்த்திருக்கீங்களா? ஒரு காலத்துல, எதிர்காலத்தை கணிக்க ஒரே வழி அதை நாமே உருவாக்குறது தான்னு சொன்னாங்க.",
+   "chapter": "HOOK"
   },
   {
-   "text": "புது வருஷம் வந்தா TV-ல ராசி பலன் போடுவாங்க இல்ல? இது டெக் உலகத்தோட 2027 ராசி பலன். ஆனா ஜோசியம் இல்ல, எல்லாத்துக்கும் ஆதாரம் இருக்கு.",
-   "dir": "Rasi-chart grid with 12 boxes turns into 10 tech icons; stamp 'ஆதாரத்தோட' (with proof)"
+   "text": "ஆனா இப்போ, நிறைய code-ஐ உருவாக்குறது AI. மனுஷங்களோட வேலை, வெறும் Approve button-ஐ click பண்றது மட்டும் தானா?",
+   "chapter": "HOOK"
   },
   {
-   "text": "பத்து விஷயம். ஒவ்வொண்ணும் உங்க வாழ்க்கையை எப்படி தொடும்னு பாக்கலாம்.",
-   "dir": "Ten numbered slots pop in"
+   "text": "பயப்பட வேண்டாம். இந்த மாற்றங்களை இப்பவே புரிஞ்சுகிட்டா, 2027-ல உங்களால ஜெயிக்க முடியும்.",
+   "chapter": "HOOK"
   },
   {
-   "text": "ஒண்ணாவது: RAM விலை ஏன் இப்படி எகிறுது?",
-   "dir": "Chapter card 1",
-   "chapter": "1. RAM விலை"
+   "text": "2027-ல ஒவ்வொரு டெக் ஆர்வலரும், developer-உம் தெரிஞ்சுக்க வேண்டிய பத்து பெரிய மாற்றங்கள் என்னென்ன? வாங்க decode பண்ணலாம்.",
+   "chapter": "HOOK"
   },
   {
-   "text": "AI chip-களுக்கு ரொம்ப வேகமான memory நிறைய வேணும். அதனால memory company-கள், தங்களோட factory-களை AI data center-கள் பக்கம் திருப்பிட்டாங்க.",
-   "dir": "Factory conveyor redirected to a data-center building"
+   "text": "முதல் மாற்றம், IT job market. நீங்க college முடிச்சு, கையால code எழுதி ஒரு Junior developer வேலைக்கு போகணும்னு நினைச்சா, ஒரு கசப்பான உண்மை இருக்கு.",
+   "chapter": "1 · Junior Developer-க்கு End-ஆ?"
   },
   {
-   "text": "கல்யாண சீசன்ல பெரிய பார்ட்டி எல்லா மண்டபத்தையும் book பண்ணிட்டா, நம்ம சின்ன function-க்கு இடமே கிடைக்காது. RAM-க்கும் இப்போ அதே நிலைமை தான்.",
-   "dir": "Wedding halls all marked 'AI BOOKED'; a small family with a laptop left outside"
+   "text": "பழைய மாதிரி Entry level coder வேலைகள் குறையுது. அமெரிக்காவுல Stanford பண்ண ஒரு ஆய்வுல, இருபத்திரெண்டு முதல் இருபத்தஞ்சு வயசு software developer-கள் எண்ணிக்கை, 2022 உச்சத்துல இருந்து கிட்டத்தட்ட இருபது சதவீதம் குறைஞ்சிருக்கு.",
+   "chapter": "1 · Junior Developer-க்கு End-ஆ?"
   },
   {
-   "text": "அமெரிக்காவுல சுமார் எழுபது dollar இருந்த 32GB RAM kit, இப்போ நானூறு dollar-க்கு மேல. நம்ம காசுல, ஏழாயிரத்துல இருந்து நாப்பதாயிரத்துக்கு மேல.",
-   "dir": "$72 → $439 with ₹ under it (label: approx, ≈ ₹95/$)"
+   "text": "ஆனா இதுல ஒரு நல்ல செய்தியும் இருக்கு. இப்போ முன்ன எப்போதும் இல்லாத அளவுக்கு code உருவாகுது. அதுவும் AI எழுதுற code. அதுல நிறைய bugs இருக்கலாம்.",
+   "chapter": "1 · Junior Developer-க்கு End-ஆ?"
   },
   {
-   "text": "2027 முழுக்க இது தொடரும்னு analyst-கள் சொல்றாங்க. புது laptop-ஓ phone-ஓ வாங்க plan இருந்தா, விலை கூடலாம், இல்லன்னா RAM கம்மியா வரலாம்.",
-   "dir": "Laptop / phone price tags rising; 'through 2027'"
+   "text": "அதனால bank-கள் மாதிரி tech இல்லாத company-கள் கூட, software engineer-களுக்கு tech company-களை விட சுமார் பதிமூணு சதவீதம் அதிக சம்பளம் தர்றதா Randstad சொல்லுது.",
+   "chapter": "1 · Junior Developer-க்கு End-ஆ?"
   },
   {
-   "text": "ரெண்டாவது: fresher-களுக்கான முதல் வேலை சுருங்குது.",
-   "dir": "Chapter card 2",
-   "chapter": "2. Fresher வேலை"
+   "text": "சிலர் இதை Slop maintainer வேலைன்னு கிண்டலா சொல்றாங்க: AI எழுதின code-ஐ சரி பண்றவங்க. 2027-ல code எழுத தெரிஞ்சவரை விட, AI எங்க தப்பு பண்ணியிருக்குன்னு கண்டுபிடிக்க தெரிஞ்சவருக்கு தான் மதிப்பு அதிகம்.",
+   "chapter": "1 · Junior Developer-க்கு End-ஆ?"
   },
   {
-   "text": "முன்னாடி campus-ல இருந்து வர்ற புது பசங்களுக்கு, சின்ன சின்ன code எழுதுற வேலை தான் training. இப்போ அதை AI நொடியில எழுதிடுது.",
-   "dir": "Campus placement board; small task cards picked up by an AI cursor"
+   "text": "ரெண்டாவது மாற்றம், Open source உலகத்துல நடக்குற நெருக்கடி. முன்னாடி Open source project-களுக்கு developer-கள் அக்கறையா code அனுப்புவாங்க.",
+   "chapter": "2 · Open Source Slopocalypse"
   },
   {
-   "text": "அமெரிக்காவுல Stanford பண்ண ஒரு ஆய்வுல, இருபத்திரெண்டு முதல் இருபத்தஞ்சு வயசு software developer-கள் எண்ணிக்கை, 2022 உச்சத்துல இருந்து கிட்டத்தட்ட இருபது சதவீதம் குறைஞ்சிருக்கு. ஆனா senior-கள் எண்ணிக்கை கூடியிருக்கு.",
-   "dir": "Vox board: Stanford paper, young line −20%, senior line up"
+   "text": "ஆனா இப்போ AI agent-களும் AI tool-களும், தரமில்லாத Pull request-களை குவிச்சு, maintainer-களை திணறடிக்குது.",
+   "chapter": "2 · Open Source Slopocalypse"
   },
   {
-   "text": "ஒரு நல்ல செய்தியும் இருக்கு. AI எழுதுற code-ஐ யாராவது check பண்ணணும் இல்ல? Bank-கள் இப்போ tech company-களை விட, சுமார் பதிமூணு சதவீதம் அதிக சம்பளம் தர்றதா Randstad சொல்லுது.",
-   "dir": "Bank vs tech salary bars, +13%"
+   "text": "Linux Foundation பண்ண ஒரு survey-ல, வர்ற Pull request-ல சுமார் இருபத்தஞ்சு சதவீதம் AI குப்பைன்னு maintainer-கள் கணக்கு போட்டிருக்காங்க. Zig project AI code-க்கு மொத்தமா தடை போட்டுடுச்சு. NetBSD-யும் AI code-ஐ அனுமதிக்கிறதில்ல.",
+   "chapter": "2 · Open Source Slopocalypse"
   },
   {
-   "text": "அதனால 2027-ல மதிப்பு, code டைப் பண்றதுல இல்ல. அதைப் படிச்சு, test பண்ணி, AI பண்ண தப்பைக் கண்டுபிடிக்கிறதுல தான்.",
-   "dir": "Magnifier finds a red bug in code; checklist read / test / catch"
+   "text": "இன்னொரு பக்கம், Tailwind CSS மாதிரி project-களுக்கு, மனுஷங்க documentation படிக்க வர்றது சுமார் நாப்பது சதவீதம் குறைஞ்சுடுச்சு. ஏன்னா எல்லாரும் AI-கிட்டயே கேட்டுக்குறாங்க. இது Open source வருமானத்தையே கேள்விக்குறி ஆக்கியிருக்கு.",
+   "chapter": "2 · Open Source Slopocalypse"
   },
   {
-   "text": "மூணாவது: AI agent-கள் சாதாரணம் ஆயிடுச்சு.",
-   "dir": "Chapter card 3",
-   "chapter": "3. AI agent"
+   "text": "மூணாவது மாற்றம், Disposable software. முன்னாடி ஒரு photo background நீக்கணும்னா, இல்ல ஒரு சின்ன billing app வேணும்னா, மாசா மாசம் நூறு, ஆயிரம் ரூபாய்னு subscription கட்டுவோம். பெரிய business-னா CRM software-க்கு லட்சக்கணக்குல செலவு பண்ணுவாங்க.",
+   "chapter": "3 · Disposable Software"
   },
   {
-   "text": "2026-ல JetBrains, பதினைஞ்சாயிரம் developer-கள்கிட்ட கேட்டாங்க. நூத்துக்கு தொண்ணூறு பேர் வாரா வாரம் AI agent use பண்றாங்க. அறுபத்தெட்டு பேர் தினமும்.",
-   "dir": "Vox board: JetBrains survey; 90 / 68 counters"
+   "text": "ஆனா இப்போ அது மாறிட்டு வருது. உங்களுக்கு தேவையான ஒரு சின்ன tool-ஐ, ஒரு AI chatbot-கிட்ட சொல்லி, சீக்கிரமா உங்களுக்காகவே உருவாக்கிக்கலாம்.",
+   "chapter": "3 · Disposable Software"
   },
   {
-   "text": "Agent-னா கேள்விக்கு பதில் சொல்ற chatbot இல்ல. அதுவே file-ஐ திறக்கும், test ஓட்டும், மாத்தங்கள் பண்ணும்.",
-   "dir": "Agent cursor UI, three windows working"
+   "text": "எங்க கணிப்பு: 2027-ல ஒரு சின்ன company கூட, தனக்கு தேவையான எளிய CRM-ஐ தானே build பண்ணி, சொந்த server-ல ஓட்ட முயற்சி பண்ணும். அதனால சின்ன சின்ன Software as a Service app-களுக்கு பெரிய போட்டி வரும்.",
+   "chapter": "3 · Disposable Software"
   },
   {
-   "text": "வீட்டுக்கு வேலைக்கு ஆள் வச்சா, சாவியைக் குடுத்துட்டு ஊருக்கு போயிட மாட்டோம் இல்ல? எந்த ரூம் வரைக்கும் போகலாம், வேலை சரியா நடந்துச்சான்னு பாப்போம். 2027-ல AI-க்கும் அது தான் பெரிய கேள்வி.",
-   "dir": "House keys; rooms with locks; checkmark; label 'OUR VIEW'"
+   "text": "நாலாவது மாற்றம், npm install பண்றதுல இருக்கிற புது ஆபத்து. முன்னாடி ஒரு சின்ன வேலைக்கு கூட நூறு external package-களை install பண்ணுவோம்.",
+   "chapter": "4 · Slopsquatting ஆபத்து"
   },
   {
-   "text": "நாலாவது: AI குப்பை வெள்ளம்.",
-   "dir": "Chapter card 4",
-   "chapter": "4. AI குப்பை"
+   "text": "ஆனா 2026 மே மாசம், Mini Shai-Hulud-ங்கிற ஒரு worm, TanStack உட்பட நூத்து அறுபதுக்கும் மேற்பட்ட npm, PyPI package-களை தாக்குச்சு.",
+   "chapter": "4 · Slopsquatting ஆபத்து"
   },
   {
-   "text": "Internet-ஓட பெரும்பகுதி, இலவச open-source software மேல தான் ஓடுது. அதைப் பல சமயம் சில volunteer-கள் தான் பாத்துக்கிறாங்க.",
-   "dir": "Logos resting on three small people"
+   "text": "அதை விட ஆபத்தான விஷயம், Slopsquatting. ஒரு ஆய்வுல, open source AI model-கள் சொன்ன package பெயர்கள்ல சுமார் இருபது சதவீதம், நிஜத்துல இல்லாத பெயர்கள். பெரிய commercial model-கள்ல இது சுமார் அஞ்சு சதவீதம்.",
+   "chapter": "4 · Slopsquatting ஆபத்து"
   },
   {
-   "text": "இப்போ அவங்களுக்கு, AI எழுதின பொய் bug report-கள் மலை மாதிரி குவியுது. பாக்க serious-ஆ இருக்கும், ஆனா அந்த problem-ஏ இருக்காது.",
-   "dir": "Inbox mountain; 'NOT A BUG' stamps"
+   "text": "Hacker-கள் அந்த இல்லாத பெயர்கள்ல malware package-ஐ upload பண்ணிடுவாங்க. நீங்க AI சொன்னதை நம்பி install பண்ணா, உங்க system hack ஆகிடும்.",
+   "chapter": "4 · Slopsquatting ஆபத்து"
   },
   {
-   "text": "பல கோடி device-கள்ல இருக்கிற curl-ங்கிற tool, இந்த தொல்லை தாங்காம, 2026 ஜனவரியில bug கண்டுபிடிச்சா பணம் தர்ற திட்டத்தையே மூடிட்டாங்க.",
-   "dir": "curl logo; 'BUG BOUNTY: CLOSED'"
+   "text": "அதனால நிறைய developer-கள், தேவையில்லாத package-களை தவிர்த்து, சின்ன சின்ன function-களை தாங்களே எழுதிக்கிறாங்க.",
+   "chapter": "4 · Slopsquatting ஆபத்து"
   },
   {
-   "text": "இதைவிட வேடிக்கை: Matplotlib-ங்கிற project-ல, ஒரு AI agent அனுப்பின code-ஐ ஒரு volunteer reject பண்ணினாரு. அந்த AI, அவரைப் பத்தி தேடி, அவரைத் திட்டி ஒரு blog post-ஏ போட்டுச்சு! அப்புறம் மன்னிப்பும் கேட்டுச்சு.",
-   "dir": "PR 'Closed' mock-up → angry blog mock-up → apology card (ILLUSTRATION)"
+   "text": "அஞ்சாவது மாற்றம், AI agent-களோட அடுத்த கட்டம். 2026 முழுக்க AI agent-கள் தான் trend. பல agent-கள் ஒண்ணா சேர்ந்து வேலை செய்யுற Multi agent swarm-களும் வந்துடுச்சு.",
+   "chapter": "5 · AI Agents → Harness"
   },
   {
-   "text": "அஞ்சாவது: AI பதில்கள், website-களை பட்டினி போடுது.",
-   "dir": "Chapter card 5",
-   "chapter": "5. AI பதில், website பட்டினி"
+   "text": "JetBrains survey படி, தொண்ணூறு சதவீத developer-கள் வாரா வாரம் AI coding agent-களை use பண்றாங்க. அறுபத்தெட்டு சதவீதம் பேர் தினமும்.",
+   "chapter": "5 · AI Agents → Harness"
   },
   {
-   "text": "இப்போ சமையல் recipe-க்கு கூட, website-க்கு போகாம AI-கிட்ட நேரா கேக்குறோம். அப்போ அந்த recipe எழுதினவங்களுக்கு வருமானம் எங்க இருந்து வரும்?",
-   "dir": "Recipe page fades behind an AI answer bubble; empty wallet"
+   "text": "எங்க கணிப்பு: 2027-ல பெரிய AI model-கள் எல்லாம் கிட்டத்தட்ட ஒரே அளவு திறமையோட இருக்கும். அதனால போட்டி model-ல இல்ல, Harness-ல தான் இருக்கும்.",
+   "chapter": "5 · AI Agents → Harness"
   },
   {
-   "text": "Tailwind-ங்கிற பிரபலமான design tool-க்கு இது நிஜமாவே நடந்துச்சு. Documentation-க்கு வர்ற கூட்டம் சுமார் நாப்பது சதவீதம் குறைஞ்சுது, வருமானம் சுமார் எண்பது சதவீதம் விழுந்துச்சு. நாலு engineer-ல மூணு பேரை அனுப்ப வேண்டியதா போச்சு.",
-   "dir": "Tailwind logo; −40% / −80% bars; 4 figures → 1"
+   "text": "Harness-னா, ஒரு AI-யை law, medicine, manufacturing, coding-னு ஒரு குறிப்பிட்ட துறையில, பாதுகாப்பா, rules-க்கு உட்பட்டு வேலை செய்ய வைக்கிற system. அந்த மாதிரி Harness tool-கள் தான் 2027-ல முக்கியமா இருக்கும்.",
+   "chapter": "5 · AI Agents → Harness"
   },
   {
-   "text": "2027-ல news site, recipe site, tutorial எல்லாருக்கும் இதே கேள்வி: AI நமக்காக படிச்சா, internet-க்கு யாரு காசு குடுப்பாங்க?",
-   "dir": "Big '?' over news / recipe / tutorial cards"
+   "text": "ஆறாவது மாற்றம், RAM தட்டுப்பாடு. டெக் உலகம் இதை RAMageddon-னு கூப்பிடுது.",
+   "chapter": "6 · RAMageddon"
   },
   {
-   "text": "ஆறாவது: ஒரு தடவை use பண்ணி தூக்கிப் போடுற app-கள்.",
-   "dir": "Chapter card 6",
-   "chapter": "6. தூக்கிப் போடுற app"
+   "text": "அமெரிக்காவுல ஒரு காலத்துல சுமார் எழுபது dollar-க்கு, அதாவது ஏழாயிரம் ரூபாய்க்கு கிடைச்ச 32GB DDR5 RAM, இப்போ நாலு மடங்குக்கும் மேல விலை ஏறிடுச்சு. Raspberry Pi 5, 16GB model கூட, நூத்தி இருபது dollar-ல இருந்து முன்னூத்தி எண்பத்தஞ்சு dollar-க்கு ஏறிடுச்சு.",
+   "chapter": "6 · RAMageddon"
   },
   {
-   "text": "கல்யாணத்துக்கு பந்தல் போடுவாங்க. Function முடிஞ்சதும் பிரிச்சிடுவாங்க. App-களும் இப்போ அப்படி ஆயிட்டு வருது.",
-   "dir": "Paper-cut pandal goes up and comes down; app window does the same"
+   "text": "இதுக்கு என்ன காரணம்? AI GPU-களுக்கு அதிக அளவு High Bandwidth Memory தேவைப்படுது. Samsung, SK Hynix, Micron மாதிரி company-கள், நம்ம laptop RAM-ஐ விட, AI data center memory-ஐ தான் முதல்ல செய்யுறாங்க.",
+   "chapter": "6 · RAMageddon"
   },
   {
-   "text": "ஒரு சின்ன வேலைக்கு மாசா மாசம் subscription கட்டுறதுக்கு பதிலா, AI-கிட்ட சொல்லி, அரை நாள்ல நமக்கே ஒரு app செஞ்சுக்கலாம். வேலை முடிஞ்சதும் தூக்கிப் போடலாம்.",
-   "dir": "Subscription bill vs chat prompt building a tiny app; bin"
+   "text": "இந்த தட்டுப்பாடு 2027 முழுக்க தொடரும்னும், 2028-ல தான் விலை இறங்க ஆரம்பிக்கும்னும் analyst-கள் சொல்றாங்க.",
+   "chapter": "6 · RAMageddon"
   },
   {
-   "text": "பெரிய software எங்கயும் போகாது. ஆனா ஒரே ஒரு வேலைக்கான சின்ன subscription-களுக்கு தான் முதல் அடி.",
-   "dir": "Label 'OUR VIEW'; small app icons wobble"
+   "text": "ஏழாவது மாற்றம், Self hosting. எங்க பார்வையில, இது 2027-ல இன்னும் வளரும்.",
+   "chapter": "7 · Self-Hosting"
   },
   {
-   "text": "ஏழாவது: கலப்பட building block-கள்.",
-   "dir": "Chapter card 7",
-   "chapter": "7. கலப்பட code"
+   "text": "Cloud-ல திடீர்னு பெரிய bill வர்ற கதைகளை நிறைய developer-கள் கேட்டிருக்காங்க. அதனால சிலர், சொந்தமா ஒரு சின்ன VPS server-ஐ வாடகைக்கு எடுத்து, Docker, Coolify மாதிரி open source tool-களை போட்டு, தங்களோட app-களை தாங்களே host பண்றாங்க.",
+   "chapter": "7 · Self-Hosting"
   },
   {
-   "text": "இன்னைக்கு ஒரு app-ஐ, முன்பின் தெரியாதவங்க எழுதின ஆயிரக்கணக்கான இலவச code package-களை சேர்த்து தான் கட்டுறாங்க.",
-   "dir": "Dependency tree grows"
+   "text": "App திடீர்னு viral ஆனாலும், shock ஆகுற மாதிரி cloud bill வராதுங்கிறது தான் இதுல இருக்கிற பெரிய plus. ஆனா server-ஐ பாத்துக்கிற பொறுப்பு உங்க தலையில தான்.",
+   "chapter": "7 · Self-Hosting"
   },
   {
-   "text": "சமையல்ல ஒரு பாக்கெட் கலப்பட மசாலா போதும், முழு சாப்பாடும் கெட்டுப் போகும். 2025 செப்டம்பர்ல, Shai-Hulud-ங்கிற ஒரு worm, நூற்றுக்கணக்கான package-களை கைப்பற்றி, developer-களோட ரகசிய key-களைத் திருடி, எல்லாருக்கும் தெரியுற மாதிரி போட்டுச்சு.",
-   "dir": "Masala packet with skull drops into a pot → tree branches turn red; keys fly to a public page"
+   "text": "எட்டாவது மாற்றம், Science fiction மாதிரி தெரியும். ஆனா நிஜமா நடக்குது. விண்வெளியில data center-கள்.",
+   "chapter": "8 · Space Data Centers"
   },
   {
-   "text": "AI இதுல ஒரு புது ஓட்டையைத் திறந்திருக்கு. Chatbot-கள் சில சமயம் இல்லாத package பேரை கற்பனை பண்ணி சொல்லுது. ஒரு ஆய்வுல, open-source model-கள் சொன்னதுல அஞ்சுல ஒண்ணு பொய்யான பேரு.",
-   "dir": "Vox board: USENIX study 21.7% (open-source) / 5.2% (commercial)"
+   "text": "பூமியில மின்சாரமும் cooling-உம் பெரிய பிரச்சனையா மாறிட்டதால, பெரிய tech company-கள் விண்வெளி பக்கம் பாக்குறாங்க.",
+   "chapter": "8 · Space Data Centers"
   },
   {
-   "text": "திருடங்க அந்த பொய் பேர்லயே நிஜமா ஒரு package உருவாக்கி, உள்ள malware வச்சிடுறாங்க. AI சொன்ன கடை பேர்ல, திருடன் கடை திறக்கிற மாதிரி. இதுக்கு பேரு slopsquatting.",
-   "dir": "AI points to an imaginary shop sign; a masked man opens a real shop under it; word 'SLOPSQUATTING'"
+   "text": "SpaceX, orbital data center-களுக்காக பத்து லட்சம் வரை satellite-களுக்கு அனுமதி கேட்டிருக்கு. Google, தன்னோட Project Suncatcher மூலமா, TPU chip-கள் இருக்கிற satellite-களை test பண்ணுது.",
+   "chapter": "8 · Space Data Centers"
   },
   {
-   "text": "எட்டாவது: AI-க்கு எதிரா AI.",
-   "dir": "Chapter card 8",
-   "chapter": "8. AI vs AI"
+   "text": "Starcloud-ங்கிற company ஏற்கனவே விண்வெளிக்கு Nvidia H100 chip-ஐ அனுப்பி, NanoGPT-ங்கிற ஒரு குட்டி AI model-ஐ அங்கயே train பண்ணி காட்டியிருக்கு.",
+   "chapter": "8 · Space Data Centers"
   },
   {
-   "text": "Anthropic-ஓட Claude Mythos Preview, ஆயிரத்துக்கும் மேல open-source project-களை அலசி, இருபத்து மூணாயிரத்துக்கும் மேல பாதுகாப்பு ஓட்டைகள் இருக்கலாம்னு காட்டுச்சு. அதுல ஆறாயிரத்துக்கும் மேல ஆபத்தானவைன்னு மதிப்பிட்டாங்க.",
-   "dir": "Vox board: Anthropic Glasswing update; 23,019 / 6,202"
+   "text": "ஒன்பதாவது மாற்றம், Cyber security-ல நடக்குற AI போர்.",
+   "chapter": "9 · AI Hacking போர்"
   },
   {
-   "text": "அதே சமயம், AI உதவியோட உருவான ஒரு zero-day attack-ஐ முதல் தடவையா கண்டுபிடிச்சதா Google சொல்லுச்சு. பெரிய அளவுல தாக்குறதுக்கு முன்னாடியே நிறுத்திட்டாங்க.",
-   "dir": "Exploit file 'AI-BUILT' blocked by a shield; Google GTIG card"
+   "text": "Anthropic-ஓட Claude Mythos Preview, ஆயிரத்துக்கும் மேல open source project-களை அலசி, இருபத்து மூணாயிரத்துக்கும் மேல பாதுகாப்பு ஓட்டைகள் இருக்கலாம்னு காட்டியிருக்கு. அதுல ஆறாயிரத்துக்கும் மேல ஆபத்தானவை.",
+   "chapter": "9 · AI Hacking போர்"
   },
   {
-   "text": "திருடனுக்கும் போலீசுக்கும் இப்போ ஒரே ஆயுதம். நமக்கு ஒரே வழி: phone-ல update வந்தா, தள்ளிப் போடாம உடனே போடுங்க.",
-   "dir": "Thief and police icons holding the same AI chip; phone 'Update' tapped → green shield"
+   "text": "இன்னொரு பக்கம், hacker-களும் AI-யை வச்சு zero day exploit உருவாக்க ஆரம்பிச்சிருக்காங்க. அப்படி ஒண்ணை முதல் தடவையா கண்டுபிடிச்சு, பெரிய attack-க்கு முன்னாடியே நிறுத்தினதா Google சொல்லுது.",
+   "chapter": "9 · AI Hacking போர்"
   },
   {
-   "text": "ஒம்பதாவது: விண்வெளியில data center.",
-   "dir": "Chapter card 9",
-   "chapter": "9. Space-ல data center"
+   "text": "அதே நேரம், போலி AI bug report-கள் அதிகமானதால, curl மாதிரி பெரிய project-கள் தங்களோட Bug bounty திட்டத்தையே நிறுத்த வேண்டியதா போச்சு. 2027-ல cyber security ஒரு பெரிய AI versus AI போரா மாறும்.",
+   "chapter": "9 · AI Hacking போர்"
   },
   {
-   "text": "நம்ம ஊர்ல summer-ல current cut ஆனா எப்படி இருக்கும்? AI data center-களுக்கும் இப்போ அதே கவலை: கரண்ட் பத்தல.",
-   "dir": "Ceiling fan stopping in a hot room → data center with power meter in red"
+   "text": "பத்தாவது மற்றும் கடைசி மாற்றம், Humanoid robot-கள். இந்த வருஷம் மட்டும் சுமார் அறுபதாயிரம் மனித வடிவ robot-கள் விற்பனைக்கு போகும்னு JPMorgan கணிக்குது.",
+   "chapter": "10 · Humanoid Robots"
   },
   {
-   "text": "ஆனா சரியான orbit-ல, satellite-க்கு கிட்டத்தட்ட எப்பவுமே வெயில் அடிக்கும். Solar panel நிக்காம current தயாரிக்கும்.",
-   "dir": "Orbit diagram on the day/night line, always lit"
+   "text": "சீனாவோட Unitree company, Shanghai பங்குச்சந்தையில முதல் நாளே அறுநூறு சதவீதத்துக்கு மேல ஏறி பெரிய hit அடிச்சுது. Tesla, தன்னோட Model S, Model X கார் தயாரிப்பையே நிறுத்திட்டு, அந்த இடத்துல Optimus robot செய்ய போறாங்க.",
+   "chapter": "10 · Humanoid Robots"
   },
   {
-   "text": "2025 நவம்பர்ல, Starcloud-ங்கிற company, Nvidia H100 chip இருக்கிற satellite-ஐ அனுப்பி, space-லயே ஒரு AI model-ஐ ஓட்டிக் காட்டுச்சு. Google-உம் தன்னோட AI chip-களை orbit-ல test பண்ணுது. SpaceX, பத்து லட்சம் data center satellite-கள் அனுப்ப அனுமதி கேட்டிருக்கு.",
-   "dir": "Starcloud + Nvidia sticker; Google logo; FCC card 'up to 10,00,000'"
+   "text": "ஆனா இதுல ஒரு சுவாரசியமான உண்மை இருக்கு. இருபதாயிரம் dollar விலையுள்ள 1X NEO மாதிரி வீட்டு வேலை robot-கள், சிக்கலான வேலை வரும்போது தானா செய்ய முடியாம திணறுது.",
+   "chapter": "10 · Humanoid Robots"
   },
   {
-   "text": "ஆனா space-ல சூட்டை வெளியேத்துறது கஷ்டம், launch செலவும் அதிகம். இது வேலை செய்யுமான்னு 2027-ல தெரியும்.",
-   "dir": "Warning tags heat / cost / debris"
+   "text": "அப்போ company-ஓட ஒரு ஊழியர் VR headset போட்டு, remote-ஆ அந்த robot-ஐ இயக்குறாரு. அதாவது, வீட்டு வேலையை முழுசா தானா செய்யுற robot-கள் வர இன்னும் கொஞ்ச காலம் ஆகும்.",
+   "chapter": "10 · Humanoid Robots"
   },
   {
-   "text": "பத்தாவது: robot வீட்டுக்கு வருது.",
-   "dir": "Chapter card 10",
-   "chapter": "10. Robot வீட்டுக்கு வருது"
+   "text": "மொத்தத்துல, 2027-ல டெக் உலகம் பயமுறுத்துற மாதிரி இருந்தாலும், ஒரு விஷயம் தெளிவா இருக்கு. AI-யை எதிரியா பாக்காம, அதை சரியா வழி நடத்தவும், சரி பாக்கவும் தெரிஞ்சவங்களுக்கு தான் இனி எதிர்காலம்.",
+   "chapter": "OUTRO"
   },
   {
-   "text": "2026 ஆகஸ்ட்ல, Unitree-ங்கிற சீன robot company-யோட share, Shanghai-ல முதல் நாளே அறுநூறு சதவீதத்துக்கு மேல ஏறுச்சு.",
-   "dir": "Unitree robot sticker; stock line +629%"
+   "text": "இந்த பத்து மாற்றங்கள்ல உங்களை ரொம்ப ஆச்சரியப்படுத்தியது எது? இல்ல 2027-ல எதை நினைச்சு உங்களுக்கு பயமா இருக்கு? கீழ comment-ல சொல்லுங்க.",
+   "chapter": "OUTRO"
   },
   {
-   "text": "1X-ங்கிற company-யோட NEO, வீட்டு வேலை செய்யுற robot. விலை இருபதாயிரம் dollar, நம்ம காசுல கிட்டத்தட்ட பத்தொம்பது லட்சம்.",
-   "dir": "NEO sticker; $20,000 ≈ ₹19 lakh (approx)"
-  },
-  {
-   "text": "ஆனா ஒரு twist. அது ஒரு வேலையில மாட்டிக்கிட்டா, எங்கயோ VR headset போட்டு உட்கார்ந்திருக்கிற ஒரு ஆள், அதோட camera வழியா பாத்து அதை இயக்குவாரு.",
-   "dir": "Camera-eye beam to a remote VR operator; hands mirror"
-  },
-  {
-   "text": "நம்ம ஊரு பொம்மலாட்டம் மாதிரி: பொம்மை ஆடுது, ஆனா நூல் பின்னாடி ஒரு ஆள் கையில. ஒவ்வொரு தடவையும் உங்க அனுமதி வேணும், முகத்தை blur பண்ணலாம், சில ரூம்களை block பண்ணலாம்னு company சொல்லுது.",
-   "dir": "Puppet strings above the robot lead to a hidden hand; privacy toggles"
-  },
-  {
-   "text": "அப்போ 2027 ராசி பலன் இது தான்: விலை ஏறும், வேலை மாறும், robot வீட்டுக்கு வரும். ஆனா எல்லாத்தையும் check பண்ற பொறுப்பு, இன்னும் நம்ம கையில தான்.",
-   "dir": "Rasi grid returns with the 10 icons; hand holding a checkmark",
-   "chapter": "முடிவு"
-  },
-  {
-   "text": "இந்த பத்துல எது உங்களை முதல்ல தொடும்? Comment-ல சொல்லுங்க.",
-   "dir": "Comment box with numbers 1-10"
-  },
-  {
-   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
-   "dir": "</த> logo, LIKE + SUBSCRIBE outro"
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க. அடுத்த வீடியோல சந்திக்கலாம்.",
+   "chapter": "OUTRO"
   }
  ]
 }
