@@ -1,0 +1,48 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "Hello, நான் உங்க SIM customer care-ல இருந்து பேசுறேன். உங்க line-ல problem. Star நாலு சைபர் ஒண்ணு star போட்டு, நான் சொல்ற number அடிங்க.",
+   "dir": "Frame 1: phone ringing 'Customer Care' (no real brand); caller bubble; thumb types *401* (ILLUSTRATION)"
+  },
+  {
+   "text": "அடிக்காதீங்க! அது problem fix பண்ற code இல்ல. உங்களுக்கு வர்ற எல்லா call-ஐயும், அவங்க phone-க்கு திருப்பி விடுற code.",
+   "dir": "Red STOP hand; incoming calls bend away to the scammer's phone; 'CALL FORWARDING: ON'"
+  },
+  {
+   "text": "Postman உங்க வீட்டு letter எல்லாத்தையும், திருடன் வீட்டுல போடுற மாதிரி தான்.",
+   "dir": "Paper-cut postman on a cycle drops letters at the wrong door marked with a mask icon"
+  },
+  {
+   "text": "Bank OTP call-ஓ, WhatsApp login code call-ஓ வந்தா, அது அவங்ககிட்ட தான் போகும். நீங்க ஒண்ணுமே தெரியாம உட்கார்ந்திருப்பீங்க.",
+   "dir": "OTP voice call lands on the scammer's phone 'உங்க code 4 8 2 9'; your phone silent with a tea glass beside it"
+  },
+  {
+   "text": "2024-லயே DoT இதைப் பத்தி எச்சரிக்கை கொடுத்துச்சு. ஆனா scammer-கள் code-ஐ மாத்திக்கிட்டே இருப்பாங்க.",
+   "dir": "Vox board: DoT advisory card (2024) with highlighter; codes *401* / **21* shuffle like cards"
+  },
+  {
+   "text": "Phone settings-ல call forwarding off-ஆ இருக்கான்னு பாருங்க. நிறைய network-ல star hash ரெண்டு ஒண்ணு hash போட்டாலும் தெரியும். Hash hash சைபர் சைபர் ரெண்டு hash, எல்லா forwarding-ஐயும் cancel பண்ணும்.",
+   "dir": "Settings > Call forwarding toggle OFF; keypad *#21# then ##002# with 'Erasure successful'"
+  },
+  {
+   "text": "ஏமாந்துட்டீங்கன்னா, உடனே 1930-க்கு call பண்ணுங்க.",
+   "dir": "Big 1930 card with a phone icon; cybercrime.gov.in under it"
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "</த> logo, thumbs-up pops with a burst, SUBSCRIBE button clicked by a cursor, bell rings"
+  }
+ ],
+ "id": "code01ta-short"
+}

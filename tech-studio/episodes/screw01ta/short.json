@@ -1,0 +1,44 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "இந்த screw-ஐ யாராலயும் கழட்ட முடியாது. பாருங்க, திருப்ப திருப்ப screwdriver வழுக்கிக்கிட்டே வருது.",
+   "dir": "Frame 1: screwdriver turning anticlockwise, slipping out again and again"
+  },
+  {
+   "text": "இது ஒரு one-way screw. நம்ம Chennai one-way road மாதிரி: உள்ள போகலாம், திரும்பி வர முடியாது.",
+   "dir": "One-way road sign with an arrow morphs into the screw head"
+  },
+  {
+   "text": "Head-ஐ zoom பண்ணி பாருங்க. ஒவ்வொரு பள்ளத்துலயும் பாதி நேரா இருக்கு, பாதி சரிவா வெட்டியிருக்கு.",
+   "dir": "Cut-away of the head; ramp halves glow yellow, flat walls white"
+  },
+  {
+   "text": "Tight பண்ணும்போது, screwdriver நேரான பக்கத்துல அழுத்துது. கழட்ட திருப்புனா, சரிவு மேல ஏறி சர்ருன்னு வெளிய வந்துடும்.",
+   "dir": "Green arrows: tightens; red arrows: blade climbs the ramp and pops out"
+  },
+  {
+   "text": "அதனால தான் public இடங்கள்ல இந்த மாதிரி screw போடுவாங்க. போடுறது ஈஸி, திருடுறது கஷ்டம்.",
+   "dir": "Restroom partition, sign board, bench cards; 'போடலாம் / கழட்ட முடியாது'"
+  },
+  {
+   "text": "உங்க iPhone-லயும் இதோட ஒரு சொந்தக்கார screw இருக்கு. அஞ்சு இதழ் பூ மாதிரி shape. 2011-ல Apple இதுக்கு மாறினப்போ, சாதாரண screwdriver-ல திறக்கவே முடியல.",
+   "dir": "Five-petal flower morphs into the pentalobe screw beside a phone port; '2011' stamp; normal drivers crossed out"
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "</த> logo, thumbs-up pops with a burst, SUBSCRIBE button clicked by a cursor, bell rings"
+  }
+ ],
+ "id": "screw01ta-short"
+}

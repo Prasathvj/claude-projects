@@ -1,0 +1,44 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "beats": [
+  {
+   "text": "Try to unscrew this, and your screwdriver just slips out. Every single time.",
+   "dir": "Frame 1: macro of a screwdriver turning anticlockwise on a round screw head; it jumps out with a slip spark, three times in quick cuts"
+  },
+  {
+   "text": "Look closely at the head. Half of each slot is sliced away into a ramp.",
+   "dir": "Punch zoom into the head; the metal turns into a cut-away; the ramp halves glow yellow, the flat walls glow white"
+  },
+  {
+   "text": "Turn it clockwise, and the blade pushes on the flat walls. It tightens like any screw.",
+   "dir": "Cut-away: blade presses the flat walls (green arrows); screw sinks into wood, counter ticks down"
+  },
+  {
+   "text": "Turn it back, and the blade hits the ramps and rides straight up and out.",
+   "dir": "Same cut-away, red arrows: the blade climbs the ramp and pops out; label 'ONE-WAY SCREW'"
+  },
+  {
+   "text": "That's why you see them in public bathrooms and on signs: easy to fit, hard to steal.",
+   "dir": "Quick cards: a restroom partition, a street sign, a park bench, each with a glowing one-way screw; 'EASY IN / NO OUT'"
+  },
+  {
+   "text": "Your iPhone has a cousin: in 2011, Apple switched to a five-lobed screw most toolboxes couldn't turn.",
+   "dir": "Generic phone bottom edge, zoom to a tiny five-lobed screw beside the port; '2011' stamp; a toolbox of normal drivers all marked X; label 'PENTALOBE'"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "LIKE + SUBSCRIBE outro: thumbs-up pops, SUBSCRIBE button clicked by a cursor, bell rings"
+  }
+ ],
+ "id": "screw01-short"
+}

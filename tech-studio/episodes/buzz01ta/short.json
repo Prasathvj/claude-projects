@@ -1,0 +1,44 @@
+{
+ "format": "vertical",
+ "gap": 0.25,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "tamil",
+ "batch": 4,
+ "beats": [
+  {
+   "text": "Office meeting-ல phone silent-ல இருக்கு. திடீர்னு pocket-ல 'ர்ர்ர்ர்'. Boss திரும்பி பாக்குறாரு. சத்தமே இல்லாம, இந்த அதிர்வு எங்க இருந்து வருது?",
+   "dir": "Frame 1: phone buzzing in a shirt pocket at a meeting table, ripple lines; a boss silhouette turns"
+  },
+  {
+   "text": "உள்ள ஒரு குட்டி motor இருக்கு. ஒரு shirt button size தான். ஆனா ஒரு நிமிஷத்துக்கு பத்தாயிரம் தடவைக்கு மேல சுத்தும்.",
+   "dir": "X-ray into the phone; a shirt button next to the motor for size; RPM counter past 10,000"
+  },
+  {
+   "text": "வீட்டு fan-ல ஒரு blade கொஞ்சம் வளைஞ்சா என்ன ஆகும்? Fan முழுசா ஆடும் இல்ல? இதுவும் அதே trick தான்.",
+   "dir": "Ceiling fan with one bent blade wobbling, then the same wobble on the motor"
+  },
+  {
+   "text": "Motor முனையில ஒரு பக்கம் மட்டும் கனமான எடை. அது சுத்த சுத்த, phone-ஐ அங்கயும் இங்கயும் இழுக்குது. அது தான் அந்த 'ர்ர்ர்ர்'.",
+   "dir": "Half-moon weight spins; force arrow; phone jerks left-right"
+  },
+  {
+   "text": "இப்போ நிறைய புது phone-ல வேற ஒரு smart part இருக்கு. Spring-ல ஒரு எடை, magnet அதை முன்னும் பின்னும் தள்ளுது. சுத்தவே சுத்தாது.",
+   "dir": "Linear motor cut-away: magnet, coil, mass on springs sliding"
+  },
+  {
+   "text": "அது டக்குனு start ஆகி, டக்குனு நிக்கும். அதனால தான் type பண்ணும்போது, ஒவ்வொரு எழுத்துக்கும் ஒரு குட்டி 'டக்' feel ஆகுது.",
+   "dir": "Tamil keyboard keys pressed, each with a small 'டக்' burst; sharp waveform"
+  },
+  {
+   "text": "வீடியோ பிடிச்சிருந்தா like பண்ணுங்க. இது மாதிரி டெக் கதைகளுக்கு, TechDecoded தமிழ் சப்ஸ்க்ரைப் பண்ணுங்க.",
+   "dir": "</த> logo, thumbs-up pops with a burst, SUBSCRIBE button clicked by a cursor, bell rings"
+  }
+ ],
+ "id": "buzz01ta-short"
+}

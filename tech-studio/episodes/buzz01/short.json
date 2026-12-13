@@ -1,0 +1,40 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "beats": [
+  {
+   "text": "Your phone buzzes across the table. Inside, a tiny motor is spinning over ten thousand times a minute.",
+   "dir": "Frame 1: phone buzzing and sliding on a dark table with ripple lines; X-ray cut-away reveals a small motor, RPM counter races past 10,000 (labelled 'typical small motor')"
+  },
+  {
+   "text": "The trick? A lopsided weight on its shaft.",
+   "dir": "Macro: a half-moon brass weight on the motor shaft, highlighted; a balanced wheel next to it for contrast"
+  },
+  {
+   "text": "Each turn yanks the phone one way, then the other. That's the buzz.",
+   "dir": "Top-down: the weight spins, a force arrow sweeps round; the phone outline jerks left-right in sync; waveform 'buzz'"
+  },
+  {
+   "text": "Many newer phones use a smarter part: a weight on springs, shoved back and forth by a magnet.",
+   "dir": "Cut-away of a linear motor: magnet + coil, a mass on two springs sliding left-right; label 'LINEAR MOTOR'"
+  },
+  {
+   "text": "It stops almost instantly, so it can tap instead of buzz. That's the click you feel when you type.",
+   "dir": "Two waveforms: spinning motor = slow mushy ramp, linear = sharp spike; keyboard keys pressed, each with a small 'tap' burst"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "LIKE + SUBSCRIBE outro: thumbs-up pops, SUBSCRIBE button clicked by a cursor, bell rings"
+  }
+ ],
+ "id": "buzz01-short"
+}

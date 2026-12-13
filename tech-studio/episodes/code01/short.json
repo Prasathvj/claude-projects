@@ -1,0 +1,40 @@
+{
+ "format": "vertical",
+ "gap": 0.15,
+ "captions": "big",
+ "voice": "Orus",
+ "max_tempo": 1.0,
+ "model": "gemini-3.1-flash-tts-preview",
+ "host": "off",
+ "theme": "dark",
+ "subscribe_line": true,
+ "profile": "fast",
+ "batch": 1,
+ "beats": [
+  {
+   "text": "A stranger asks you to dial a code: star, star, two, one, star, then their number. Don't.",
+   "dir": "Frame 1: a thumb typing **21* on a phone keypad, an 'Unknown caller' bubble says 'dial this to fix your line'; on 'Don't' a red STOP hand slams over the call button"
+  },
+  {
+   "text": "It's a real network code. It forwards all your calls to them.",
+   "dir": "Network map: incoming calls fly towards your phone, then bend away mid-air to a hooded figure's phone; label 'CALL FORWARDING: ON'"
+  },
+  {
+   "text": "So when your bank or WhatsApp calls with a login code, the scammer answers. Not you.",
+   "dir": "Split screen: bank and chat-app call cards ring (generic logos, ILLUSTRATION) and land on the scammer's phone showing 'Your code is 4 8 2 9'; your phone stays silent with a grey X"
+  },
+  {
+   "text": "Two codes fight back. Star, hash, two, one, hash shows if your calls are being forwarded.",
+   "dir": "Keypad types *#21#; a network popup (ILLUSTRATION) reads 'Voice: forwarded to +XX XXXX'; the number glows red"
+  },
+  {
+   "text": "And hash, hash, zero, zero, two, hash cancels all forwarding. Codes vary by carrier, so check your phone's settings too.",
+   "dir": "Keypad types ##002#; popup 'Erasure successful'; the bent call arrows snap back to your phone; small card: Settings > Phone > Call forwarding (iPhone / Android icons)"
+  },
+  {
+   "text": "Like and subscribe to TechDecoded with Max for more tech, decoded.",
+   "dir": "LIKE + SUBSCRIBE outro: thumbs-up pops, SUBSCRIBE button clicked by a cursor, bell rings"
+  }
+ ],
+ "id": "code01-short"
+}
