@@ -45,8 +45,8 @@ Max is an animated character. Narration is AI-generated (ElevenLabs voice); the 
 
 **Settings:** Category: Science & Technology · Not made for kids · Altered/synthetic content: Yes (AI narration) · Language: Tamil
 
-**Thumbnails (14 Dec, for YouTube Test & Compare — upload all three):**
-- `thumbnail_a.jpg` — RAM stick, "₹7,000 → ₹40,000 ஏன்?!" (money shock; recommended default)
-- `thumbnail_b.jpg` — robot + hidden VR operator, "உள்ள ஒரு ஆள்!" (₹19 லட்சம் ROBOT)
-- `thumbnail_c.jpg` — "2027" cracked + satellite, robot, RAM, "பயப்படணுமா?"
-Rules applied (fixes for the 0.8% CTR): one hero object, 2–3 Tamil words that add a question the title doesn't answer, dark navy for contrast on YouTube's white and dark pages, no Max, no orange text, bottom-right kept clear for the duration badge, checked at 168 px. Source: hf/thumbs/trend27ta/gen.py.
+**Thumbnails v2 (14 Dec, photo-real; owner rejected the flat v1) — upload all three to YouTube Test & Compare:**
+- `thumbnail_a.jpg` — shocked face + glowing RAM stick, "₹7,000 → ₹40,000 ஏன்?!" (recommended default)
+- `thumbnail_b.jpg` — white humanoid robot, hidden glowing figure circled, "உள்ள ஒரு ஆள்!"
+- `thumbnail_c.jpg` — Earth at night from orbit + shocked face, "2027 பயப்படணுமா?"
+Faces and scenes are AI-generated (SDXL-Turbo, run locally, free) — not real people. Text, arrows and circles added by hand (hf/thumbs/trend27ta/gen2.py). Built on research: big emotional face (~1/3 of frame), one real-looking object, 1–3 huge outlined words, high contrast; checked at 168 px.
