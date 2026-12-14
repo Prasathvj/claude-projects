@@ -1,0 +1,14 @@
+trend27ta 1080p (562 MB) split into 6 parts because GitHub refuses single files over 100 MB.
+Download ALL the .partNN files into one folder, then join them:
+
+Windows (Command Prompt, in that folder):
+  copy /b trend27ta_1080p.mp4.part00+trend27ta_1080p.mp4.part01+trend27ta_1080p.mp4.part02+trend27ta_1080p.mp4.part03+trend27ta_1080p.mp4.part04+trend27ta_1080p.mp4.part05 TechDecoded_Tamil_trend27ta_1080p.mp4
+
+Mac / Linux:
+  cat trend27ta_1080p.mp4.part* > TechDecoded_Tamil_trend27ta_1080p.mp4
+
+Check (optional) — the joined file's SHA-256 must be:
+  8b729fe4a957a8bd1a8b96108fa25c22606d6f3519882f223ca5f5cc83a0467a
+  (Windows: certutil -hashfile TechDecoded_Tamil_trend27ta_1080p.mp4 SHA256   ·  Mac: shasum -a 256 <file>)
+
+Then upload TechDecoded_Tamil_trend27ta_1080p.mp4 to YouTube (details in ../UPLOAD.md).
